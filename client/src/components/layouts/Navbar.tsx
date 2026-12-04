@@ -1,0 +1,127 @@
+import { Link, useNavigate } from "react-router-dom";
+import { FaTree } from "react-icons/fa6";
+import { PiHamburgerBold } from "react-icons/pi";
+import { useEffect, useRef, useState } from "react";
+import { GiForkKnifeSpoon } from "react-icons/gi";
+import useUser from "../../hooks/useUser";
+import { useQueryClient } from "@tanstack/react-query";
+import Search from "./Search";
+import { FaHiking } from "react-icons/fa";
+
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const { data: user, isPending, error } = useUser();
+  const queryClient = useQueryClient();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handleClickOutside);
+    return () => document.removeEventListener("pointerdown", handleClickOutside);
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      const res = await fetch("/api/logout", {
+        method: "POST",
+        credentials: "include"
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        console.error("Logout failed:", data.message);
+        return;
+      };
+
+      queryClient.setQueryData(["user"], null);
+      setMenuOpen(false);
+
+      navigate(data.redirectUrl || "/homehub");
+    } catch (err) {
+      console.error("Logout error:", err);
+    }
+  };
+
+  const navHover = "inline-block cursor-pointer border-b-2 border-transparent hover:border-[#c6d8b3] border-offset-4 hover:text-[#c6d8b3] text-inherit font-[inherit]";
+  const navButton = "cursor-pointer appearance-none border-0 bg-transparent p-0 text-inherit font-[inherit]";
+
+  return (
+    <>
+      <nav className='sticky top-0 bg-[#41533b] text-white h-12.5 z-999'>
+        <div className="flex flex-row justify-between items-center font-semibold h-full mx-5">
+          <div className="flex items-center text-xl my-auto gap-1">
+            <div className="flex flex-row"><FaTree className="my-auto"/><GiForkKnifeSpoon className="text-2xl" /></div> 
+            <Link to="/" className="hidden sm:flex"> Peaky Blogger </Link>
+            <Link to="/" className="flex sm:hidden tracking-wide -ml-1"> <FaHiking /> </Link>
+          </div>
+          {isPending || error && <p>Billions and Trillions</p>}
+          <Search />
+          <div ref={menuRef} className="flex flex-row gap-x-2">
+            <ul className="hidden sm:flex flex-row gap-x-2">
+              {user ? (
+                <>
+                  <li className={navHover}>
+                    <span>Hello {user.username}</span>
+                  </li>
+                  <li className={navButton}>
+                    <button type="button" onClick={handleLogout} className={navHover}>
+                      Sign Out
+                    </button>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li className={navHover}><Link to="/login">Login</Link></li>
+                  <li className={navHover}><Link to="/signup">Sign Up</Link></li>
+                </>
+              )}
+            </ul>
+
+            <button className="hover:scale-105" onClick={() => setMenuOpen(open => !open) }>
+              <span className="sr-only">Open navigation</span>
+              <PiHamburgerBold size={27}/>
+            </button>
+            {menuOpen && (
+              <ul className="flex flex-col gap-y-2 absolute top-10 right-0 bg-[#41533b] p-4 backdrop-blur-md rounded-sm">
+                <li><Link to="/homehub" className={navHover}> Homehub </Link></li>
+                <li><Link to="/walks" className={navHover}> Walks </Link></li>
+                { user && ( <li><Link to="/walks/new" className={navHover}> New Walk </Link></li>)}
+                <li><Link to="/about" className={navHover}> About </Link></li>
+                <li><Link to="/contact" className={navHover}> Contact </Link></li>
+                { user && ( <li><Link to="/contactform" className={navHover}> Contact Form</Link></li>)}
+                <li><Link to="/gallery" className={navHover}> Gallery </Link></li>
+                <li><Link to="/walks-map" className={navHover}> Map of Walks </Link></li>
+                {user ? (
+                  <>
+                    <li>
+                      <span className={navHover}>Hello {user.username}</span>
+                    </li>
+                    <li className={navButton}>
+                      <button type="button" onClick={handleLogout} className={navHover}>
+                        Sign Out
+                      </button>
+                    </li>
+                  </>
+                ) : (
+                  <>
+                    <li className={navHover}><Link to="/login">Login</Link></li>
+                    <li className={navHover}><Link to="/signup">Sign Up</Link></li>
+                  </>
+                )}
+              </ul>                
+            )}
+
+          </div>
+        </div>
+      </nav>
+    </>
+  )
+}
+
+export default Navbar;

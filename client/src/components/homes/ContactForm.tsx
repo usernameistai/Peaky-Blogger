@@ -1,0 +1,199 @@
+import { FaTree } from "react-icons/fa6";
+import { GiForkKnifeSpoon } from "react-icons/gi";
+import { InboxIcon, MailOpenIcon, MailsIcon } from "@animateicons/react/lucide";
+import type { SubmitEvent } from "react";
+import { useNavigate } from "react-router-dom";
+
+const ContactForm = () => {
+  const navigate = useNavigate();
+
+  const handleEmailSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const emailForm = e.currentTarget;
+    if (!emailForm) return;
+    const formData = new FormData(emailForm);
+
+    const formEntries = formData.entries();
+    const body = Object.fromEntries(formEntries);
+
+    try {
+      const res = await fetch('/api/email/send-email', {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+
+      // const data = await res.json();
+      const responseText = await res.text();
+
+      console.log("Response status:", res.status);
+      console.log("Response body:", responseText);
+
+      let data;
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        throw new Error(`Server returned a non-JSON response: ${responseText}`);
+      }
+
+      if (!res.ok) {
+        throw new Error(data.message || "Unable to send email")
+      };
+
+      // return data;
+      navigate("/homehub");
+    } catch (err) {
+      console.error("Email submission error: ", err);
+    }
+  };
+
+  const inputStyles = "w-full rounded-md border border-[#41533b]/20 bg-white/90 px-4 py-3 text-[#41533b] outline-none transition focus:border-[#41533b]/50 focus:ring-2 focus:ring-[#41533b]/30 placeholder:text-[#41533b]/40 inset-shadow-[0_0_15px_rgba(65,83,59,0.25)]";
+  const labelStyles = "flex text-left ml-2 mb-2 block font-semibold tracking-wide text-[#41533b]";
+
+  return (
+    <>
+      <section className='relative flex flex-col bg-[url("/images/background.webp")] 
+        bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
+        w-full no-select space-y-25'
+      >
+        <section aria-label="Homehub" className="flex flex-col items-center justify-center
+          text-[#41533b] space-y-10 backdrop-blur-lg border border-white
+          w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
+        >
+          <h1 className="flex flex-col sm:flex-row text-2xl sm:text-5xl font-bold">
+            <div className="flex flex-row gap-2 items-center">
+              <FaTree className=""/>
+              <GiForkKnifeSpoon className="-translate-x-2.5 " /> 
+              <span>Email Peaky Blogger</span>
+            </div> 
+          </h1>
+          <h2 className="max-w-6xl font-medium">If you have any questions and would like them answering directly, please email me</h2>
+        </section>
+
+        <section className='flex justify-between items-center my-2 mx-2 sm:mx-27 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[1px] sm:tracking-[2px]'>
+          <div className='uppercase'>// SECTOR: SEND TRANSMISSION</div>
+          <div>STATUS: ESTABLISH COMMS</div>
+        </section>
+        <section className="relative mx-auto mb-10 w-full max-w-3xl overflow-hidden rounded-2xl
+          border-2 border-[#41533b]/50 bg-[#f4f1e8]/70 p-6 backdrop-blur-md
+          shadow-lg inset-shadow-[0_0_30px_rgba(65,83,59,0.85)] sm:p-10"
+        >
+          <div className="relative -top-3 sm:-top-5 h-9 w-full">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1000 36"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+            >
+              {/* Contrasting file section */}
+              <path
+                d="M1 1 H400 L440 32 H999 V11 Q999 1 975 2 H1 Z"
+                fill="#ded7c1"
+              />
+
+              {/* File outline */}
+              <path
+                d="M1 1 H400 L440 32 H999"
+                fill="none"
+                stroke="#41533b"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+
+            <div className="relative flex h-full items-center justify-end px-4 pb-1">
+              <span className="relative right-5 sm:right-10 font-mono text-[10px] sm:text-base font-bold
+                tracking-[2px] text-[#41533b]"
+              >
+                Email Peaky Blogger
+              </span>
+            </div>
+          </div>
+          <div className="relative flex justify-start -top-3 -left-2 text-xs 
+            font-mono font-bold tracking-[2px] text-[#41533b]"
+          >
+            <div className="relative bottom-7 left-6 sm:left-1 ml-2">
+              <div className="inline-block sm:hidden">PB. OPS. \\</div>
+              <div className="hidden lg:inline-block">PB. OPS.</div>
+              <div className="hidden sm:inline-block lg:hidden">PEAKYBLOGGER OPS \\</div>
+            </div>
+          </div>
+          {/* Heading */}
+          <header className="mb-8 border-b border-[#41533b]/20 pb-5 text-center">
+            <h1 className="flex flex-wrap items-center justify-center gap-3
+              text-2xl font-bold tracking-wide text-[#41533b] sm:text-3xl"
+            >
+              <MailOpenIcon size={32}/>
+              Email Me
+              <InboxIcon size={32}/>
+            </h1>
+          </header>
+
+          {/* Email form */}
+          <form onSubmit={handleEmailSubmit} className="space-y-5" >
+            <div>
+              <label className={labelStyles} htmlFor="name">
+                Name
+              </label>
+              <input className={inputStyles} type="text" name="name"
+                id="name" autoFocus required placeholder="Your name"
+              />
+            </div>
+
+            {/* Email */}
+            <div>
+              <label className={labelStyles} htmlFor="email">
+                Email Address
+              </label>
+              <input className={inputStyles} type="email" name="email"
+                id="email" required placeholder="your@email.com"
+              />
+            </div>
+
+            {/* Phone */}
+            <div>
+              <label className={labelStyles} htmlFor="phone">
+                Phone Number
+              </label>
+              <input className={inputStyles} type="tel" name="phone"
+                id="phone" required placeholder="Your phone number"
+              />
+            </div>
+
+            {/* Message */}
+            <div>
+              <label className={labelStyles} htmlFor="message">
+                Message
+              </label>
+              <textarea className={`${inputStyles} min-h-36 resize-y`}
+                name="message" id="message" rows={5} required
+                placeholder="What's on your mind?"
+              />
+            </div>
+
+            {/* Submit */}
+            <div className="flex justify-center pt-4">
+              <button type="submit" className="group w-50 gap-5 inline-flex items-center justify-between rounded-md border
+              border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
+                tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
+                inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
+                hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+              >
+                Email Me
+                <MailsIcon size={20} />
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </section>
+    </>
+  );
+};
+
+export default ContactForm;
