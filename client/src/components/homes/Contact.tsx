@@ -34,7 +34,6 @@ const Contact = () => {
           <section aria-label="Contact information"
             className="mt-2 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12"
           >
-
             <article className={`${cardBase} ${cardLight} sm:col-span-2 lg:col-span-7`}>
               <div className={`${iconRow} pb-6`}>
                 <CloudSunIcon size={32}/>
@@ -176,7 +175,6 @@ const Contact = () => {
                 </a>
               </div>
             </article>
-
           </section>
         </section>
       </section>

@@ -13,7 +13,12 @@ import { IoImagesOutline } from "react-icons/io5";
 
 
 const Homehub = () => {
-  const linkStuff = "bg-white/70 p-8 space-y-2 w-fit rounded-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)]";
+  const linkStuff = "bg-white/70 p-8 space-y-2 w-fit rounded-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)] after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
+  const sectorHidden = "hidden sm:inline-flex";
+  const favouriteCard = "flex flex-col bg-cover bg-no-repeat h-50 rounded-md w-full sm:w-[40%] lg:w-[50%] items-center justify-center relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-black/30 after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
+  const favouriteLink = "group inline-flex items-center gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
+  const iconClass = "hover:text-cyan-400 hover:-translate-y-1";
+  const sectionClass = "relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]";
 
   return (
   <>
@@ -41,16 +46,17 @@ const Homehub = () => {
 
       <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
-          // <span className="hidden sm:inline-flex">SECTOR:</span> WALKS && PUBS
+          // <span className={sectorHidden}>SECTOR:</span> WALKS && PUBS
         </div>
         <div>
-          <span className="hidden sm:inline-flex">STATUS:</span> ADVENTURE
+          <span className={sectorHidden}>STATUS:</span> ADVENTURE
         </div>
       </section>
       <section aria-label="Walks etc." className="relative flex flex-col items-center justify-center
-        text-center mx-auto space-y-5 border-t border-l border-white max-w-3xl lg:max-w-6xl
+        text-center mx-auto space-y-5 border-t border-l max-w-3xl lg:max-w-6xl
         px-8 py-4 rounded-md bg-[url('/images/english_sillhouette.webp')]
-        bg-cover bg-center h-50 lg:h-75 lg:w-full "
+        bg-cover bg-center h-50 lg:h-75 lg:w-full border border-white/50
+         bg-[#f4f1e8]/90 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
       >
         <span aria-hidden="true" className="pointer-events-none absolute 
           -top-5 -left-1 sm:-left-7 lg:-left-5 h-10 w-10 border-l-3 
@@ -65,12 +71,7 @@ const Homehub = () => {
           Walks, Pubs and Restaurants in the Peak District I have visited
         </h2>
         <Link to="/walks" 
-          className="group flex gap-5 items-center justify-between rounded-md border
-          border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-            tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-            inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-            hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+          className={favouriteLink}
         >
           Look here 
           <GiHiking className="w-5 h-5 shrink-0"/> 
@@ -79,15 +80,15 @@ const Homehub = () => {
 
       <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
-          // <span className="hidden sm:inline-flex">SECTOR:</span> FAVOURITES && GALLERY
+          // <span className={sectorHidden}>SECTOR:</span> FAVOURITES && GALLERY
         </div>
         <div>
-          <span className="hidden sm:inline-flex">STATUS:</span> AWAIT INPUT
+          <span className={sectorHidden}>STATUS:</span> AWAIT INPUT
         </div>
       </section>
       <section aria-label="Favourite & Gallery" 
         className="relative flex flex-col sm:flex-row items-center text-center justify-center
-         mx-auto gap-5 text-white w-full max-w-6xl"
+         mx-auto gap-5 text-white w-full max-w-6xl "
       >
         <span aria-hidden="true" className="pointer-events-none absolute 
           -top-5 left-0 sm:left-15 lg:-left-5 h-10 w-10 border-l-3 
@@ -97,37 +98,21 @@ const Homehub = () => {
           -bottom-5 right-0 sm:right-15 lg:-right-5 h-10 w-10 border-b-3 
           border-r-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
         />
-        <div className="flex flex-col bg-[url('/images/split_wood.webp')] bg-cover bg-no-repeat
-          h-50 rounded-md w-full sm:w-[40%] lg:w-[50%] items-center justify-center relative
-           after:content-[''] after:absolute after:inset-0 after:bg-black/30"
+        <div className={`bg-[url('/images/split_wood.webp')] ${favouriteCard}`}
         >
           <div className="relative z-10">
             <h2 className="text-3xl font-bold tracking-wide p-4">Favourite Areas of the Peak District</h2>
-            <Link to="/walks-map" className="group inline-flex w-fit items-center gap-5 rounded-md border
-            border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-              tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-              inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-              hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"  
-            >
+            <Link to="/walks-map" className={favouriteLink}>
               Map Info 
               <FaMapMarkedAlt className="w-5 h-5 shrink-0" /> 
             </Link>
           </div>
         </div>
-        <div className="flex flex-col bg-[url('/images/square_wood.webp')] bg-cover bg-no-repeat
-          h-50 rounded-md w-full sm:w-[40%] lg:w-[50%] items-center justify-center relative overflow-hidden
-           after:content-[''] after:absolute after:inset-0 after:bg-black/30"
+        <div className={`bg-[url('/images/square_wood.webp')] ${favouriteCard}`}
         >
           <div className="relative z-10">
             <h2 className="text-3xl font-bold tracking-wide p-4">Photo Gallery</h2>
-            <Link to="/gallery" className="group inline-flex items-center w-fit gap-5 rounded-md border
-            border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-              tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-              inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-              hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
-            >
+            <Link to="/gallery" className={favouriteLink}>
               See here 
               <IoImagesOutline className="w-5 h-5 shrink-0 font-bold" />
             </Link>
@@ -137,10 +122,10 @@ const Homehub = () => {
 
       <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
-          // <span className="hidden sm:inline-flex">SECTOR:</span> MAP OF WALKS
+          // <span className={sectorHidden}>SECTOR:</span> MAP OF WALKS
         </div>
         <div>
-          <span className="hidden sm:inline-flex">STATUS:</span> CLICK
+          <span className={sectorHidden}>STATUS:</span> CLICK
         </div>
       </section>
       <section aria-label="Map" className="relative flex items-center justify-center text-center
@@ -155,10 +140,10 @@ const Homehub = () => {
 
       <section className='relative top-0 sm:-top-15 flex justify-between items-center my-2 mx-2 lg:mx-125 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
-          // <span className="hidden sm:inline-flex">SECTOR:</span> INTERESTING LINKS
+          // <span className={sectorHidden}>SECTOR:</span> INTERESTING LINKS
         </div>
         <div>
-          <span className="hidden sm:inline-flex">STATUS:</span> SEE MORE
+          <span className={sectorHidden}>STATUS:</span> SEE MORE
         </div>
       </section>
       <section aria-label="Links" className="flex flex-col mx-auto w-full
@@ -352,16 +337,17 @@ const Homehub = () => {
         </div>
       </section>
 
-      <section className='relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className={sectionClass}>
         <div className='uppercase'>
-          // <span className="hidden sm:inline-flex">SECTOR:</span> EATERIES
+          // <span className={sectorHidden}>SECTOR:</span> EATERIES
         </div>
         <div>
-          <span className="hidden sm:inline-flex">STATUS:</span> TRIP ADVISOR
+          <span className={sectorHidden}>STATUS:</span> TRIP ADVISOR
         </div>
       </section>
       <section aria-label="Trips" className="flex flex-col mx-auto rounded-lg bg-[#41533b]/50 backdrop-blur-sm
-        w-full max-w-6xl border border-white/50 inset-shadow-[0_0_25px_rgba(65,83,59,0.85)]"
+        w-full max-w-6xl border border-[#41533b]/50 inset-shadow-[0_0_25px_rgba(65,83,59,0.85)] after:rounded-md
+        shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
       >
         <div className="flex flex-col sm:flex-row p-8">
           <div className="relative w-full sm:w-[50%] ">
@@ -392,25 +378,20 @@ const Homehub = () => {
           </div>
           <div className="flex flex-col sm:w-[50%]">
             <div className="flex flex-row text-center mx-auto mb-4 text-[#41533b] gap-1 md:gap-2">
-              <SunIcon size={32} className="hover:text-cyan-400 hover:-translate-y-1"/>
-              <MountainIcon size={32}className="hover:text-cyan-400 hover:-translate-y-1"/>
-              <PiPersonSimpleHikeBold className="w-8 h-8 hover:text-cyan-400 hover:-translate-y-1"/>
-              <FaMountain className="w-8 h-8 hover:text-cyan-400 hover:-translate-y-1"/>
-              <LuTrees className="w-8 h-8 hover:text-cyan-400 hover:-translate-y-1"/>
-              <UtensilsIcon size={32}className="hover:text-cyan-400 hover:-translate-y-1"/>
-              <LuCookingPot className="w-8 h-8 hover:text-cyan-400 hover:-translate-y-1"/>
-              <Fish size={32} className=" hover:text-cyan-400 hover:-translate-y-1"/>
-              <LuSoup className="w-8 h-8 hover:text-cyan-400 hover:-translate-y-1"/>
-              <LuSandwich className="w-8 h-8 hover:text-cyan-400 hover:-translate-y-1"/>
+              <SunIcon size={32} className={iconClass}/>
+              <MountainIcon size={32}className={iconClass}/>
+              <PiPersonSimpleHikeBold className={`w-8 h-8 ${iconClass}`}/>
+              <FaMountain className={`w-8 h-8 ${iconClass}`}/>
+              <LuTrees className={`w-8 h-8 ${iconClass}`}/>
+              <UtensilsIcon size={32}className={iconClass}/>
+              <LuCookingPot className={`w-8 h-8 ${iconClass}`}/>
+              <Fish size={32} className={iconClass}/>
+              <LuSoup className={`w-8 h-8 ${iconClass}`}/>
+              <LuSandwich className={`w-8 h-8 ${iconClass}`}/>
             </div>
             <div className="flex mx-auto">
               <Link to="https://www.tripadvisor.co.uk/Restaurants-g2360580-Peak_District_England.html" 
-                target="_blank" rel="noopener noreferrer" className="w-fit items-center justify-between rounded-md border
-                border-[#41533b]/70 bg-[#41533b]/90 px-5 py-3 font-bold 
-                  tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                  inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                  hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                target="_blank" rel="noopener noreferrer" className={favouriteLink}
               >
                 <div className="flex justify-between gap-10">
                   More info. on Trip Advisor
@@ -422,17 +403,18 @@ const Homehub = () => {
         </div>
       </section>
 
-      <section className='relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className={sectionClass}>
         <div className='uppercase'>
-          // <span className="hidden sm:inline-flex">SECTOR:</span> PEAK DISTRICT MAP
+          // <span className={sectorHidden}>SECTOR:</span> PEAK DISTRICT MAP
         </div>
         <div>
-          <span className="hidden sm:inline-flex">STATUS:</span> LAZY PUB DAYS
+          <span className={sectorHidden}>STATUS:</span> LAZY PUB DAYS
         </div>
       </section>
       <section id="Bottom" className="flex flex-col sm:flex-row gap-5 max-w-6xl mx-auto">
         <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 backdrop-blur-sm
-          w-full max-w-6xl border border-white/50 inset-shadow-[0_0_35px_rgba(255,255,255,0.85)]"
+          w-full max-w-6xl border border-white/50 inset-shadow-[0_0_35px_rgba(255,255,255,0.85)]
+            shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
           <div className="relative mt-8 ml-8 mr-8 mb-8 sm:mb-16 overflow-hidden rounded-md">
             <img src="./images/pdnpa-map.webp" alt="" className="rounded-md flex m-auto" />
@@ -443,19 +425,15 @@ const Homehub = () => {
           <div className="flex flex-col text-left mx-8 sm:m-8">
             <div className="text-white text-xl tracking-wide font-semibold mb-4 ">Peak District Map</div>
             <Link to="https://www.peakdistrict.gov.uk/visiting/planning-your-visit/maps/pdmap" 
-              target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between rounded-md border
-              border-[#41533b]/70 bg-[#41533b]/90 mb-8 sm:mb-0 px-4 py-3 text-sm font-bold 
-                tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+              target="_blank" rel="noopener noreferrer" className={` mb-8 sm:mb-0 ${favouriteLink}`}
             >
               Peak Distict National Park
             </Link>
           </div>
         </div>
         <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 backdrop-blur-sm
-          w-full max-w-6xl border border-white/50 inset-shadow-[0_0_35px_rgba(255,255,255,0.85)]"
+          w-full max-w-6xl border border-white/50 inset-shadow-[0_0_35px_rgba(255,255,255,0.85)]
+          shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
           <div className="relative mt-8 ml-8 mr-8 mb-0 sm:mb-4 overflow-hidden rounded-md">
             <img src="./images/english_combine_harvester.webp" alt="" className="rounded-md flex m-auto" />
@@ -466,12 +444,7 @@ const Homehub = () => {
           <div className="flex flex-col text-left m-8">
             <div className="text-white text-xl tracking-wide font-semibold mb-4">Or just want a lazy pub day?</div>
             <Link to="https://great-british-pubs.co.uk/inspire/beer-garden/" 
-              target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between rounded-md border
-              border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-                tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+              target="_blank" rel="noopener noreferrer" className={`${favouriteLink}`}
             >
               Lazy days this way
             </Link>

@@ -1,7 +1,7 @@
 const Loader = () => {
   return (
     <>
-      <div role="status" aria-live="polite" aria-label="Loading Crypto Data"
+      <div role="status" aria-live="polite" aria-label="Loading Peaky Blogger"
         className="fixed inset-0 w-screen h-screen bg-neutral-900/80 
         flex flex-col items-center justify-center z-200 text-white"
       >
