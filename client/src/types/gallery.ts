@@ -3,5 +3,6 @@ export interface GalleryImage {
   src: string;
   fullSrc: string;
   alt: string;
+  caption: string;
   source: "public" | "cloudinary";
 };
