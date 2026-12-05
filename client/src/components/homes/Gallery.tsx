@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 const Gallery = () => {
   const cardStyles = "group overflow-hidden rounded-xl border border-white/50 bg-[#f4f1e8]/90 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
   const imageStyles = "flex aspect-[4/3] w-full items-center justify-center bg-[#41533b]/10 text-[#41533b]/30";
+  const cardText = "p-4 text-center font-bold text-[#41533b]";
   const walksmap = "group inline-flex items-center w-fit gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
 
   return (
@@ -43,7 +44,7 @@ const Gallery = () => {
               <div className={imageStyles}>
                 <FaImage size={48} />
               </div>
-              <div className="p-4 text-center font-bold text-[#41533b]">
+              <div className={cardText}>
                 Walk photograph
               </div>
             </article>
@@ -52,7 +53,7 @@ const Gallery = () => {
               <div className={imageStyles}>
                 <FaImage size={48} />
               </div>
-              <div className="p-4 text-center font-bold text-[#41533b]">
+              <div className={cardText}>
                 Countryside views
               </div>
             </article>
@@ -61,7 +62,7 @@ const Gallery = () => {
               <div className={imageStyles}>
                 <FaImage size={48} />
               </div>
-              <div className="p-4 text-center font-bold text-[#41533b]">
+              <div className={cardText}>
                 Places to explore
               </div>
             </article>
@@ -70,7 +71,7 @@ const Gallery = () => {
               <div className={imageStyles}>
                 <FaImage size={48} />
               </div>
-              <div className="p-4 text-center font-bold text-[#41533b]">
+              <div className={cardText}>
                 Peak District walks
               </div>
             </article>

@@ -52,3 +52,40 @@
   border-radius: 1rem !important;
   box-shadow: none !important;
 }
+
+/* --- LOADER COMPONENT --- */
+.frontier-loader { position: relative; width: 160px; height: 160px; }
+.outer-ring {
+  position: absolute; inset: 0px; border-radius: 50%; border: 4px solid transparent;
+  border-top: 4px solid #e6dfd3; transform-origin: center;
+  animation: stepThirds 3s steps(3) infinite;
+}
+.middle-base {
+  position: absolute; inset: 22px; border-radius: 50%;
+  border: 8px solid rgba(230, 223, 211, 0.15); 
+}
+.middle-wavefront {
+  position: absolute; inset: -8px; border-radius: 50%; border: 8px solid transparent;
+  border-image: conic-gradient(from 0deg, #e6dfd3, rgba(230, 223, 211, 0.4) 25%, transparent 60%) 1;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: smoothWave 1.8s linear infinite;
+}
+.inner-fill-empty {
+  position: absolute; inset: 48px; border-radius: 50%; border: 4px solid transparent;
+  animation: fillThenEmpty 4s linear infinite;
+}
+
+@keyframes stepThirds { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes smoothWave { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+@keyframes fillThenEmpty {
+  0% { border-top-color: #e6dfd3; transform: rotate(0deg); }
+  50% { border-color: #e6dfd3; transform: rotate(180deg); }
+  100% { border-color: transparent; transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,7 +1,6 @@
 import express from "express";
 import type { ErrorRequestHandler } from "express";
 import session from "express-session";
-// import cors from "cors";
 import mongoose from "mongoose";
 import passport from "passport";
 import path from "node:path";
@@ -102,7 +101,6 @@ app.use(compression());
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-// app.use(express.static(path.join(__dirname, "public")));
 
 const clientBuildPath = path.resolve(
   __dirname,
@@ -144,7 +142,6 @@ passport.serializeUser((user, done) => {
 
 passport.deserializeUser(async (id: string, done) => {
   try {
-    // const user = await User.findById(id).select("-hash -salt").lean();
     const user = await User.findById(id).select("-hash -salt");
     if (!user) {
       return done(null, false);
@@ -310,214 +307,3 @@ const startServer = async () => {
 };
 
 void startServer();
-
-// 4. CORs plus other server.ts
-// --------------------------------------------------
-// 4. CORS
-// --------------------------------------------------
-
-// const configuredOrigins = (process.env.FRONTEND_URL ?? "")
-//   .split(",")
-//   .map((origin) => origin.trim())
-//   .filter(Boolean);
-
-// const allowedOrigins = [
-//   ...(isProd ? [] : ["http://localhost:5173"]),
-//   ...configuredOrigins,
-// ];
-
-// if (isProd && allowedOrigins.length === 0) {
-//   throw new Error("FRONTEND_URL must be configured in production");
-// }
-
-// app.use(
-//   cors({
-//     origin: allowedOrigins,
-//     credentials: true,
-//   })
-// );
-
-// import express from "express";
-// import session from "express-session";
-// import cors from "cors";
-// import mongoose from "mongoose";
-// import passport from "passport";
-// import path from "node:path";
-// import { fileURLToPath } from "node:url";
-// import helmet from "helmet";
-// import MongoStore from "connect-mongo";
-// import flash from "connect-flash";
-
-// import { mongoSantize } from "./middleware.js";
-// import { connectDB, dbUrl, port } from "./config.js";
-// import User from "./models/user.js";
-// import { healthCheck } from "./controllers/health.controller.js";
-
-// import userRoutes from "./routes/users.js";
-// import walksRoutes from "./routes/walks.js";
-// import homehubRoutes from "./routes/homehubs.js";
-// import emailRoutes from "./routes/email.js";
-// import reviewsRoutes from "./routes/reviews.js";
-
-// const app = express();
-
-// // await connectDB();
-// mongoose.connection.on("error", (err) => {
-//   console.error("MongoDB connection event:", err);
-// });
-
-// // const allowedOrigins = [
-// //   "http://localhost:5173",
-// //   "https://your-actual-heroku-frontend-url"
-// // ];
-// app.use(cors({
-//   origin: "http://localhost:5173",
-//   credentials: true
-// }));
-
-// {/* Helmet Content Security */}
-// const scriptSrcUrls = [
-//   // "https://stackpath.bootstrapcdn.com/",
-//   "https://api.tiles.mapbox.com/",
-//   "https://api.mapbox.com/",
-//   "https://kit.fontawesome.com/",
-//   "https://cdnjs.cloudflare.com/",
-//   "https://cdn.jsdelivr.net/",
-// ];
-// const styleSrcUrls = [
-//   "https://kit-free.fontawesome.com/",
-//   // "https://stackpath.bootstrapcdn.com/",
-//   "https://api.mapbox.com/",
-//   "https://api.tiles.mapbox.com/",
-//   "https://fonts.googleapis.com/",
-//   "https://cdn.jsdelivr.net/",
-//   "https://cdnjs.cloudflare.com/",
-// ];
-// const connectSrcUrls = [
-//   "https://api.mapbox.com/",
-//   "https://a.tiles.mapbox.com/",
-//   "https://b.tiles.mapbox.com/",
-//   "https://events.mapbox.com/",
-//   "https://ka-f.fontawesome.com/",
-// ];
-// const fontSrcUrls = [
-//   "https://ka-f.fontawesome.com/",
-//   "https://cdnjs.cloudflare.com/",
-// ];
-// // app.use(
-// //   helmet.contentSecurityPolicy({
-// //     directives: {
-// //       defaultSrc: [],
-// //       connectSrc: ["'self'", ...connectSrcUrls],
-// //       scriptSrc: ["'unsafe-inline'", "'self'", ...scriptSrcUrls],
-// //       styleSrc: ["'self'", "'unsafe-inline'", ...styleSrcUrls],
-// //       workerSrc: ["'self'", "blob:"],
-// //       objectSrc: [],
-// //       imgSrc: [
-// //         "'self'",
-// //         "blob:",
-// //         "data:",
-// //         "https://res.cloudinary.com/future-source/", //SHOULD MATCH YOUR CLOUDINARY ACCOUNT! 
-// //         "https://images.unsplash.com/",
-// //         "https://media.istockphoto.com/",
-// //       ],
-// //       fontSrc: ["'self'", ...fontSrcUrls],
-// //     },
-// //   })
-// // );
-
-// app.use(helmet({
-//   contentSecurityPolicy: {
-//     directives: {
-//       defaultSrc: [],
-//       connectSrc: ["'self'", ...connectSrcUrls],
-//       scriptSrc: ["'unsafe-inline'", "'self'", ...scriptSrcUrls],
-//       styleSrc: ["'self'", "'unsafe-inline'", ...styleSrcUrls],
-//       workerSrc: ["'self'", "blob:"],
-//       objectSrc: [],
-//       imgSrc: [
-//         "'self'",
-//         "blob:",
-//         "data:",
-//         "https://res.cloudinary.com/future-source/", //SHOULD MATCH YOUR CLOUDINARY ACCOUNT! 
-//         "https://images.unsplash.com/",
-//         "https://media.istockphoto.com/",
-//         "https://mapbox.com",
-//         "https://api.mapbox.com",
-//       ],
-//       fontSrc: ["'self'", ...fontSrcUrls],
-//     },
-//   }
-// }));
-
-// {/* Requesting Parsing and Static files */}
-// const __filename = fileURLToPath(import.meta.url);
-// const __dirname = path.dirname(__filename);
-// app.use(express.urlencoded({ extended: true }));
-// app.use(express.json());
-// app.use(express.static(path.join(__dirname, 'public')));
-// app.use(mongoSantize);
-
-// const store = MongoStore.create({
-//   mongoUrl: dbUrl,
-//   touchAfter: 24 * 60 * 60
-// });
-// store.on('error', err => console.log('Session Store Error', err));
-
-// {/* Session Sore and Middleware */}
-// const secret = process.env.SECRET;
-// if (!secret) {
-//   throw new Error('SECRET is missing from environment variables');
-// };
-// const sessionConfig: session.SessionOptions = {
-//   store,
-//   name: 'session',
-//   secret: secret,
-//   resave: false,
-//   saveUninitialized: false,
-//   cookie: { 
-//     httpOnly: true,
-//     secure: process.env.NODE_ENV === 'production', // CHANGED from true to ..
-//     maxAge: 1000*60*60*24*7
-//   }
-// };
-// app.use(session(sessionConfig));
-
-// {/* Passport Auth and storing user */}
-// passport.use(User.createStrategy()); // Checks username etc agaist MongoDB
-// passport.serializeUser((user, done) => {
-//   done(null, user._id.toString());
-// }); // stores users id in session
-// passport.deserializeUser(async (id: string, done) => {
-//   try {
-//     const user = await User.findById(id);
-//     done(null, user);
-//   } catch (err) {
-//     done(err);
-//   }
-// }); // Retrieves user for MongoDB subsequent requests This makes req.user available
-
-// app.use(passport.initialize());
-// app.use(passport.session());
-// app.use(flash());
-
-// app.use('/api', userRoutes);
-// app.use('/api', homehubRoutes);
-// app.use('/api/walks', walksRoutes);
-// app.use('/api/walks/:id/reviews', reviewsRoutes);
-// app.use('/api/email', emailRoutes);
-
-// app.get('/healthcheck', healthCheck);
-
-// const startServer = async () => {
-//   try {
-//     await connectDB();
-
-//     app.listen(port, () => console.log(`Serving on port ${port}`))
-//   } catch (err) {
-//     console.error("Server startup failed:", err);
-//     process.exit(1);
-//   }
-// };
-
-// startServer();

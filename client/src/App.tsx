@@ -16,17 +16,20 @@ import WalksMap from './components/homes/WalksMap';
 import useUser from './hooks/useUser';
 import Walk from './components/walks/Walk';
 import EditWalk from './components/walks/EditWalk';
+import Loader from './components/Loader';
 
 const App: FC = () => {
-  const { data: user, isPending: authLoading } = useUser();
+  const { data: user, isPending: authLoading, isLoading: isUserLoading } = useUser();
+
+  if (isUserLoading) return <><Loader /></>;
 
   return (
     <>
-      {/* {loading && <Loader />} */}
       <ScrollToTop />
+
       <Routes>
         <Route index element={ <Landing /> }/>
-        <Route path='/' element={ <Layout /> } >""
+        <Route path='/' element={ <Layout /> } >
           <Route path='/homehub' element={ <Homehub /> } />
           <Route path='/walks' element={ <Walks /> } />
           <Route path='/walks/new' element={ authLoading ? <p>Checking authentication...</p>  : user ? <New /> : <Navigate to="/login" replace /> } />

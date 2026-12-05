@@ -40,8 +40,12 @@ const Homehub = () => {
       </section>
 
       <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-        <div className='uppercase'>// SECTOR: WALKS && PUBS</div>
-        <div>STATUS: ADVENTURE</div>
+        <div className='uppercase'>
+          // <span className="hidden sm:inline-flex">SECTOR:</span> WALKS && PUBS
+        </div>
+        <div>
+          <span className="hidden sm:inline-flex">STATUS:</span> ADVENTURE
+        </div>
       </section>
       <section aria-label="Walks etc." className="relative flex flex-col items-center justify-center
         text-center mx-auto space-y-5 border-t border-l border-white max-w-3xl lg:max-w-6xl
@@ -74,8 +78,12 @@ const Homehub = () => {
       </section>
 
       <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-        <div className='uppercase'>// SECTOR: FAVOURITES && GALLERY</div>
-        <div>STATUS: AWAIT INPUT</div>
+        <div className='uppercase'>
+          // <span className="hidden sm:inline-flex">SECTOR:</span> FAVOURITES && GALLERY
+        </div>
+        <div>
+          <span className="hidden sm:inline-flex">STATUS:</span> AWAIT INPUT
+        </div>
       </section>
       <section aria-label="Favourite & Gallery" 
         className="relative flex flex-col sm:flex-row items-center text-center justify-center
@@ -128,8 +136,12 @@ const Homehub = () => {
       </section>
 
       <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-        <div className='uppercase'>// SECTOR: MAP OF WALKS</div>
-        <div>STATUS: CLICK</div>
+        <div className='uppercase'>
+          // <span className="hidden sm:inline-flex">SECTOR:</span> MAP OF WALKS
+        </div>
+        <div>
+          <span className="hidden sm:inline-flex">STATUS:</span> CLICK
+        </div>
       </section>
       <section aria-label="Map" className="relative flex items-center justify-center text-center
        mx-auto h-full w-full max-w-6xl rounded-md"
@@ -142,8 +154,12 @@ const Homehub = () => {
       </section>
 
       <section className='relative top-0 sm:-top-15 flex justify-between items-center my-2 mx-2 lg:mx-125 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-        <div className='uppercase'>// SECTOR: INTERESTING LINKS</div>
-        <div>STATUS: SEE MORE</div>
+        <div className='uppercase'>
+          // <span className="hidden sm:inline-flex">SECTOR:</span> INTERESTING LINKS
+        </div>
+        <div>
+          <span className="hidden sm:inline-flex">STATUS:</span> SEE MORE
+        </div>
       </section>
       <section aria-label="Links" className="flex flex-col mx-auto w-full
         items-center justify-center text-[#41533b] space-y-5 sm:scale-115 md:scale-125"
@@ -337,8 +353,12 @@ const Homehub = () => {
       </section>
 
       <section className='relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-        <div className='uppercase'>// SECTOR: EATERIES</div>
-        <div>STATUS: TRIP ADVISOR</div>
+        <div className='uppercase'>
+          // <span className="hidden sm:inline-flex">SECTOR:</span> EATERIES
+        </div>
+        <div>
+          <span className="hidden sm:inline-flex">STATUS:</span> TRIP ADVISOR
+        </div>
       </section>
       <section aria-label="Trips" className="flex flex-col mx-auto rounded-lg bg-[#41533b]/50 backdrop-blur-sm
         w-full max-w-6xl border border-white/50 inset-shadow-[0_0_25px_rgba(65,83,59,0.85)]"
@@ -403,8 +423,12 @@ const Homehub = () => {
       </section>
 
       <section className='relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-        <div className='uppercase'>// SECTOR: PEAK DISTRICT MAP</div>
-        <div>STATUS: LAZY PUB DAYS</div>
+        <div className='uppercase'>
+          // <span className="hidden sm:inline-flex">SECTOR:</span> PEAK DISTRICT MAP
+        </div>
+        <div>
+          <span className="hidden sm:inline-flex">STATUS:</span> LAZY PUB DAYS
+        </div>
       </section>
       <section id="Bottom" className="flex flex-col sm:flex-row gap-5 max-w-6xl mx-auto">
         <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 backdrop-blur-sm

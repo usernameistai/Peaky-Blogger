@@ -25,7 +25,6 @@ export interface WalkListItemProps {
   images: WalkImageProps[];
   geometry: {
     type: "Point";
-    // coordinate: [number, number];
     coordinates: [number, number];
   };
 };
@@ -34,7 +33,6 @@ export interface WalkDataProps extends WalkListItemProps {
   price: number;
   geometry: {
     type: "Point";
-    // coordinate: [number, number];
     coordinates: [number, number];
   };
   author: UserProps;

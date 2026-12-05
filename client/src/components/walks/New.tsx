@@ -79,8 +79,12 @@ const New = () => {
         </section>
 
         <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-30 lg:mx-150 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-          <div className='uppercase'>// SECTOR: ADD WALK</div>
-          <div>STATUS: IMMEDIATELY</div>
+          <div className='uppercase'>
+            // <span className="hidden sm:inline-flex">SECTOR:</span> ADD WALK
+          </div>
+          <div>
+            <span className="hidden sm:inline-flex">STATUS:</span> IMMEDIATELY
+          </div>
         </section>
         <section className="relative mb-10">
           <span aria-hidden="true" className="pointer-events-none absolute 

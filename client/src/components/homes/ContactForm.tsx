@@ -75,8 +75,12 @@ const ContactForm = () => {
         </section>
 
         <section className='flex justify-between items-center my-2 mx-2 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[1px] sm:tracking-[2px]'>
-          <div className='uppercase'>// SECTOR: SEND TRANSMISSION</div>
-          <div>STATUS: ESTABLISH COMMS</div>
+          <div className='uppercase'>
+            // <span className="hidden sm:inline-flex">SECTOR:</span> SEND TRANSMISSION
+          </div>
+          <div>
+            <span className="hidden sm:inline-flex">STATUS:</span> ESTABLISH COMMS
+          </div>
         </section>
         <section className="relative mx-auto mb-10 w-full max-w-3xl overflow-hidden rounded-2xl
           border-2 border-[#41533b]/50 bg-[#f4f1e8]/70 p-6 backdrop-blur-md
