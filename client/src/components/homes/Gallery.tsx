@@ -162,13 +162,13 @@ const Gallery = () => {
           <h1 className="flex flex-col text-3xl font-bold sm:flex-row sm:text-5xl">
             <span className="flex flex-row items-center gap-2">
               <FaTree />
-              <GiForkKnifeSpoon className="-translate-x-2.5" />
-              <span>Peaky Blogger's Gallery</span>
+              <GiForkKnifeSpoon className="-translate-x-1.5 sm:-translate-x-2.5" />
+              <span><span className="hidden sm:inline-flex">Peaky Blogger's</span> <span className="inline-flex sm:hidden">PB's</span> Gallery</span>
               <FaImages className="ml-1" />
             </span>
           </h1>
 
-          <h2 className="mt-4 text-[#41533b]/80">
+          <h2 className="mt-2 sm:mt-4 text-[#41533b]/80">
             Photos and images from{" "}
             <Link to="/homehub"
               className="font-bold underline decoration-[#41533b]/50 underline-offset-4 hover:text-[#c6d8b3]"
