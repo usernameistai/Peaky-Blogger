@@ -31,7 +31,7 @@ const WalksMap = () => {
           </h2>
         </section>
 
-        <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+        <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
           <div className='uppercase'>// SECTOR: MAP OF WALKS</div>
           <div>STATUS: CLICK</div>
         </section>

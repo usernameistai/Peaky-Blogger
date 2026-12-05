@@ -5,7 +5,6 @@ import useUser from "../../hooks/useUser";
 import useWalk from "../../hooks/useWalk";
 import "mapbox-gl/dist/mapbox-gl.css";
 const MapOfWalk = lazy(() => import("../MapOfWalk"));
-// import MapOfWalk from "../MapOfWalk";
 import Rating from "./Rating";
 
 import { FaTree } from "react-icons/fa6";

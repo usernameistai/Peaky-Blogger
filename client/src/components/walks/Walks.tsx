@@ -47,7 +47,7 @@ const Walks = () => {
           </h2>
         </section>
 
-        <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+        <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
           <div className='uppercase'>// SECTOR: MAP OF WALKS</div>
           <div>STATUS: CLICK</div>
         </section>
@@ -86,7 +86,7 @@ const Walks = () => {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {displayedWalks.map((walk, index) => (
               <section key={walk._id} className="w-full p-5">
-                <div className="w-full text-right text-[#41533b] dark:text-[#06b6d4]
+                <div className="w-full text-right text-[#41533b]
                   text-[10px] sm:text-[12px] font-mono font-semibold tracking-[2px]"
                 >
                   <span className="uppercase">// SECTOR: PEAK DISTRICT // {String(index + 1).padStart(3, "0")}</span>

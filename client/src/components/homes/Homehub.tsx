@@ -39,7 +39,7 @@ const Homehub = () => {
         </h2>
       </section>
 
-      <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>// SECTOR: WALKS && PUBS</div>
         <div>STATUS: ADVENTURE</div>
       </section>
@@ -73,7 +73,7 @@ const Homehub = () => {
         </Link>
       </section>
 
-      <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>// SECTOR: FAVOURITES && GALLERY</div>
         <div>STATUS: AWAIT INPUT</div>
       </section>
@@ -127,7 +127,7 @@ const Homehub = () => {
         </div>
       </section>
 
-      <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>// SECTOR: MAP OF WALKS</div>
         <div>STATUS: CLICK</div>
       </section>
@@ -141,7 +141,7 @@ const Homehub = () => {
             	dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
       </section>
 
-      <section className='relative top-0 sm:-top-15 flex justify-between items-center my-2 mx-2 lg:mx-125 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='relative top-0 sm:-top-15 flex justify-between items-center my-2 mx-2 lg:mx-125 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>// SECTOR: INTERESTING LINKS</div>
         <div>STATUS: SEE MORE</div>
       </section>
@@ -336,7 +336,7 @@ const Homehub = () => {
         </div>
       </section>
 
-      <section className='relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>// SECTOR: EATERIES</div>
         <div>STATUS: TRIP ADVISOR</div>
       </section>
@@ -402,7 +402,7 @@ const Homehub = () => {
         </div>
       </section>
 
-      <section className='relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>// SECTOR: PEAK DISTRICT MAP</div>
         <div>STATUS: LAZY PUB DAYS</div>
       </section>

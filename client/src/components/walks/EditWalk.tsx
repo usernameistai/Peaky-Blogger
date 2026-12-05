@@ -66,7 +66,7 @@ const EditWalk = () => {
           </h2>
         </section>
 
-        <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-30 lg:mx-150 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+        <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-30 lg:mx-150 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
           <div className='uppercase'>// SECTOR: EDIT {walk.title}</div>
           <div>STATUS: IMMEDIATELY</div>
         </section>

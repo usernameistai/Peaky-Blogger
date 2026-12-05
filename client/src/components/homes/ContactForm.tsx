@@ -74,7 +74,7 @@ const ContactForm = () => {
           <h2 className="max-w-6xl font-medium">If you have any questions and would like them answering directly, please email me</h2>
         </section>
 
-        <section className='flex justify-between items-center my-2 mx-2 sm:mx-27 lg:mx-100 text-[#41533b] dark:text-[#06b6d4] text-[10px] sm:text-[12px] font-mono font-bold tracking-[1px] sm:tracking-[2px]'>
+        <section className='flex justify-between items-center my-2 mx-2 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[1px] sm:tracking-[2px]'>
           <div className='uppercase'>// SECTOR: SEND TRANSMISSION</div>
           <div>STATUS: ESTABLISH COMMS</div>
         </section>
