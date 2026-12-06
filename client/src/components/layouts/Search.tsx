@@ -25,7 +25,7 @@ const Search = () => {
     setSearch("");
   };
 
-  const formStyles = "flex w-52.5 sm:w-full items-stretch overflow-hidden rounded-xl border border-[#41533b]/45 bg-white/60 shadow-sm transition-colors focus-within:border-[#41533b]/70 focus-within:ring-2 focus-within:ring-[#41533b]/25";
+  const formStyles = "flex w-52.5 sm:w-full items-stretch overflow-visible rounded-xl border border-[#41533b]/45 bg-white/60 shadow-sm transition-colors focus-within:border-[#41533b]/70 focus-within:ring-2 focus-within:ring-[#41533b]/25";
   const inputStyles = "h-9.5 sm:h-10 min-w-0 flex-1 bg-transparent px-3 sm:px-4 text-[#41533b] font-mono text-[12px] sm:text-base placeholder:text-[#41533b]/60 focus:outline-none";
   const clearButtonStyles = "inline-flex h-9.5 sm:h-10 w-9 shrink-0  items-center justify-center border-l border-[#41533b]/20 text-[#41533b]/70 transition-colors hover:bg-[#41533b]/10 hover:text-[#41533b] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#41533b]";
   const submitButtonStyles = "inline-flex h-9.5 sm:h-10 w-11 shrink-0 rounded-tr-xl rounded-br-xl items-center justify-center border-l border-[#41533b]/30 bg-white/35 text-[#41533b] transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#41533b]";
