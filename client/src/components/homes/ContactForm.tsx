@@ -64,14 +64,15 @@ const ContactForm = () => {
           text-[#41533b] space-y-10 backdrop-blur-lg border border-white
           w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
         >
-          <h1 className="flex flex-col sm:flex-row text-2xl sm:text-5xl font-bold">
+          <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
             <div className="flex flex-row gap-2 items-center">
               <FaTree className=""/>
               <GiForkKnifeSpoon className="-translate-x-2.5 " /> 
-              <span>Email Peaky Blogger</span>
+              <span className="hidden sm:inline-flex">Email Peaky Blogger</span>
+              <span className="inline-flex sm:hidden">Email P.B.</span>
             </div> 
           </h1>
-          <h2 className="max-w-6xl font-medium">If you have any questions and would like them answering directly, please email me</h2>
+          <h2 className="max-w-6xl font-medium">If you have any questions and would like them answering directly, please email my assistant</h2>
         </section>
 
         <section className='flex justify-between items-center my-2 mx-2 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[1px] sm:tracking-[2px]'>

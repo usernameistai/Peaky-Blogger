@@ -55,7 +55,7 @@ const Walks = () => {
           mx-auto h-full w-full max-w-6xl rounded-md overflow-hidden"
         >
           <Suspense fallback={null}>
-            <Map className="h-125" mapStyle="satellite-streets-v9" zoom={5}/>
+            <Map className="h-100 sm:h-125" mapStyle="standard-satellite" zoom={5}/>
           </Suspense>
           {/* standard standard-satellite streets-v12	outdoors-v12	light-v11
             	dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}

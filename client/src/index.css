@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+html,
+body {
+  background-color: #41533b;
+} /**  Added here */
+
 .landing {
   background-image: url('../public/images/landing.webp');
   background-position: center;

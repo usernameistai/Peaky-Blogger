@@ -6,7 +6,6 @@ import { GiForkKnifeSpoon } from "react-icons/gi";
 import useUser from "../../hooks/useUser";
 import { useQueryClient } from "@tanstack/react-query";
 import Search from "./Search";
-import { FaHiking } from "react-icons/fa";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -56,9 +55,8 @@ const Navbar = () => {
       <nav className='sticky top-0 bg-[#41533b] text-white h-12.5 z-999'>
         <div className="flex flex-row justify-between items-center font-semibold h-full mx-5">
           <div className="flex items-center text-xl my-auto gap-1">
-            <div className="flex flex-row"><FaTree className="my-auto"/><GiForkKnifeSpoon className="text-2xl" /></div> 
+            <Link to="/" className="flex flex-row"><FaTree className="my-auto"/><GiForkKnifeSpoon className="text-2xl" /></Link> 
             <Link to="/" className="hidden sm:flex"> Peaky Blogger </Link>
-            <Link to="/" className="flex sm:hidden tracking-wide -ml-1"> <FaHiking /> </Link>
           </div>
           {isPending || error && <p>Billions and Trillions</p>}
           <Search />

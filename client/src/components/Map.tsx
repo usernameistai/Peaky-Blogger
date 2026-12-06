@@ -129,6 +129,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
         id: 'cluster-count',
         type: 'symbol',
         source: 'walks',
+        slot: 'top',
         filter: ['has', 'point_count'],
         layout: {
           'text-field': ['get', 'point_count_abbreviated'],
@@ -141,6 +142,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
         id: 'unclustered-point',
         type: 'circle',
         source: 'walks',
+        slot: 'top',
         filter: ['!', ['has', 'point_count']],
         paint: {
           'circle-color': '#11b4da',

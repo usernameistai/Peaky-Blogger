@@ -24,7 +24,8 @@ const Contact = () => {
             <div className="flex flex-row gap-2 items-center">
               <FaTree className=""/>
               <GiForkKnifeSpoon className="-translate-x-2.5 " /> 
-              <span>Contact Peaky Blogger</span>
+              <span className="hidden sm:inline-flex">Contact Peaky Blogger</span>
+              <span className="inline-flex sm:hidden">Contact The P.B.</span>
             </div> 
           </h1>
           <h2 className="max-w-6xl font-medium">Any contact details you might like to have</h2>

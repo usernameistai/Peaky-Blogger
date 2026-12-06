@@ -14,11 +14,11 @@ const imagesPerLoad = 12;
 // The PDNPA map is left out because it is an illustration rather than a photograph.
 const publicImages: GalleryImage[] = [
   {
-    id: "public-background",
-    src: "/images/background.webp",
-    fullSrc: "/images/background.webp",
-    alt: "Countryside background photograph",
-    caption: "Countryside",
+    id: "public-studland-building",
+    src: "/images/studland_building.webp",
+    fullSrc: "/images/studland_building.webp",
+    alt: "Building at Studland",
+    caption: "Studland",
     source: "public",
   },
   {
@@ -27,6 +27,14 @@ const publicImages: GalleryImage[] = [
     fullSrc: "/images/english_combine_harvester.webp",
     alt: "Combine harvester in the English countryside",
     caption: "English countryside",
+    source: "public",
+  },
+  {
+    id: "public-split-wood",
+    src: "/images/split_wood.webp",
+    fullSrc: "/images/split_wood.webp",
+    alt: "Split wood photograph",
+    caption: "Woodland details",
     source: "public",
   },
   {
@@ -46,14 +54,6 @@ const publicImages: GalleryImage[] = [
     source: "public",
   },
   {
-    id: "public-split-wood",
-    src: "/images/split_wood.webp",
-    fullSrc: "/images/split_wood.webp",
-    alt: "Split wood photograph",
-    caption: "Woodland details",
-    source: "public",
-  },
-  {
     id: "public-square-wood",
     src: "/images/square_wood.webp",
     fullSrc: "/images/square_wood.webp",
@@ -62,11 +62,11 @@ const publicImages: GalleryImage[] = [
     source: "public",
   },
   {
-    id: "public-studland-building",
-    src: "/images/studland_building.webp",
-    fullSrc: "/images/studland_building.webp",
-    alt: "Building at Studland",
-    caption: "Studland",
+    id: "public-background",
+    src: "/images/background.webp",
+    fullSrc: "/images/background.webp",
+    alt: "Countryside background photograph",
+    caption: "Countryside",
     source: "public",
   },
 ];
@@ -113,7 +113,7 @@ const Gallery = () => {
   }, [walks]);
 
   const galleryImages = useMemo(
-    () => [...publicImages, ...cloudinaryImages],
+    () => [...cloudinaryImages, ...publicImages],
     [cloudinaryImages]
   );
 
