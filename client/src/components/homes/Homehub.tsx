@@ -138,7 +138,7 @@ const Homehub = () => {
             	dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
       </section>
 
-      <section className='relative top-0 sm:-top-15 flex justify-between items-center my-2 mx-2 lg:mx-125 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='relative top-0 sm:-top-17.5 flex justify-between items-center my-2 mx-2 lg:mx-125 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
           // <span className={sectorHidden}>SECTOR:</span> INTERESTING LINKS
         </div>
@@ -146,10 +146,10 @@ const Homehub = () => {
           <span className={sectorHidden}>STATUS:</span> SEE MORE
         </div>
       </section>
-      <section aria-label="Links" className="flex flex-col mx-auto w-full
-        items-center justify-center text-[#41533b] space-y-5 sm:scale-115 md:scale-125"
+      <section aria-label="Links" className="flex flex-col mx-auto sm:w-[87%] md:w-[80%]
+        items-center justify-center text-[#41533b] space-y-10 sm:scale-115 md:scale-125"
       >
-        <div className="flex flex-col sm:flex-row gap-5 w-auto sm:w-full items-center justify-center mx-auto">
+        <div className="flex flex-col sm:flex-row gap-10 w-auto sm:w-full items-center justify-center mx-auto">
           <div className={linkStuff}>
             <div className="relative top-2 h-8 w-full -mt-7">
               <svg
@@ -245,7 +245,7 @@ const Homehub = () => {
             </Link>
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row gap-5 w-auto sm:w-full items-center justify-center mx-auto">
+        <div className="flex flex-col sm:flex-row gap-10 w-auto sm:w-full items-center justify-center mx-auto">
           <div className={linkStuff}>
             <div className="relative top-2 h-8 w-full -mt-7">
               <svg
