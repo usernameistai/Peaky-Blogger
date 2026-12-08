@@ -1,15 +1,22 @@
-import { useState, type SubmitEvent } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaCloudArrowUp, FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
 import { Link } from "react-router-dom";
+import Loader from "../Loader";
 
 const New = () => {
   const navigate = useNavigate();
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   const handleCreateWalk = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setIsSubmitting(true);
     setError("");
 
     const formData = new FormData(e.currentTarget);
@@ -53,6 +60,9 @@ const New = () => {
     } catch (err) {
       console.error("Create walk error:", err);
       setError("Unable to contact the server");
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
     }
   };
 
@@ -100,11 +110,8 @@ const New = () => {
               {error}
             </p>
           )}
-          <form action="/walks" 
-            method="POST" 
-            noValidate 
-            encType="multipart/form-data"
-            onSubmit={handleCreateWalk}
+          {isSubmitting && <Loader />}
+          <form noValidate onSubmit={handleCreateWalk}
             className="mx-auto flex w-full max-w-3xl flex-col space-y-5 rounded-lg border
              border-white/50 bg-[#41533b]/70 p-6 sm:p-8 text-white backdrop-blur-md
               inset-shadow-[0_0_25px_rgba(255,255,255,0.25)]"
@@ -193,14 +200,15 @@ const New = () => {
 
             {/* Submit */}
             <div className="pt-2">
-              <button type="submit" className="group w-full text-center rounded-md border
-                border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-                tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+              <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}
+                className="group w-full text-center rounded-md border
+                  border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
+                  tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
+                  inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
+                  hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
+                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
               >
-                Add Walk
+                {isSubmitting ? 'Adding walk...' : 'Add walk'}
               </button>
             </div>
 
