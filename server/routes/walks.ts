@@ -1,6 +1,6 @@
 import express from "express";
 import catchAsync from "../utils/catchAsync.js";
-import { createWalk, deleteWalk, index, renderEditForm, renderNewForm, searchWalk, showWalk, updateWalk } from "../controllers/walks.controller.js";
+import { createWalk, deleteWalk, index, renderEditForm, searchWalk, showWalk, updateWalk } from "../controllers/walks.controller.js";
 import { isAuthor, isLoggedIn, validateWalk } from "../middleware.js";
 import multer from "multer";
 import { storage } from "../cloudinary/index.js";
@@ -11,8 +11,6 @@ const router = express.Router({ mergeParams: true });
 router.route('/')
     .get(catchAsync(index))
     .post(isLoggedIn, upload.array('image'), validateWalk, catchAsync(createWalk));
-
-// router.get('/new', isLoggedIn, renderNewForm);
 
 router.get('/search', searchWalk);
 

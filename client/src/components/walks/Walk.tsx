@@ -252,10 +252,56 @@ const Walk = () => {
                 {walk.description}
               </p>
             </div>
+            
             {/* Walk information */}
             <ul className="divide-y divide-[#41533b]/15 border-t border-[#41533b]/15">
               <li className="px-5 py-3 text-sm text-[#41533b]/70">
                 {walk.location}
+              </li>
+              <li className="space-y-2 my-2">
+                {/* Pub / Restaurant */}
+                {walk.pubrest?.title && (
+                  <details className="text-left space-y-2 cursor-pointer">
+                    <summary className="text-lg">
+                      Public Hs. / Restaurant: <span className="font-semibold">{walk.pubrest.title}</span>
+                    </summary>
+
+                    {walk.pubrest.foodItems?.map((item, index) => (
+                      <div key={index} className="flex justify-between gap-4 mx-5">
+                        <span>{item.description}</span>
+                        <span className="font-semibold whitespace-nowrap">
+                          £{Number(item.price).toFixed(2)}
+                        </span>
+                      </div>
+                    ))}
+                  </details>
+                )}
+
+                {/* Cafe */}
+                {walk.cafe?.title && (
+                  <details className="text-left space-y-2 cursor-pointer">
+                    <summary className="text-lg">
+                      Cafe: <span className="font-semibold">{walk.cafe.title}</span>
+                    </summary>
+
+                    {walk.cafe.foodItems?.map((item, index) => (
+                      <div key={index} className="flex justify-between gap-4 mx-5">
+                        <span>{item.description}</span>
+                        <span className="font-semibold whitespace-nowrap">
+                          £{Number(item.price).toFixed(2)}
+                        </span>
+                      </div>
+                    ))}
+                  </details>
+                )}
+
+                {/* Picnic Spot */}
+                {walk.picnicspot?.trim() && (
+                  <details className="text-left space-y-2 cursor-pointer">
+                    <summary className="text-lg">Picnic Spot</summary>
+                    <p className="whitespace-pre-line mx-5">{walk.picnicspot}</p>
+                  </details>
+                )}
               </li>
 
               <li className="flex justify-between text-sm px-5 py-3">
@@ -267,7 +313,6 @@ const Walk = () => {
                 <span>Created by</span> 
                 <span className="font-semibold">{walk.author?.username}</span>
               </li>
-
             </ul>
 
             {/* Author controls */}
@@ -289,6 +334,7 @@ const Walk = () => {
 
               </div>
             )}
+            
             {/* Navigation */}
             <div className="flex flex-row justify-center gap-4 pt-5 border-t border-black/50">
               <Link to="/walks" className={`${buttonStyles} w-full text-[14px] sm:text-sm`}
@@ -308,7 +354,6 @@ const Walk = () => {
 
             </div>
           </article>
-
 
           {/* Map and reviews */}
           <aside className="flex flex-col gap-6 md:col-span-5 rounded-xl">

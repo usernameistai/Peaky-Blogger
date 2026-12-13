@@ -94,3 +94,12 @@ body {
     scroll-behavior: auto;
   }
 }
+
+@keyframes knight-rider {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}

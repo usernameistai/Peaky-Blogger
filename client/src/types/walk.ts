@@ -3,6 +3,11 @@ export interface UserProps {
   username: string;
 };
 
+export interface FoodItemProps {
+  description: string;
+  price: number;
+}
+
 export interface WalkImageProps {
   url: string;
   filename: string;
@@ -22,6 +27,15 @@ export interface WalkListItemProps {
   title: string;
   description: string;
   location: string;
+  pubrest?: {
+    title: string,
+    foodItems: FoodItemProps[];
+  };
+  cafe?: {
+    title: string,
+    foodItems: FoodItemProps[];
+  };
+  picnicspot?: string;
   images: WalkImageProps[];
   geometry: {
     type: "Point";
@@ -31,10 +45,10 @@ export interface WalkListItemProps {
 
 export interface WalkDataProps extends WalkListItemProps {
   price: number;
-  geometry: {
-    type: "Point";
-    coordinates: [number, number];
-  };
+  // geometry: {
+  //   type: "Point";
+  //   coordinates: [number, number];
+  // };
   author: UserProps;
   reviews: ReviewDataProps[];
-}
+};

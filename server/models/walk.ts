@@ -21,6 +21,11 @@ interface IWalkImage {
   filename: string;
 };
 
+export interface FoodItem {
+  description: string;
+  price: number;
+};
+
 export interface IWalk extends Document {
   title: string;
   images: IWalkImage[];
@@ -31,6 +36,16 @@ export interface IWalk extends Document {
   price: number;
   description: string;
   location: string;
+
+  pubrest?: {
+    title: string;
+    foodItems: FoodItem[];
+  };
+  cafe?: {
+    title: string;
+    foodItems: FoodItem[];
+  };
+  picnicspot?: string;
   journey: string;
   foodplace: string;
   opinion: string;
@@ -52,20 +67,28 @@ const WalkSchema = new Schema<IWalk>({
   },
   images: [ImageSchema],
   geometry: {
-    type: {
-      type: String,
-      enum: [ 'Point'],
-      required: true
-    },
-    coordinates: {
-      type: [Number],
-      required: true
-    }
+    type: { type: String, enum: [ 'Point'], required: true },
+    coordinates: { type: [Number], required: true }
   },
   price: { type: Number, required: true, min: 0 },
   description: { type: String, required: true, trim: true },
   location: { type: String, required: true, trim: true },
-  // url: { type: String, required: true, trim: true },
+
+  pubrest: {
+    title: { type: String, trim: true },
+    foodItems: [{ 
+      description: { type: String, trim: true }, 
+      price: { type: Number, min: 0 } 
+    }]
+  },
+  cafe: {
+    title: { type: String, trim: true },
+    foodItems: [{ 
+      description: { type: String, trim: true }, 
+      price: { type: Number, min: 0 } 
+    }]
+  },
+  picnicspot: { type:String, trim: true },
   url: { type: String, trim: true },
   file: { type: String, trim: true},
   name: { type: String, trim: true },

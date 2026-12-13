@@ -62,7 +62,7 @@ const MapOfWalk = ({ className, mapStyle }: MapProps) => {
 
     mapboxgl.accessToken = mapBoxToken;
 
-    console.log("Walks:", walk);
+    // console.log("Walks:", walk);
 
     const map = new mapboxgl.Map({
       container: mapContainerRef.current!,

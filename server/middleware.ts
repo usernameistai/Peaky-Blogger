@@ -1,6 +1,6 @@
 import { walkSchema, reviewSchema } from "./schemas.js";
 import ExpressError from "./utils/ExpressError.js";
-import Walk from "./models/walk.js";
+import Walk, { FoodItem } from "./models/walk.js";
 import Review from "./models/review.js";
 import type { RequestHandler } from "express";
 import type { ValidationErrorItem } from "joi";
@@ -19,7 +19,28 @@ export const isLoggedIn: RequestHandler = (req, res, next) => {
 };
 
 export const validateWalk: RequestHandler = (req, res, next) => {
-  const { error, value } = walkSchema.validate(req.body);
+  const walk = req.body.walk;
+
+  if (walk) {
+    for (const section of ["pubrest", "cafe"] as const) {
+      if (Array.isArray(walk[section]?.foodItems)) {
+        walk[section].foodItems = walk[section].foodItems.filter(
+          (item: FoodItem) =>
+            Boolean(item.description?.trim()) ||
+            (item.price !== undefined && item.price !== null && String(item.price).trim() !== "")
+        );
+
+        if (walk[section].foodItems.length === 0) {
+          delete walk[section].foodItems;
+        }
+      }
+    }
+  }
+
+  const { error, value } = walkSchema.validate(req.body, {
+    convert: true
+  });
+
   if (error) {
     const msg = error.details
       .map((el: ValidationErrorItem) => el.message)

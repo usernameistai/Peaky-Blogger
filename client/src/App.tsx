@@ -19,9 +19,11 @@ import EditWalk from './components/walks/EditWalk';
 import Loader from './components/Loader';
 
 const App: FC = () => {
-  const { data: user, isPending: authLoading, isLoading: isUserLoading } = useUser();
+  const { data: user, isPending: authLoading, isLoading: isUserLoading, isError } = useUser();
 
-  if (isUserLoading) return <><Loader /></>;
+  if (isUserLoading) return <Loader />;
+
+  if (isError) return <div>Unable to connect to the server: {isError}</div>;
 
   return (
     <>
