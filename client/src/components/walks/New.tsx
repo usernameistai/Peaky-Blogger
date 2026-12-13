@@ -84,7 +84,7 @@ const New = () => {
           />
           <input type="number" name="walk[pubrest][foodItems][${itemCountPubRest}][price]" 
             placeholder="0.0" min="0" step="0.01" 
-            class="peer w-fit rounded-md border border-white/50
+            class="peer w-1/3 sm:w-fit rounded-md border border-white/50
           bg-white px-4 py-2 text-[#41533b] outline-none
           focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
           />
@@ -92,7 +92,8 @@ const New = () => {
             class="px-4 py-2 bg-red-300 text-sm text-red-500
             rounded-md font-semibold hover:text-red-700"
           >
-            Remove
+            <span class="hidden sm:inline-flex">Remove</span>
+            <span class="inline-flex sm:hidden">-</span>
           </button>
         </div>
       </div>
@@ -122,7 +123,7 @@ const New = () => {
           />
           <input type="number" name="walk[cafe][foodItems][${itemCountCafe}][price]" 
             placeholder="0.0" min="0" step="0.01" 
-            class="peer w-fit rounded-md border border-white/50
+            class="peer w-1/3 sm:w-fit rounded-md border border-white/50
           bg-white px-4 py-2 text-[#41533b] outline-none
           focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
           />
@@ -130,7 +131,8 @@ const New = () => {
             class="px-4 py-2 bg-red-300 text-sm text-red-500
             rounded-md font-semibold hover:text-red-700"
           >
-            Remove
+            <span class="hidden sm:inline-flex">Remove</span>
+            <span class="inline-flex sm:hidden">-</span>
           </button>
         </div>
       </div>
@@ -226,7 +228,7 @@ const New = () => {
             {/* Price */}
             <div className="space-y-2">
               <label htmlFor="price" className="flex text-left font-semibold tracking-wide">
-                Walk Price / Meal and Beers Cost
+                Walk Price / Car Park
               </label>
               <div className="relative">
                 <span className="absolute left-0 top-0 flex h-full items-center
@@ -276,7 +278,7 @@ const New = () => {
                     />
                     <input type="number" name="walk[pubrest][foodItems][0][price]" 
                       id="" placeholder="0.0" min="0" step="0.01" 
-                      className="peer w-fit rounded-md border border-white/50 bg-white
+                      className="peer w-1/4 sm:w-fit rounded-md border border-white/50 bg-white
                         px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b]
                         focus:ring-2 focus:ring-[#41533b]/30"
                     />
@@ -294,7 +296,6 @@ const New = () => {
                 <div id="foodItemPlacePubRest" />
 
               </details>
-
             </div>
 
             {/* Cafe plus items for food and price */}
@@ -328,7 +329,7 @@ const New = () => {
                     />
                     <input type="number" name="walk[cafe][foodItems][0][price]" 
                       id="" placeholder="0.0" min="0" step="0.01" 
-                      className="peer w-fit rounded-md border border-white/50
+                      className="peer w-1/4 sm:w-fit rounded-md border border-white/50
                     bg-white px-4 py-2 text-[#41533b] outline-none
                     focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
                     />
@@ -344,11 +345,8 @@ const New = () => {
                   + Add more items
                 </button>
                 <div id="foodItemPlaceCafe" />
-
               </details>
-
             </div>
-
 
             {/* Picnic Spots */}
             <div className="space-y-2">
