@@ -9,7 +9,7 @@ import Rating from "./Rating";
 
 import { FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
-import { Trash2Icon } from "@animateicons/react/lucide";
+import { MinusIcon, PlusIcon, Trash2Icon } from "@animateicons/react/lucide";
 
 const Walk = () => {
   const { id } = useParams();
@@ -126,7 +126,7 @@ const Walk = () => {
   if (deleteError) return <p>{deleteError}</p>;
   if (!walk) return <p>Walk not found.</p>;
 
-  const buttonStyles = "group text-center rounded-md border border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold stracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
+  const buttonStyles = "group w-full sm:w-fit text-center rounded-md border-1.5 border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
 
   return (
     <>
@@ -160,6 +160,8 @@ const Walk = () => {
            text-[#41533b] shadow-lg relative rounded-lg border-2 border-[#41533b]/50
              p-5 backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)] mx-3"
           >
+
+            {/* Corner Decoration */}
             <span aria-hidden="true" className="pointer-events-none absolute 
               -top-3 -left-3 sm:-left-3 lg:-left-3 h-10 w-10 border-l-3 
               border-t-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
@@ -168,6 +170,8 @@ const Walk = () => {
               -bottom-3 -right-3 sm:-right-3 lg:-right-3 h-10 w-10 border-b-3 
               border-r-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
             />
+
+            {/* SVG */}
             <div className="relative top-4 h-9 w-full -mt-6">
               <svg
                 aria-hidden="true"
@@ -247,7 +251,7 @@ const Walk = () => {
             )}
 
             {/* Card body */}
-            <div className="space-y-4 px-1 py-5 sm:p-7">
+            <div className="space-y-2 px-1 py-5 sm:p-7">
               <p className="text-left leading-relaxed whitespace-pre-line">
                 {walk.description}
               </p>
@@ -258,12 +262,16 @@ const Walk = () => {
               <li className="px-5 py-3 text-sm text-[#41533b]/70">
                 {walk.location}
               </li>
-              <li className="space-y-2 my-2">
-                {/* Pub / Restaurant */}
+              {/* Pub / Restaurant */}
+              <li className="space-y-2 my-2 bg-white/70 px-4 py-2 rounded-lg">
                 {walk.pubrest?.title && (
-                  <details className="text-left space-y-2 cursor-pointer">
-                    <summary className="text-lg">
-                      Public Hs. / Restaurant: <span className="font-semibold">{walk.pubrest.title}</span>
+                  <details className="group/details text-left space-y-2 cursor-pointer">
+                    <summary className="group relative flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <span className="font-semibold">{walk.pubrest.title}</span>
+                      <span className="flex items-center text-lg font-bold leading-none">
+                        <span className="group-open/details:hidden"><PlusIcon size={20}/> </span>
+                        <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
+                      </span>
                     </summary>
 
                     {walk.pubrest.foodItems?.map((item, index) => (
@@ -279,9 +287,13 @@ const Walk = () => {
 
                 {/* Cafe */}
                 {walk.cafe?.title && (
-                  <details className="text-left space-y-2 cursor-pointer">
-                    <summary className="text-lg">
-                      Cafe: <span className="font-semibold">{walk.cafe.title}</span>
+                  <details className="group/details text-left space-y-2 cursor-pointer">
+                    <summary className="group relative flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <span className="font-semibold">{walk.cafe.title}</span>
+                      <span className="flex items-center text-lg font-bold leading-none">
+                        <span className="group-open/details:hidden"><PlusIcon size={20}/> </span>
+                        <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
+                      </span>
                     </summary>
 
                     {walk.cafe.foodItems?.map((item, index) => (
@@ -297,18 +309,24 @@ const Walk = () => {
 
                 {/* Picnic Spot */}
                 {walk.picnicspot?.trim() && (
-                  <details className="text-left space-y-2 cursor-pointer">
-                    <summary className="text-lg">Picnic Spot</summary>
+                  <details className="group/details text-left space-y-2 cursor-pointer">
+                    <summary className="group relative flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <span>Picnic Spot</span>
+                      <span className="flex items-center text-lg font-bold leading-none">
+                        <span className="group-open/details:hidden"><PlusIcon size={20}/> </span>
+                        <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
+                      </span>
+                    </summary>
                     <p className="whitespace-pre-line mx-5">{walk.picnicspot}</p>
                   </details>
                 )}
               </li>
-
+              {/* Travelling Cost */}
               <li className="flex justify-between text-sm px-5 py-3">
-                <span className="">Money spent </span>
+                <span className="">Money spent travelling</span>
                 <span className="font-semibold">£{Number(walk.price).toFixed(2)}</span>
               </li>
-
+              {/* Author / Owner */}
               <li className="flex justify-center px-5 py-3 text-sm gap-x-1">
                 <span>Created by</span> 
                 <span className="font-semibold">{walk.author?.username}</span>
@@ -317,18 +335,19 @@ const Walk = () => {
 
             {/* Author controls */}
             {isAuthor && (
-              <div className="flex flex-wrap justify-center sm:justify-between gap-4 mt-5 border-t
-              border-[#41533b]/20 p-5"
+              <div className="flex flex-row justify-between gap-4 mt-5 
+                border-t-2 border-l border-r
+              border-[#41533b]/20 p-5 bg-white/70 rounded-lg mb-2"
               >
-                <Link to={`/walks/${walk._id}/edit`} className={`${buttonStyles} w-75 sm:w-50`}
+                <Link to={`/walks/${walk._id}/edit`} className={`${buttonStyles} w-fit hover:bg-yellow-400`}
                 >
-                  Edit Walk
+                  Edit <span className="hidden sm:inline">Walk</span>
                 </Link>
 
                 <form onSubmit={handleDeleteWalk} method="DELETE">
-                  <button type="submit" className={`${buttonStyles} w-75 sm:w-50`}
+                  <button type="submit" className={`${buttonStyles} w-fit hover:bg-red-400`}
                   >
-                    Delete Walk
+                    Delete <span className="hidden sm:inline">Walk</span>
                   </button>
                 </form>
 
@@ -336,18 +355,23 @@ const Walk = () => {
             )}
             
             {/* Navigation */}
-            <div className="flex flex-row justify-center gap-4 pt-5 border-t border-black/50">
-              <Link to="/walks" className={`${buttonStyles} w-full text-[14px] sm:text-sm`}
+            <div className="flex flex-row justify-center gap-4 pt-5 border-b-2 border-r border-l border-[#41533b]/20
+              bg-white/70 py-4 px-2 rounded-lg"
+            >
+              <Link to="/walks" 
+                className={`${buttonStyles} tracking-wide w-full text-[14px] sm:text-sm`}
               >
                 All Walks
               </Link>
 
-              <Link to="/homehub" className={`${buttonStyles} w-full text-[14px] sm:text-sm`}
+              <Link to="/homehub" 
+                className={`${buttonStyles} tracking-wide w-full text-[14px] sm:text-sm`}
               >
                 <span className="hidden sm:inline-flex">PB</span> HomeHub
               </Link>
 
-              <Link to="/walks-map" className={`${buttonStyles} w-full text-[14px] sm:text-sm`}
+              <Link to="/walks-map" 
+                className={`${buttonStyles} tracking-wide w-full text-[14px] sm:text-sm`}
               >
                 <span className="hidden sm:inline-flex">PB Walks</span> Map
               </Link>
@@ -392,7 +416,7 @@ const Walk = () => {
             <section className="space-y-4">
               {walk.reviews?.slice(0, 10).reverse().map((review) => (
                 <article key={review._id} className="rounded-xl border border-white/50
-                  bg-white/90 pt-5 pr-5 pl-5 text-[#41533b] shadow-md
+                  bg-white/90 px-5 py-2.5 text-[#41533b] shadow-md
                   transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
                   {/* Rating */}
@@ -401,10 +425,7 @@ const Walk = () => {
                       {"★".repeat(review.rating)}
                       {"☆".repeat(5 - review.rating)}
                     </span>
-
-                    <span className="text-sm text-[#41533b]/70">
-                      Rated: {review.rating} stars
-                    </span>
+                    <span className="text-sm text-[#41533b]/70">Rated: {review.rating} stars</span>
                   </div>
 
                   <h3 className="mb-2 text-sm font-semibold text-[#41533b]/70">
@@ -412,11 +433,8 @@ const Walk = () => {
                   </h3>
 
                   <p className="leading-relaxed">
-                    <span className="font-semibold">
-                      {review.author?.username}:
-                    </span>
-                    {" "}
-                    {review.body}
+                    <span className="font-semibold">{review.author?.username}:</span>
+                    <span className="ml-2">{review.body}</span>
                   </p>
 
                   {isAuthor && (

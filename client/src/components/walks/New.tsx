@@ -212,7 +212,7 @@ const New = () => {
             {/* Location */}
             <div className="space-y-2">
               <label htmlFor="location" className="flex text-left font-semibold tracking-wide">
-                Location (include county, country)
+                Walk Location (inc. location, county)
               </label>
               <input type="text" name="walk[location]" id="location" required 
                 className="peer w-full rounded-md border border-white/50 bg-white 
@@ -359,11 +359,10 @@ const New = () => {
               />
             </div>
 
-
             {/* Description */}
             <div className="space-y-2">
               <label htmlFor="description" className="flex text-left font-semibold tracking-wide">
-                Description
+                Walk Description
               </label>
               <textarea id="description" name="walk[description]" required
                 className="peer min-h-32 w-full resize-y rounded-md border border-white/50

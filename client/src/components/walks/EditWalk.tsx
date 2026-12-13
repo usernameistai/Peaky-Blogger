@@ -38,6 +38,84 @@ const EditWalk = () => {
     }
   };
 
+  const addMenuItemPubRest = () => {
+    const foodItemPubRest = document.getElementById("foodItemPlacePubRest");
+    if (!foodItemPubRest) return;
+
+    const itemCountPubRest = 1;
+    foodItemPubRest.insertAdjacentHTML("beforeend", `
+      <div class="food-item">
+        <label class="flex text-left font-semibold tracking-wide">
+          Food Item / Price
+        </label>
+        <div class="flex justify-between gap-2">
+          <input type="text" name="walk[pubrest][foodItems][${itemCountPubRest}][description]"
+            class="peer w-full rounded-md border border-white/50
+          bg-white px-4 py-2 text-[#41533b] outline-none
+          focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+          />
+          <input type="number" name="walk[pubrest][foodItems][${itemCountPubRest}][price]" 
+            placeholder="0.0" min="0" step="0.01" 
+            class="peer w-1/3 sm:w-fit rounded-md border border-white/50
+          bg-white px-4 py-2 text-[#41533b] outline-none
+          focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+          />
+          <button type="button"
+            class="px-4 py-2 bg-red-300 text-sm text-red-500
+            rounded-md font-semibold hover:text-red-700"
+          >
+            <span class="hidden sm:inline-flex">Remove</span>
+            <span class="inline-flex sm:hidden">-</span>
+          </button>
+        </div>
+      </div>
+    `);
+
+    const newItem = foodItemPubRest.querySelector(".food-item:last-child");
+    newItem?.querySelector("button")?.addEventListener("click", () => {
+      newItem.remove();
+    });
+  };
+  
+  const addMenuItemCafe = () => {
+    const foodItemCafe = document.getElementById("foodItemPlaceCafe");
+    if (!foodItemCafe) return;
+
+    const itemCountCafe = 1;
+    foodItemCafe.insertAdjacentHTML("beforeend", `
+      <div class="food-item-cafe">
+        <label class="flex text-left font-semibold tracking-wide">
+          Food Item / Price
+        </label>
+        <div class="flex justify-between gap-2">
+          <input type="text" name="walk[cafe][foodItems][${itemCountCafe}][description]"
+            class="peer w-full rounded-md border border-white/50
+          bg-white px-4 py-2 text-[#41533b] outline-none
+          focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+          />
+          <input type="number" name="walk[cafe][foodItems][${itemCountCafe}][price]" 
+            placeholder="0.0" min="0" step="0.01" 
+            class="peer w-1/3 sm:w-fit rounded-md border border-white/50
+          bg-white px-4 py-2 text-[#41533b] outline-none
+          focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+          />
+          <button type="button"
+            class="px-4 py-2 bg-red-300 text-sm text-red-500
+            rounded-md font-semibold hover:text-red-700"
+          >
+            <span class="hidden sm:inline-flex">Remove</span>
+            <span class="inline-flex sm:hidden">-</span>
+          </button>
+        </div>
+      </div>
+    `);
+
+    const newItem = foodItemCafe.querySelector(".food-item-cafe:last-child");
+    newItem?.querySelector("button")?.addEventListener("click", () => {
+      newItem.remove();
+    });
+  };
+
   if (isPending) return <p>Loading walk...</p>;
 
   if (error) return <p>{error.message}</p>;
@@ -144,6 +222,127 @@ const EditWalk = () => {
               <p className="hidden text-sm text-green-100 peer-valid:block">
                 Looking good! Nice pricing...
               </p>
+            </div>
+
+            {/* Pub / Restaurant plus items for food and price */}
+            <div className="space-y-2">
+              <details className="cursor-pointer space-y-2">
+                <summary className="group relative flex justify-between font-semibold tracking-wide
+                 hover:text-[#41533b] transition-all duration-200 ease-in-out"
+                >
+                  <span>Public House / Restaurant</span>
+                  <span className="absolute top-3 left-20 h-0.5 w-7/8 overflow-hidden">
+                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b]
+                      shadow-[0_0_10px_#22d3ee] opacity-0 group-hover:opacity-100
+                      group-hover:animate-knight-rider transition-all duration-200 ease-in-out"
+                    />
+                  </span>
+                </summary>
+                <input type="text" name="walk[pubrest][title]" defaultValue={walk.pubrest?.title} id="title"
+                  className="peer w-full rounded-md border border-white/50 bg-white 
+                    px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b]
+                    focus:ring-2 focus:ring-[#41533b]/30"
+                />
+                <div className="flex flex-col">
+                  <label className="flex text-left font-semibold tracking-wide">
+                    Food Item / Price
+                  </label>
+                  {walk.pubrest?.foodItems?.map((food, index) => (
+                    <div key={index} className="flex justify-between gap-2">
+                      <input type="text" name={`walk[pubrest][foodItems][${index}][description]`}
+                        defaultValue={food.description}
+                        className="peer w-full mb-2 rounded-md border border-white/50 bg-white 
+                          px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b] 
+                          focus:ring-2 focus:ring-[#41533b]/30"
+                      />
+                      <input type="number" name={`walk[pubrest][foodItems][${index}][price]`} 
+                        defaultValue={food.price}
+                        id="" placeholder="0.0" min="0" step="0.01" 
+                        className="peer w-1/4 sm:w-fit mb-2 rounded-md border border-white/50 bg-white
+                          px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b]
+                          focus:ring-2 focus:ring-[#41533b]/30"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <button type="button" onClick={addMenuItemPubRest} className="group flex justify-end items-right text-right rounded-md border
+                  border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
+                  tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
+                  inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
+                  hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
+                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                >
+                  + Add more items
+                </button>
+                <div id="foodItemPlacePubRest" />
+
+              </details>
+            </div>
+
+            {/* Cafe plus items for food and price */}
+            <div className="space-y-2">
+              <details className="cursor-pointer space-y-2">
+                <summary className="group relative flex justify-between font-semibold tracking-wide
+                 hover:text-[#41533b] transition-all duration-200 ease-in-out"
+                >
+                  <span>Cafe</span>
+                  <span className="absolute top-3 left-20 h-0.5 w-7/8 overflow-hidden">
+                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b]
+                      shadow-[0_0_10px_#22d3ee] opacity-0 group-hover:opacity-100
+                      group-hover:animate-knight-rider transition-all duration-200 ease-in-out"
+                    />
+                  </span>
+                </summary>
+                <input type="text" name="walk[cafe][title]" defaultValue={walk.cafe?.title} id="title"
+                  className="peer w-full rounded-md border border-white/50
+                    bg-white px-4 py-2 text-[#41533b] outline-none
+                    focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+                />
+                <div className="flex flex-col">
+                  <label className="flex text-left font-semibold tracking-wide">
+                    Food Item / Price
+                  </label>
+                  {walk.cafe?.foodItems?.map((food, index) => (
+                    <div key={index} className="flex justify-between gap-2">
+                      <input type="text" name={`walk[cafe][foodItems][${index}][description]`}
+                        defaultValue={food.description}
+                        className="peer w-full mb-2 rounded-md border border-white/50 bg-white 
+                          px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b] 
+                          focus:ring-2 focus:ring-[#41533b]/30"
+                      />
+                      <input type="number" name={`walk[cafe][foodItems][${index}][price]`} 
+                        defaultValue={food.price}
+                        id="" placeholder="0.0" min="0" step="0.01" 
+                        className="peer w-1/4 sm:w-fit mb-2 rounded-md border border-white/50 bg-white
+                          px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b]
+                          focus:ring-2 focus:ring-[#41533b]/30"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <button type="button" onClick={addMenuItemCafe} className="group flex justify-end items-right text-right rounded-md border
+                  border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
+                  tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
+                  inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
+                  hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
+                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                >
+                  + Add more items
+                </button>
+                <div id="foodItemPlaceCafe" />
+              </details>
+            </div>
+
+            {/* Picnic Spots */}
+            <div className="space-y-2">
+              <label htmlFor="picnicspot" className="flex text-left font-semibold tracking-wide">
+                Picnic Spot
+              </label>
+              <textarea name="walk[picnicspot]" defaultValue={walk.picnicspot ?? ""} id="picnicspot" 
+                className="peer min-h-32 w-full resize-y rounded-md border border-white/50
+                bg-white px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b] focus:ring-2
+                focus:ring-[#41533b]/30"
+              />
             </div>
 
             {/* Description */}
