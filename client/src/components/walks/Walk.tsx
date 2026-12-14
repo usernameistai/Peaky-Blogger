@@ -9,7 +9,7 @@ import Rating from "./Rating";
 
 import { FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
-import { CoffeeIcon, MinusIcon, PlusIcon, Trash2Icon, UtensilsIcon } from "@animateicons/react/lucide";
+import { CoffeeIcon, MinusIcon, Trash2Icon, UtensilsIcon } from "@animateicons/react/lucide";
 import { PiPicnicTableDuotone } from "react-icons/pi";
 
 const Walk = () => {
