@@ -97,7 +97,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
         id: 'clusters',
         type: 'circle',
         source: 'walks',
-        slot: 'top',
+        // slot: 'top',
         filter: ['has', 'point_count'],
         paint: {
           'circle-color': [
@@ -129,7 +129,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
         id: 'cluster-count',
         type: 'symbol',
         source: 'walks',
-        slot: 'top',
+        // slot: 'top',
         filter: ['has', 'point_count'],
         layout: {
           'text-field': ['get', 'point_count_abbreviated'],
@@ -142,7 +142,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
         id: 'unclustered-point',
         type: 'circle',
         source: 'walks',
-        slot: 'top',
+        // slot: 'top',
         filter: ['!', ['has', 'point_count']],
         paint: {
           'circle-color': '#11b4da',
@@ -156,7 +156,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
       map.on('click', 'clusters', (e: MapMouseEvent) => {
         console.log("Cluster clicked!!!");
         const features = map.queryRenderedFeatures(e.point, {
-            layers: ['clusters']
+          layers: ['clusters']
         });
         const cluster = features[0];
         if (!cluster) return;
@@ -211,6 +211,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
       map.on('mouseenter', 'clusters', () => {
           map.getCanvas().style.cursor = 'pointer';
       });
+
       map.on('mouseleave', 'clusters', () => {
           map.getCanvas().style.cursor = '';
       });

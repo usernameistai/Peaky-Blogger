@@ -7,12 +7,11 @@ import { Link, useSearchParams } from "react-router-dom";
 import useWalks from "../../hooks/useWalks";
 import { LuTrees } from "react-icons/lu";
 const Map = lazy(() => import("../Map"));
-// import Map from "../Map";
 
 const Walks = () => {
   const [searchParams] = useSearchParams();
   const { data: walks = [], isPending, error } = useWalks();
-  const [activeImage, setActiveImage] = useState(0);
+  const [activeImages, setActiveImages] = useState<Record<string, number>>({});
 
   const searchTerm = searchParams.get("search") ?? "";
   
@@ -84,137 +83,147 @@ const Walks = () => {
           )}
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {displayedWalks.map((walk, index) => (
-              <section key={walk._id} className="w-full p-5">
-                <div className="w-full text-right text-[#41533b]
-                  text-[10px] sm:text-[12px] font-mono font-semibold tracking-[2px]"
-                >
-                  <span className="uppercase">// SECTOR: PEAK DISTRICT // {String(index + 1).padStart(3, "0")}</span>
-                </div>
-                {/* Military file header */}
-                <article className="relative rounded-lg border-2 border-[#41533b]/50
-                  bg-[#f4f1e8]/90 p-5 text-[#41533b] shadow-lg
-                  backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)]"
-                >
-                  <span aria-hidden="true" className="pointer-events-none absolute 
-                    -top-3 -left-3 sm:-left-3 lg:-left-3 h-10 w-10 border-l-3 
-                    border-t-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
-                  />
-                  <span aria-hidden="true" className="pointer-events-none absolute 
-                    -bottom-3 -right-3 sm:-right-3 lg:-right-3 h-10 w-10 border-b-3 
-                    border-r-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
-                  />
-                  <div className="relative top-4 h-9 w-full -mt-6">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 1000 36"
-                      preserveAspectRatio="none"
-                      className="absolute inset-0 h-full w-full"
-                    >
-                      {/* Contrasting file section */}
-                      <path
-                        d="M1 1 H400 L440 32 H999 V11 Q999 1 975 2 H1 Z"
-                        fill="#ded7c1"
-                      />
+            {displayedWalks.map((walk, index) => {
+              const activeImage = activeImages[walk._id] ?? 0;
 
-                      {/* File outline */}
-                      <path
-                        d="M1 1 H400 L440 32 H999"
-                        fill="none"
-                        stroke="#41533b"
-                        strokeWidth="2"
-                        vectorEffect="non-scaling-stroke"
-                      />
-                    </svg>
-
-                    <div className="relative flex h-full items-center justify-end px-4 pb-1">
-                      <span className="font-mono text-[10px] sm:text-xs font-bold
-                        tracking-[2px] text-[#41533b]">
-                        FIELD <span className="lg:hidden">FILE</span> // {String(index + 1).padStart(3, "0")}
-                      </span>
-                    </div>
-
-                  </div>
-                  <div className="relative flex h-full justify-start -top-3 -left-2 text-xs 
-                    font-mono font-bold tracking-[2px] text-[#41533b]"
+              return (
+                <section key={walk._id} className="w-full p-5">
+                  <div className="w-full text-right text-[#41533b]
+                    text-[10px] sm:text-[12px] font-mono font-semibold tracking-[2px]"
                   >
-                    <div className="ml-2">
-                      <div className="inline-block sm:hidden">FIELD OPS. \\</div>
-                      <div className="hidden lg:inline-block">FIELD OPS.</div>
-                      <div className="hidden sm:inline-block lg:hidden">FIELD OPERATIONS</div>
-                    </div>
+                    <span className="uppercase">// SECTOR: PEAK DISTRICT // {String(index + 1).padStart(3, "0")}</span>
                   </div>
-                  <h3 className="mb-3 flex text-2xl font-bold">
-                    {walk.title}
-                  </h3>
+                  {/* Military file header */}
+                  <article className="relative rounded-lg border-2 border-[#41533b]/50
+                    bg-[#f4f1e8]/90 p-5 text-[#41533b] shadow-lg
+                    backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)]"
+                  >
+                    <span aria-hidden="true" className="pointer-events-none absolute 
+                      -top-3 -left-3 sm:-left-3 lg:-left-3 h-10 w-10 border-l-3 
+                      border-t-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+                    />
+                    <span aria-hidden="true" className="pointer-events-none absolute 
+                      -bottom-3 -right-3 sm:-right-3 lg:-right-3 h-10 w-10 border-b-3 
+                      border-r-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+                    />
+                    <div className="relative top-4 h-9 w-full -mt-6">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 1000 36"
+                        preserveAspectRatio="none"
+                        className="absolute inset-0 h-full w-full"
+                      >
+                        {/* Contrasting file section */}
+                        <path
+                          d="M1 1 H400 L440 32 H999 V11 Q999 1 975 2 H1 Z"
+                          fill="#ded7c1"
+                        />
 
-                  {walk.images?.length > 0 && (
-                    <div className="relative overflow-hidden bg-black/10">
-                      <img
-                        src={walk.images[activeImage]?.url || walk.images[0].url}
-                        alt={`${walk.title} image ${activeImage + 1}`}
-                        fetchPriority="high"
-                        className="block aspect-video w-full object-cover"
-                      />
+                        {/* File outline */}
+                        <path
+                          d="M1 1 H400 L440 32 H999"
+                          fill="none"
+                          stroke="#41533b"
+                          strokeWidth="2"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      </svg>
 
-                      {walk.images.length > 1 && (
-                        <>
-                          <button type="button" aria-label="Previous image"
-                            onClick={() => setActiveImage(current => (current - 1 + walk.images.length) % walk.images.length)}
-                            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full
-                            bg-black/50 px-3 py-2 text-2xl text-white hover:bg-black/75 transition"
-                          >
-                            &#8249;
-                          </button>
+                      <div className="relative flex h-full items-center justify-end px-4 pb-1">
+                        <span className="font-mono text-[10px] sm:text-xs font-bold
+                          tracking-[2px] text-[#41533b]">
+                          FIELD <span className="lg:hidden">FILE</span> // {String(index + 1).padStart(3, "0")}
+                        </span>
+                      </div>
 
-                          {/* Next */}
-                          <button type="button" aria-label="Next image"
-                            onClick={() => setActiveImage(current => (current + 1) % walk.images.length)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full
-                            bg-black/50 px-3 py-2 text-2xl text-white hover:bg-black/75 transition"
-                          >
-                            &#8250;
-                          </button>
-
-                          {/* Image counter */}
-                          <span className="absolute bottom-3 right-3 rounded-md bg-black/60 px-3 py-1 text-sm text-white">
-                            {activeImage + 1} / {walk.images.length}
-                          </span>
-                        </>
-                      )}
                     </div>
-                  )}
-
-                  <p className="mt-2 mb-4 leading-relaxed text-left">
-                    {walk.description
-                      ? walk.description.substring(0, 110) + "..."
-                      : "No description provided."}
-                  </p>
-
-                  <p className="mb-5 text-sm text-[#41533b]/70 text-left">
-                    {walk?.location || "Location unavailable"}
-                  </p>
-                  <div className="mt-5 border-t border-[#41533b]/25 pt-4">
-                    <Link to={`/walks/${walk._id}`} aria-label={`Open field report for ${walk.title}`}
-                      className="group flex w-full items-center justify-between rounded-md border
-                      border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-                        tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                        inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                        hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                    <div className="relative flex h-full justify-start -top-3 -left-2 text-xs 
+                      font-mono font-bold tracking-[2px] text-[#41533b]"
                     >
-                      <span>OPEN FIELD REPORT</span>
+                      <div className="ml-2">
+                        <div className="inline-block sm:hidden">FIELD OPS. \\</div>
+                        <div className="hidden lg:inline-block">FIELD OPS.</div>
+                        <div className="hidden sm:inline-block lg:hidden">FIELD OPERATIONS</div>
+                      </div>
+                    </div>
+                    <h3 className="mb-3 flex text-2xl font-bold">
+                      {walk.title}
+                    </h3>
 
-                      <span className="text-xl transition-transform duration-200
-                        group-hover:translate-x-1">
-                        →
-                      </span>
-                    </Link>
-                  </div>
+                    {walk.images?.length > 0 && (
+                      
+                      <div className="relative overflow-hidden bg-black/10">
+                        <img
+                          src={walk.images[activeImage]?.url || walk.images[0].url}
+                          alt={`${walk.title} image ${activeImage + 1}`}
+                          fetchPriority="high"
+                          className="block aspect-video w-full object-cover"
+                        />
 
-                </article>
-              </section>
-            ))}
+                        {walk.images.length > 1 && (
+                          <>
+                            <button type="button" aria-label="Previous image" className="absolute left-3 top-1/2 
+                              -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-2xl text-white hover:bg-black/75 transition"
+                              // onClick={() => setActiveImages(current => (current - 1 + walk.images.length) % walk.images.length)}
+                              onClick={() => setActiveImages(current => ({
+                                ...current,
+                                [walk._id]: (activeImage - 1 + walk.images.length) % walk.images.length
+                              }))}
+                            >
+                              &#8249;
+                            </button>
+
+                            {/* Next */}
+                            <button type="button" aria-label="Next image" className="absolute right-3 top-1/2 
+                              -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-2xl text-white hover:bg-black/75 transition"
+                              // onClick={() => setActiveImage(current => (current + 1) % walk.images.length)}
+                              onClick={() => setActiveImages(current => ({
+                                ...current,
+                                [walk._id]: (activeImage + 1) % walk.images.length
+                              }))}
+                            >
+                              &#8250;
+                            </button>
+
+                            {/* Image counter */}
+                            <span className="absolute bottom-3 right-3 rounded-md bg-black/60 px-3 py-1 text-sm text-white">
+                              {activeImage + 1} / {walk.images.length}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    )}
+
+                    <p className="mt-2 mb-4 leading-relaxed text-left">
+                      {walk.description
+                        ? walk.description.substring(0, 110) + "..."
+                        : "No description provided."}
+                    </p>
+
+                    <p className="mb-5 text-sm text-[#41533b]/70 text-left">
+                      {walk?.location || "Location unavailable"}
+                    </p>
+                    <div className="mt-5 border-t border-[#41533b]/25 pt-4">
+                      <Link to={`/walks/${walk._id}`} aria-label={`Open field report for ${walk.title}`}
+                        className="group flex w-full items-center justify-between rounded-md border
+                        border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
+                          tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
+                          inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
+                          hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
+                          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                      >
+                        <span>OPEN FIELD REPORT</span>
+
+                        <span className="text-xl transition-transform duration-200
+                          group-hover:translate-x-1">
+                          →
+                        </span>
+                      </Link>
+                    </div>
+
+                  </article>
+                </section>
+            )})}
 
             {searchTerm && filteredWalks.length === 0 && (
               <p>No walks found matching "{searchTerm}".</p>
