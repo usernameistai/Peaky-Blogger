@@ -355,13 +355,13 @@ const Walk = () => {
             )}
             
             {/* Navigation */}
-            <div className="flex flex-row justify-center gap-4 pt-5 border-b-2 border-r border-l border-[#41533b]/20
+            <div className="flex flex-row justify-between gap-4 pt-5 border-b-2 border-r border-l border-[#41533b]/20
               bg-white/70 py-4 px-2 rounded-lg"
             >
               <Link to="/walks" 
                 className={`${buttonStyles} tracking-wide w-full text-[14px] sm:text-sm`}
               >
-                All Walks
+                <span className="hidden sm:inline-flex">All</span> Walks
               </Link>
 
               <Link to="/homehub" 
