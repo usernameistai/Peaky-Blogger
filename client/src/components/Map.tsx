@@ -28,40 +28,86 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
         location: walk.location,
         description: walk.description,
         // popUpMarkup: `
-        //   <div class="relative -top-3 p-3 rounded-3xl font-mono">
-        //     <strong class="text-lg font-semibold">
-        //       <a href="/walks/${walk._id}" class="text-green-800 no-underline hover:underline">
-        //         ${walk.title}
+        //   <div class="min-w-60 overflow-hidden rounded-xl border border-emerald-800 bg-emerald-950 font-mono text-stone-100 shadow-2xl">
+
+        //     <div class="border-b border-emerald-800 bg-emerald-900/50 px-4 py-2">
+        //       <div class="flex items-center justify-between">
+        //         <span class="text-[10px] font-bold tracking-[0.2em] text-emerald-400">
+        //           PB. FIELD OPS.
+        //         </span>
+        //         <span class="text-[10px] tracking-wider text-stone-400">
+        //           WALK RECORD
+        //         </span>
+        //       </div>
+        //     </div>
+
+        //     <div class="p-4">
+
+        //       <h3 class="mb-3 text-lg font-bold leading-snug text-white">
+        //         <a href="/walks/${walk._id}"
+        //           class="no-underline transition-colors hover:text-emerald-300">
+        //           ${walk.title}
+        //         </a>
+        //       </h3>
+
+        //       <div class="mb-3 h-px bg-gradient-to-r from-emerald-600 via-emerald-800 to-transparent"></div>
+
+        //       <p class="text-left text-xs leading-relaxed text-stone-300">
+        //         ${walk.description.substring(0, 70)}...
+        //       </p>
+
+        //       <div class="mt-4 flex items-start gap-2 rounded-lg border border-emerald-800/70 bg-emerald-900/40 p-2">
+        //         <span class="text-emerald-400">📍</span>
+        //         <span class="text-xs leading-relaxed text-stone-200">
+        //           ${walk.location}
+        //         </span>
+        //       </div>
+
+        //       <a href="/walks/${walk._id}"
+        //         class="mt-4 flex items-center justify-between rounded-lg border border-emerald-700 bg-emerald-800/50 px-3 py-2 text-xs font-bold tracking-widest text-emerald-300 no-underline transition-all hover:border-emerald-500 hover:bg-emerald-700 hover:text-white">
+        //         <span>VIEW WALK DETAILS</span>
+        //         <span>→</span>
         //       </a>
-        //     </strong>
-        //     <p class="mt-2 text-sm text-gray-700 italic">
-        //       ${walk.description.substring(0, 20)}...
-        //     </p>
-        //     <p class="mt-1 text-xs text-gray-500">${walk.location}</p>
-        //   </div>`,
+
+        //     </div>
+        //   </div>
+        //   `
         popUpMarkup: `
-          <div class="min-w-55 rounded-2xl bg-emerald-950 p-4 font-mono text-stone-100 shadow-xl">
-            <div class="mb-3 border-b border-emerald-800 pb-2">
-         
-              <h3 class="mt-1 text-lg font-bold leading-snug text-white">
-                <a href="/walks/${walk._id}" class="no-underline transition-colors hover:text-emerald-300">
+          <div class="min-w-60 overflow-hidden rounded-xl border border-[#687653] bg-[#263522] font-mono text-[#f4f1e8] shadow-2xl">
+
+            <div class="flex items-center justify-between border-b border-[#526346] bg-[#41533b] px-4 py-2">
+              <span class="text-[10px] font-bold tracking-[0.2em] text-[#e2c77a]">
+                PB. FIELD OPS.
+              </span>
+              <span class="text-[10px] tracking-wider text-[#ded7c1]">
+                WALK RECORD
+              </span>
+            </div>
+
+            <div class="p-4">
+              <h3 class="mb-3 text-lg font-bold leading-snug text-white">
+                <a href="/walks/${walk._id}" class="no-underline transition-colors hover:text-[#e2c77a]">
                   ${walk.title}
                 </a>
               </h3>
+
+              <div class="mb-3 h-px bg-[#687653]"></div>
+
+              <p class="text-left text-xs leading-relaxed text-[#ded7c1]">
+                ${walk.description.substring(0, 70)}...
+              </p>
+
+              <div class="mt-4 flex items-center gap-2 rounded-md border border-[#526346] bg-[#35452f] p-2 text-xs text-[#e2c77a]">
+                <span>📍</span>
+                <span class="text-[#f4f1e8]">${walk.location}</span>
+              </div>
+
+              <a href="/walks/${walk._id}" class="mt-4 flex items-center justify-between rounded-md border border-[#687653] bg-[#41533b] px-3 py-2 text-xs font-bold tracking-widest text-[#f4f1e8] no-underline transition-colors hover:bg-[#526b49]">
+                <span>EXPLORE WALK</span>
+                <span>→</span>
+              </a>
             </div>
 
-            <p class="text-sm leading-relaxed text-stone-300 text-left">
-              ${walk.description.substring(0, 50)}...
-            </p>
-
-            <div class="mt-3 flex items-center gap-2 text-xs text-emerald-400">
-              <span>📍</span>
-              <span>${walk.location}</span>
-            </div>
-
-            <a href="/walks/${walk._id}" class="mt-4 text-xs font-semibold tracking-wide text-emerald-300">
-              EXPLORE WALK →
-            </a>
           </div>
         `,
       },
@@ -142,7 +188,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
         id: 'unclustered-point',
         type: 'circle',
         source: 'walks',
-        // slot: 'top',
+        slot: 'top',
         filter: ['!', ['has', 'point_count']],
         paint: {
           'circle-color': '#11b4da',
@@ -154,7 +200,7 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
 
     // inspect a cluster on click
       map.on('click', 'clusters', (e: MapMouseEvent) => {
-        console.log("Cluster clicked!!!");
+        // console.log("Cluster clicked!!!");
         const features = map.queryRenderedFeatures(e.point, {
           layers: ['clusters']
         });
@@ -184,7 +230,8 @@ const Map = ({ className, mapStyle, zoom }: MapProps) => {
       map.on('click', 'unclustered-point', (e: MapMouseEvent) => {
         const feature = e.features?.[0];
         if (!feature) return;
-        console.log("Point clicked!", feature.properties); // Check what's inside!
+        // console.log("Point clicked!", feature.properties); 
+        // Check what's inside!
 
         const popUpMarkup = feature.properties?.popUpMarkup as string | undefined;
         if (!popUpMarkup) return;
