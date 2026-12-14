@@ -395,7 +395,9 @@ const Walk = () => {
                text-[#41533b] shadow-">
                 {/* Review form will be connected to the reviews API */}
                 <details className="rounded-xl border border-white/50 bg-[#41533b]/20 p-5">
-                  <summary className="leading-relaxed tracking-wide font-semibold text-base cursor-pointer">Review & Talk about the Food & Walk</summary>
+                  <summary className="leading-relaxed tracking-wide font-semibold text-base cursor-pointer">
+                    Review & Talk about the Food & Walk
+                  </summary>
                   <form onSubmit={handleSubmitReview} action="POST" className="space-y-2">
                     <Rating />
                     <textarea name="review[body]" id="body" cols={35} rows={3} required

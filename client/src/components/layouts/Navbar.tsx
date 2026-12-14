@@ -87,14 +87,42 @@ const Navbar = () => {
             </button>
             {menuOpen && (
               <ul className="flex flex-col gap-y-2 absolute top-10 right-0 bg-[#41533b] p-4 backdrop-blur-md rounded-sm">
-                <li><Link to="/homehub" className={navHover}> Homehub </Link></li>
-                <li><Link to="/walks" className={navHover}> Walks </Link></li>
-                { user && ( <li><Link to="/walks/new" className={navHover}> New Walk </Link></li>)}
-                <li><Link to="/about" className={navHover}> About </Link></li>
-                <li><Link to="/contact" className={navHover}> Contact </Link></li>
-                { user && ( <li><Link to="/contactform" className={navHover}> Contact Form</Link></li>)}
-                <li><Link to="/gallery" className={navHover}> Gallery </Link></li>
-                <li><Link to="/walks-map" className={navHover}> Map of Walks </Link></li>
+                <li>
+                  <Link to="/homehub" onClick={() => setMenuOpen(false)} className={navHover}> 
+                    Homehub 
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/walks" onClick={() => setMenuOpen(false)} className={navHover}>
+                    Walks 
+                  </Link>
+                </li>
+                { user && ( <li>
+                  <Link to="/walks/new" onClick={() => setMenuOpen(false)} className={navHover}> New Walk </Link>
+                </li>)}
+                <li>
+                  <Link to="/about" onClick={() => setMenuOpen(false)} className={navHover}>
+                    About 
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" onClick={() => setMenuOpen(false)} className={navHover}>
+                    Contact 
+                  </Link>
+                </li>
+                { user && ( <li>
+                  <Link to="/contactform" onClick={() => setMenuOpen(false)} className={navHover}> Contact Form</Link>
+                </li>)}
+                <li>
+                  <Link to="/gallery" onClick={() => setMenuOpen(false)} className={navHover}>
+                    Gallery 
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/walks-map" onClick={() => setMenuOpen(false)} className={navHover}>
+                    Map of Walks 
+                  </Link>
+                </li>
                 {user ? (
                   <>
                     <li>
@@ -108,8 +136,12 @@ const Navbar = () => {
                   </>
                 ) : (
                   <>
-                    <li className={navHover}><Link to="/login">Login</Link></li>
-                    <li className={navHover}><Link to="/signup">Sign Up</Link></li>
+                    <li className={navHover}>
+                      <Link to="/login" onClick={() => setMenuOpen(false)}>Login</Link>
+                    </li>
+                    <li className={navHover}>
+                      <Link to="/signup" onClick={() => setMenuOpen(false)}>Sign Up</Link>
+                    </li>
                   </>
                 )}
               </ul>                

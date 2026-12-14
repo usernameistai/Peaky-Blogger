@@ -357,7 +357,7 @@ const New = () => {
               <details className="cursor-pointer space-y-2">
                 <summary id="price" className="group relative flex justify-between font-semibold tracking-wide
                   hover:text-[#41533b] transition-all duration-200 ease-in-out">
-                  <span>Parking Cost?</span>
+                  <span>Parking</span>
                   <span className="absolute top-3 left-20 h-0.5 w-7/8 overflow-hidden">
                     <span className="absolute left-42 top-0 h-full w-full bg-[#41533b]
                       shadow-[0_0_10px_#22d3ee] opacity-0 group-hover:opacity-100

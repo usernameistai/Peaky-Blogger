@@ -1,4 +1,4 @@
-import { useState, type SubmitEvent } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FaCloudArrowUp, FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
@@ -10,6 +10,8 @@ const EditWalk = () => {
   const [editError, setEditError] = useState("");
   const { id } = useParams();
   const { data: walk, isPending, error } = useWalk(id);
+  const itemCountPubRest = useRef<number | null>(null);
+  const itemCountCafe = useRef<number | null>(null);
 
   const handleEditWalk = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -42,19 +44,23 @@ const EditWalk = () => {
     const foodItemPubRest = document.getElementById("foodItemPlacePubRest");
     if (!foodItemPubRest) return;
 
-    const itemCountPubRest = 1;
+    if (itemCountPubRest.current === null) {
+      itemCountPubRest.current = walk?.pubrest?.foodItems?.length ?? 0;
+    };
+    const itemIndexPubRest = itemCountPubRest.current++;
+
     foodItemPubRest.insertAdjacentHTML("beforeend", `
       <div class="food-item">
         <label class="flex text-left font-semibold tracking-wide">
           Food Item / Price
         </label>
         <div class="flex justify-between gap-2">
-          <input type="text" name="walk[pubrest][foodItems][${itemCountPubRest}][description]"
+          <input type="text" name="walk[pubrest][foodItems][${itemIndexPubRest}][description]"
             class="peer w-full rounded-md border border-white/50
           bg-white px-4 py-2 text-[#41533b] outline-none
           focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
           />
-          <input type="number" name="walk[pubrest][foodItems][${itemCountPubRest}][price]" 
+          <input type="number" name="walk[pubrest][foodItems][${itemIndexPubRest}][price]" 
             placeholder="0.0" min="0" step="0.01" 
             class="peer w-1/3 sm:w-fit rounded-md border border-white/50
           bg-white px-4 py-2 text-[#41533b] outline-none
@@ -71,6 +77,7 @@ const EditWalk = () => {
       </div>
     `);
 
+    
     const newItem = foodItemPubRest.querySelector(".food-item:last-child");
     newItem?.querySelector("button")?.addEventListener("click", () => {
       newItem.remove();
@@ -81,19 +88,23 @@ const EditWalk = () => {
     const foodItemCafe = document.getElementById("foodItemPlaceCafe");
     if (!foodItemCafe) return;
 
-    const itemCountCafe = 1;
+    if (itemCountCafe.current === null) {
+      itemCountCafe.current = walk?.cafe?.foodItems?.length ?? 0;
+    };
+    const itemIndexCafe = itemCountCafe.current++;
+
     foodItemCafe.insertAdjacentHTML("beforeend", `
       <div class="food-item-cafe">
         <label class="flex text-left font-semibold tracking-wide">
           Food Item / Price
         </label>
         <div class="flex justify-between gap-2">
-          <input type="text" name="walk[cafe][foodItems][${itemCountCafe}][description]"
+          <input type="text" name="walk[cafe][foodItems][${itemIndexCafe}][description]"
             class="peer w-full rounded-md border border-white/50
           bg-white px-4 py-2 text-[#41533b] outline-none
           focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
           />
-          <input type="number" name="walk[cafe][foodItems][${itemCountCafe}][price]" 
+          <input type="number" name="walk[cafe][foodItems][${itemIndexCafe}][price]" 
             placeholder="0.0" min="0" step="0.01" 
             class="peer w-1/3 sm:w-fit rounded-md border border-white/50
           bg-white px-4 py-2 text-[#41533b] outline-none
@@ -190,7 +201,7 @@ const EditWalk = () => {
             {/* Location */}
             <div className="space-y-2">
               <label htmlFor="location" className="flex text-left font-semibold tracking-wide">
-                Location (include county, country)
+                Walk Location (inc. location, county)
               </label>
               <input className="peer w-full rounded-md border border-white/50 bg-white 
                 px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b] focus:ring-2
@@ -199,28 +210,6 @@ const EditWalk = () => {
               />
               <p className="hidden text-sm text-green-100 peer-valid:block">
                 Looking good! Nice location...
-              </p>
-            </div>
-
-            {/* Price */}
-            <div className="space-y-2">
-              <label htmlFor="price" className="flex text-left font-semibold tracking-wide">
-                Walk Price / Meal and Beers Cost
-              </label>
-              <div className="relative">
-                <span className="absolute left-0 top-0 flex h-full items-center
-                  rounded-l-md bg-[#41533b] px-4 font-semibold text-white">
-                  £
-                </span>
-                <input className="peer w-full rounded-md border border-white/50
-                  bg-white py-2 pl-14 pr-4 text-[#41533b] outline-none
-                  focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
-                  type="number" id="price" placeholder="0.00" name="walk[price]"
-                  min="0" step="0.01" defaultValue={walk.price} required
-                />
-              </div>
-              <p className="hidden text-sm text-green-100 peer-valid:block">
-                Looking good! Nice pricing...
               </p>
             </div>
 
@@ -357,6 +346,28 @@ const EditWalk = () => {
               />
               <p className="hidden text-sm text-green-100 peer-valid:block">
                 Looking good! Nice description of your time...
+              </p>
+            </div>
+
+            {/* Price */}
+            <div className="space-y-2">
+              <label htmlFor="price" className="flex text-left font-semibold tracking-wide">
+                Parking
+              </label>
+              <div className="relative">
+                <span className="absolute left-0 top-0 flex h-full items-center
+                  rounded-l-md bg-[#41533b] px-4 font-semibold text-white">
+                  £
+                </span>
+                <input className="peer w-full rounded-md border border-white/50
+                  bg-white py-2 pl-14 pr-4 text-[#41533b] outline-none
+                  focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+                  type="number" id="price" placeholder="0.00" name="walk[price]"
+                  min="0" step="0.01" defaultValue={walk.price} required
+                />
+              </div>
+              <p className="hidden text-sm text-green-100 peer-valid:block">
+                Looking good! Nice pricing...
               </p>
             </div>
 
