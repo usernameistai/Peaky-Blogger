@@ -9,7 +9,8 @@ import Rating from "./Rating";
 
 import { FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
-import { MinusIcon, PlusIcon, Trash2Icon } from "@animateicons/react/lucide";
+import { CoffeeIcon, MinusIcon, PlusIcon, Trash2Icon, UtensilsIcon } from "@animateicons/react/lucide";
+import { PiPicnicTableDuotone } from "react-icons/pi";
 
 const Walk = () => {
   const { id } = useParams();
@@ -263,19 +264,19 @@ const Walk = () => {
                 {walk.location}
               </li>
               {/* Pub / Restaurant */}
-              <li className="space-y-2 my-2 bg-white/70 px-4 py-2 rounded-lg">
+              <li className="space-y-4 my-2 bg-white/70 px-4 py-4 rounded-lg divide-y divide-[#41533b]/15 border-t border-[#41533b]/15">
                 {walk.pubrest?.title && (
                   <details className="group/details text-left space-y-2 cursor-pointer">
-                    <summary className="group relative flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
-                      <span className="font-semibold">{walk.pubrest.title}</span>
+                    <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <span className="font-semibold mr-1">{walk.pubrest.title}</span>
                       <span className="flex items-center text-lg font-bold leading-none">
-                        <span className="group-open/details:hidden"><PlusIcon size={20}/> </span>
+                        <span className="group-open/details:hidden"><UtensilsIcon size={20}/> </span>
                         <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
                       </span>
                     </summary>
 
                     {walk.pubrest.foodItems?.map((item, index) => (
-                      <div key={index} className="flex justify-between gap-4 mx-5">
+                      <div key={index} className="flex justify-between gap-4 mx-5 mb-2">
                         <span>{item.description}</span>
                         <span className="font-semibold whitespace-nowrap">
                           £{Number(item.price).toFixed(2)}
@@ -288,16 +289,16 @@ const Walk = () => {
                 {/* Cafe */}
                 {walk.cafe?.title && (
                   <details className="group/details text-left space-y-2 cursor-pointer">
-                    <summary className="group relative flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
-                      <span className="font-semibold">{walk.cafe.title}</span>
+                    <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <span className="font-semibold mr-1">{walk.cafe.title}</span>
                       <span className="flex items-center text-lg font-bold leading-none">
-                        <span className="group-open/details:hidden"><PlusIcon size={20}/> </span>
+                        <span className="group-open/details:hidden"><CoffeeIcon size={20}/> </span>
                         <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
                       </span>
                     </summary>
 
                     {walk.cafe.foodItems?.map((item, index) => (
-                      <div key={index} className="flex justify-between gap-4 mx-5">
+                      <div key={index} className="flex justify-between gap-4 mx-5 mb-2">
                         <span>{item.description}</span>
                         <span className="font-semibold whitespace-nowrap">
                           £{Number(item.price).toFixed(2)}
@@ -310,20 +311,20 @@ const Walk = () => {
                 {/* Picnic Spot */}
                 {walk.picnicspot?.trim() && (
                   <details className="group/details text-left space-y-2 cursor-pointer">
-                    <summary className="group relative flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
-                      <span>Picnic Spot</span>
+                    <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <span className="mr-1">Picnic Spot</span>
                       <span className="flex items-center text-lg font-bold leading-none">
-                        <span className="group-open/details:hidden"><PlusIcon size={20}/> </span>
+                        <span className="group-open/details:hidden"><PiPicnicTableDuotone size={20} className="transition-transform duration-300 ease-in-out hover:-translate-y-0.5 hover:scale-110 hover:-rotate-6"/> </span>
                         <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
                       </span>
                     </summary>
-                    <p className="whitespace-pre-line mx-5">{walk.picnicspot}</p>
+                    <p className="whitespace-pre-line mx-5 mb-2">{walk.picnicspot}</p>
                   </details>
                 )}
               </li>
               {/* Travelling Cost */}
               <li className="flex justify-between text-sm px-5 py-3">
-                <span className="">Money spent travelling</span>
+                <span className="">Money spent parking</span>
                 <span className="font-semibold">£{Number(walk.price).toFixed(2)}</span>
               </li>
               {/* Author / Owner */}

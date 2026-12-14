@@ -225,28 +225,6 @@ const New = () => {
               </p>
             </div>
 
-            {/* Price */}
-            <div className="space-y-2">
-              <label htmlFor="price" className="flex text-left font-semibold tracking-wide">
-                Walk Price / Car Park
-              </label>
-              <div className="relative">
-                <span className="absolute left-0 top-0 flex h-full items-center
-                  rounded-l-md bg-[#41533b] px-4 font-semibold text-white">
-                  £
-                </span>
-                <input type="number" id="price" placeholder="0.00" name="walk[price]"
-                  min="0" step="0.01" required className="peer w-full rounded-md border border-white/50
-                    bg-white py-2 pl-14 pr-4 text-[#41533b] outline-none
-                    focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
-                  
-                />
-              </div>
-              <p className="hidden text-sm text-green-100 peer-valid:block">
-                Looking good! Nice pricing...
-              </p>
-            </div>
-
             {/* Pub / Restaurant plus items for food and price */}
             <div className="space-y-2">
               <details className="cursor-pointer space-y-2">
@@ -372,6 +350,38 @@ const New = () => {
               <p className="hidden text-sm text-green-100 peer-valid:block">
                 Looking good! Nice description of your time...
               </p>
+            </div>
+
+            {/* Price */}
+            <div className="space-y-2">
+              <details className="cursor-pointer space-y-2">
+                <summary id="price" className="group relative flex justify-between font-semibold tracking-wide
+                  hover:text-[#41533b] transition-all duration-200 ease-in-out">
+                  <span>Parking Cost?</span>
+                  <span className="absolute top-3 left-20 h-0.5 w-7/8 overflow-hidden">
+                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b]
+                      shadow-[0_0_10px_#22d3ee] opacity-0 group-hover:opacity-100
+                      group-hover:animate-knight-rider transition-all duration-200 ease-in-out"
+                    />
+                  </span>
+                </summary>
+                <div className="relative">
+                  <span className="absolute left-0 top-0 flex h-full items-center
+                    rounded-l-md bg-[#41533b] px-4 font-semibold text-white">
+                    £
+                  </span>
+                  <input type="number" id="price" placeholder="0.00" name="walk[price]"
+                    min="0" step="0.01" required className="peer w-full rounded-md border border-white/50
+                      bg-white py-2 pl-14 pr-4 text-[#41533b] outline-none
+                      focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+                    
+                  />
+                </div>
+                <p className="hidden text-sm text-green-100 peer-valid:block">
+                  Looking good! Nice pricing...
+                </p>
+
+              </details>
             </div>
 
             {/* Images */}
