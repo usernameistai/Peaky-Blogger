@@ -349,8 +349,6 @@ const EditWalk = () => {
               </p>
             </div>
 
-            This is words
-
             {/* Price */}
             <div className="space-y-2">
               <label htmlFor="price" className="flex text-left font-semibold tracking-wide">

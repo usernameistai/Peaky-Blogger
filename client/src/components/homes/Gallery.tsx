@@ -1,96 +1,31 @@
 import { useEffect, useMemo, useState } from "react";
+import useWalks from "../../hooks/useWalks";
+import type { GalleryImage } from "../../types/gallery";
+import type { WalkImageProps } from "../../types/walk";
+import { publicImages } from "../../utils/utils";
+
 import { FaImages, FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
 import { Link } from "react-router-dom";
 
-import useWalks from "../../hooks/useWalks";
-import type { GalleryImage } from "../../types/gallery";
-import type { WalkImageProps } from "../../types/walk";
-
 const initialImageCount = 12;
 const imagesPerLoad = 12;
 
-// These are the photographs/static images selected from client/public/images.
-// The PDNPA map is left out because it is an illustration rather than a photograph.
-const publicImages: GalleryImage[] = [
-  {
-    id: "public-studland-building",
-    src: "/images/studland_building.webp",
-    fullSrc: "/images/studland_building.webp",
-    alt: "Building at Studland",
-    caption: "Studland",
-    source: "public",
-  },
-  {
-    id: "public-combine-harvester",
-    src: "/images/english_combine_harvester.webp",
-    fullSrc: "/images/english_combine_harvester.webp",
-    alt: "Combine harvester in the English countryside",
-    caption: "English countryside",
-    source: "public",
-  },
-  {
-    id: "public-split-wood",
-    src: "/images/split_wood.webp",
-    fullSrc: "/images/split_wood.webp",
-    alt: "Split wood photograph",
-    caption: "Woodland details",
-    source: "public",
-  },
-  {
-    id: "public-silhouette",
-    src: "/images/english_sillhouette.webp",
-    fullSrc: "/images/english_sillhouette.webp",
-    alt: "English countryside silhouette",
-    caption: "Countryside views",
-    source: "public",
-  },
-  {
-    id: "public-landing",
-    src: "/images/landing.webp",
-    fullSrc: "/images/landing.webp",
-    alt: "Peaky Blogger landing photograph",
-    caption: "Peaky Blogger",
-    source: "public",
-  },
-  {
-    id: "public-square-wood",
-    src: "/images/square_wood.webp",
-    fullSrc: "/images/square_wood.webp",
-    alt: "Wood texture photograph",
-    caption: "Woodland details",
-    source: "public",
-  },
-  {
-    id: "public-background",
-    src: "/images/background.webp",
-    fullSrc: "/images/background.webp",
-    alt: "Countryside background photograph",
-    caption: "Countryside",
-    source: "public",
-  },
-];
+const cardStyles = "group overflow-hidden rounded-xl border border-white/50 bg-[#f4f1e8]/90 shadow-md inset-shadow-[0_0_16px_rgba(65,83,59,0.22)] transition duration-300 hover:-translate-y-1 hover:shadow-xl";
 
-const cardStyles =
-  "group overflow-hidden rounded-xl border border-white/50 bg-[#f4f1e8]/90 shadow-md inset-shadow-[0_0_16px_rgba(65,83,59,0.22)] transition duration-300 hover:-translate-y-1 hover:shadow-xl";
-
-const imageStyles =
-  "relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#41533b]/10";
+const imageStyles = "relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#41533b]/10";
 
 const cardText = "p-4 text-center font-bold text-[#41533b]";
 
-const walksmap =
-  "group inline-flex items-center w-fit gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
+const walksmap = "group inline-flex items-center w-fit gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
 
-const lightboxButtonStyles =
-  "absolute top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-black/55 px-4 py-2 text-3xl leading-none text-white shadow-lg transition hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const lightboxButtonStyles = "absolute top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-black/55 px-4 py-2 text-3xl leading-none text-white shadow-lg transition hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const makeThumbnailUrl = (image: WalkImageProps) =>
   image.thumbnail || image.url.replace("/upload/", "/upload/w_300/");
 
-const makeFullImageUrl = (image: WalkImageProps) =>
-  image.carousel ||
-  image.url.replace("/upload/", "/upload/f_auto,q_auto,w_800/");
+const makeFullImageUrl = (image: WalkImageProps) => // f_auto - auto choose approp. imae format, q_auto auto optim. image quality
+  image.carousel || image.url.replace("/upload/", "/upload/f_auto,q_auto,w_800/");
 
 const Gallery = () => {
   const { data: walks, isPending, isError } = useWalks();
@@ -107,7 +42,7 @@ const Gallery = () => {
         fullSrc: makeFullImageUrl(image),
         alt: `${walk.title} photograph ${imageIndex + 1}`,
         caption: walk.title,
-        source: "cloudinary" as const,
+        source: "cloudinary" as const, // means must be literal string "cloudinary"
       }))
     );
   }, [walks]);
@@ -118,8 +53,7 @@ const Gallery = () => {
   );
 
   const visibleImages = galleryImages.slice(0, visibleCount);
-  const activeImage =
-    activeIndex === null ? null : galleryImages[activeIndex] ?? null;
+  const activeImage = activeIndex === null ? null : galleryImages[activeIndex] ?? null;
 
   useEffect(() => {
     if (activeIndex === null) return;

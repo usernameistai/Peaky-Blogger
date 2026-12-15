@@ -129,6 +129,8 @@ const Walk = () => {
 
   const buttonStyles = "group w-full sm:w-fit text-center rounded-md border-1.5 border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
 
+  const buttonStylesTwo = "tracking-wide w-full text-[14px] sm:text-sm";
+
   return (
     <>
       <section className='flex flex-col bg-[url("/images/background.webp")]
@@ -198,8 +200,9 @@ const Walk = () => {
 
               <div className="relative flex h-full items-center justify-end px-4 pb-1">
                 <span className="font-mono text-[10px] sm:text-base font-bold
-                  tracking-[2px] text-[#41533b]">
-                  {walk.title}
+                  tracking-[2px] text-[#41533b]"
+                >
+                  {walk.title.slice(0, 22)}
                 </span>
               </div>
             </div>
@@ -260,68 +263,74 @@ const Walk = () => {
             
             {/* Walk information */}
             <ul className="divide-y divide-[#41533b]/15 border-t border-[#41533b]/15">
+              {/* Walk Location */}
               <li className="px-5 py-3 text-sm text-[#41533b]/70">
                 {walk.location}
               </li>
-              {/* Pub / Restaurant */}
-              <li className="space-y-4 my-2 bg-white/70 px-4 py-4 rounded-lg divide-y divide-[#41533b]/15 border-t border-[#41533b]/15">
-                {walk.pubrest?.title && (
-                  <details className="group/details text-left space-y-2 cursor-pointer">
-                    <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
-                      <span className="font-semibold mr-1">{walk.pubrest.title}</span>
-                      <span className="flex items-center text-lg font-bold leading-none">
-                        <span className="group-open/details:hidden"><UtensilsIcon size={20}/> </span>
-                        <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
-                      </span>
-                    </summary>
 
-                    {walk.pubrest.foodItems?.map((item, index) => (
-                      <div key={index} className="flex justify-between gap-4 mx-5 mb-2">
-                        <span>{item.description}</span>
-                        <span className="font-semibold whitespace-nowrap">
-                          £{Number(item.price).toFixed(2)}
+              {/* Pub / Restaurant / Cafe / Picnic Spot */}
+              {(walk.pubrest?.title || walk.cafe?.title || walk.picnicspot?.trim()) && (
+                <li className="space-y-4 my-2 bg-white/70 px-4 py-4 rounded-lg divide-y divide-[#41533b]/15
+                  border-x border-y-2 border-[#41533b]/20">
+                  {walk.pubrest?.title && (
+                    <details className="group/details text-left space-y-2 cursor-pointer">
+                      <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                        <span className="font-semibold mr-1">{walk.pubrest.title}</span>
+                        <span className="flex items-center text-lg font-bold leading-none">
+                          <span className="group-open/details:hidden"><UtensilsIcon size={20}/> </span>
+                          <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
                         </span>
-                      </div>
-                    ))}
-                  </details>
-                )}
+                      </summary>
 
-                {/* Cafe */}
-                {walk.cafe?.title && (
-                  <details className="group/details text-left space-y-2 cursor-pointer">
-                    <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
-                      <span className="font-semibold mr-1">{walk.cafe.title}</span>
-                      <span className="flex items-center text-lg font-bold leading-none">
-                        <span className="group-open/details:hidden"><CoffeeIcon size={20}/> </span>
-                        <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
-                      </span>
-                    </summary>
+                      {walk.pubrest.foodItems?.map((item, index) => (
+                        <div key={index} className="flex justify-between gap-4 mx-5 mb-2">
+                          <span>{item.description}</span>
+                          <span className="font-semibold whitespace-nowrap">
+                            £{Number(item.price).toFixed(2)}
+                          </span>
+                        </div>
+                      ))}
+                    </details>
+                  )}
 
-                    {walk.cafe.foodItems?.map((item, index) => (
-                      <div key={index} className="flex justify-between gap-4 mx-5 mb-2">
-                        <span>{item.description}</span>
-                        <span className="font-semibold whitespace-nowrap">
-                          £{Number(item.price).toFixed(2)}
+                  {/* Cafe */}
+                  {walk.cafe?.title && (
+                    <details className="group/details text-left space-y-2 cursor-pointer">
+                      <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                        <span className="font-semibold mr-1">{walk.cafe.title}</span>
+                        <span className="flex items-center text-lg font-bold leading-none">
+                          <span className="group-open/details:hidden"><CoffeeIcon size={20}/> </span>
+                          <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
                         </span>
-                      </div>
-                    ))}
-                  </details>
-                )}
+                      </summary>
 
-                {/* Picnic Spot */}
-                {walk.picnicspot?.trim() && (
-                  <details className="group/details text-left space-y-2 cursor-pointer">
-                    <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
-                      <span className="mr-1">Picnic Spot</span>
-                      <span className="flex items-center text-lg font-bold leading-none">
-                        <span className="group-open/details:hidden"><PiPicnicTableDuotone size={20} className="transition-transform duration-300 ease-in-out hover:-translate-y-0.5 hover:scale-110 hover:-rotate-6"/> </span>
-                        <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
-                      </span>
-                    </summary>
-                    <p className="whitespace-pre-line mx-5 mb-2">{walk.picnicspot}</p>
-                  </details>
-                )}
-              </li>
+                      {walk.cafe.foodItems?.map((item, index) => (
+                        <div key={index} className="flex justify-between gap-4 mx-5 mb-2">
+                          <span>{item.description}</span>
+                          <span className="font-semibold whitespace-nowrap">
+                            £{Number(item.price).toFixed(2)}
+                          </span>
+                        </div>
+                      ))}
+                    </details>
+                  )}
+
+                  {/* Picnic Spot */}
+                  {walk.picnicspot?.trim() && (
+                    <details className="group/details text-left cursor-pointer">
+                      <summary className="group relative flex mb-2 list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                        <span className="mr-1">Picnic Spot</span>
+                        <span className="flex items-center text-lg font-bold leading-none">
+                          <span className="group-open/details:hidden"><PiPicnicTableDuotone size={20} className="transition-transform duration-300 ease-in-out hover:-translate-y-0.5 hover:scale-110 hover:-rotate-6"/> </span>
+                          <span className="hidden group-open/details:inline"><MinusIcon size={20}/> </span>
+                        </span>
+                      </summary>
+                      <p className="whitespace-pre-line mx-5">{walk.picnicspot}</p>
+                    </details>
+                  )}
+                </li>
+              )}
+
               {/* Travelling Cost */}
               <li className="flex justify-between text-sm px-5 py-3">
                 <span className="">Money spent parking</span>
@@ -359,21 +368,15 @@ const Walk = () => {
             <div className="flex flex-row justify-between gap-4 pt-5 border-b-2 border-r border-l border-[#41533b]/20
               bg-white/70 py-4 px-2 rounded-lg"
             >
-              <Link to="/walks" 
-                className={`${buttonStyles} tracking-wide w-full text-[14px] sm:text-sm`}
-              >
+              <Link to="/walks" className={`${buttonStyles} ${buttonStylesTwo}`}>
                 <span className="hidden sm:inline-flex">All</span> Walks
               </Link>
 
-              <Link to="/homehub" 
-                className={`${buttonStyles} tracking-wide w-full text-[14px] sm:text-sm`}
-              >
+              <Link to="/homehub" className={`${buttonStyles} ${buttonStylesTwo}`}>
                 <span className="hidden sm:inline-flex">PB</span> HomeHub
               </Link>
 
-              <Link to="/walks-map" 
-                className={`${buttonStyles} tracking-wide w-full text-[14px] sm:text-sm`}
-              >
+              <Link to="/walks-map" className={`${buttonStyles} ${buttonStylesTwo}`}>
                 <span className="hidden sm:inline-flex">PB Walks</span> Map
               </Link>
 
@@ -392,7 +395,7 @@ const Walk = () => {
             {/* Review section */}
             {user && (
               <section className="rounded-xl border border-white/50 bg-[#f4f1e8]/90 p-3
-               text-[#41533b] shadow-">
+               text-[#41533b] shadow-md">
                 {/* Review form will be connected to the reviews API */}
                 <details className="rounded-xl border border-white/50 bg-[#41533b]/20 p-5">
                   <summary className="leading-relaxed tracking-wide font-semibold text-base cursor-pointer">
@@ -401,7 +404,7 @@ const Walk = () => {
                   <form onSubmit={handleSubmitReview} action="POST" className="space-y-2">
                     <Rating />
                     <textarea name="review[body]" id="body" cols={35} rows={3} required
-                      className="bg-white/50 fron-semibold font-mono"
+                      className="bg-white/50 font-semibold font-mono"
                       />
                     {/* </textarea> */}
                     <button type="submit" className={`${buttonStyles} mt-2 text-[12px]`}>
@@ -416,7 +419,7 @@ const Walk = () => {
             )}
 
             {/* Reviews display */}
-            <section className="space-y-4">
+            <section className="space-y-4 shadow-md">
               {walk.reviews?.slice(0, 10).reverse().map((review) => (
                 <article key={review._id} className="rounded-xl border border-white/50
                   bg-white/90 px-5 py-2.5 text-[#41533b] shadow-md
@@ -441,11 +444,12 @@ const Walk = () => {
                   </p>
 
                   {isAuthor && (
-                    <div className="mt-3 flex justify-end">
+                    <div className="flex justify-end">
                       <button type="button" onClick={() => handleDeleteReview(review._id)}
-                        className={`text-red-600`}
+                        className={`mt-1 text-red-600 hover:text-red-400 hover:scale-110
+                          transition-all ease-in-out duration-300`}
                       >
-                        <Trash2Icon size={25} className="relative bottom-5"/>
+                        <Trash2Icon size={25} className=""/>
                       </button>
                     </div>
                   )}

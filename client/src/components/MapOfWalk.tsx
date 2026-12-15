@@ -31,24 +31,41 @@ const MapOfWalk = ({ className, mapStyle }: MapProps) => {
               location: walk.location,
               description: walk.description,
               popUpMarkup: `
-                <div class="relative -top-5  min-w-55 rounded-2xl bg-emerald-950 p-4 font-mono text-stone-100 shadow-xl">
-                  <div class="mb-3 border-b border-emerald-800 pb-2">
+                <div class="relative -top-20 min-w-60 overflow-hidden rounded-xl border border-[#687653] bg-[#263522] font-mono text-[#f4f1e8] shadow-2xl">
 
-                    <h3 class="mt-1 text-lg font-bold leading-snug text-white">
-                      <a href="/walks/${walk._id}" class="no-underline transition-colors hover:text-emerald-300">
+                  <div class="flex items-center justify-between border-b border-[#526346] bg-[#41533b] px-4 py-2">
+                    <span class="text-[10px] font-bold tracking-[0.2em] text-[#e2c77a]">
+                      PB. FIELD OPS.
+                    </span>
+                    <span class="text-[10px] tracking-wider text-[#ded7c1]">
+                      WALK RECORD
+                    </span>
+                  </div>
+
+                  <div class="p-4">
+                    <h3 class="mb-3 text-lg font-bold leading-snug text-white">
+                      <a href="/walks/${walk._id}" class="no-underline transition-colors hover:text-[#e2c77a]">
                         ${walk.title}
                       </a>
                     </h3>
+
+                    <div class="mb-3 h-px bg-[#687653]"></div>
+
+                    <p class="text-left text-xs leading-relaxed text-[#ded7c1]">
+                      ${walk.description.substring(0, 70)}...
+                    </p>
+
+                    <div class="mt-4 flex items-center gap-2 rounded-md border border-[#526346] bg-[#35452f] p-2 text-xs text-[#e2c77a]">
+                      <span>📍</span>
+                      <span class="text-[#f4f1e8]">${walk.location}</span>
+                    </div>
+
+                    <a href="/walks/${walk._id}" class="mt-4 flex items-center justify-between rounded-md border border-[#687653] bg-[#41533b] px-3 py-2 text-xs font-bold tracking-widest text-[#f4f1e8] no-underline transition-colors hover:bg-[#526b49]">
+                      <span>EXPLORE WALK</span>
+                      <span>→</span>
+                    </a>
                   </div>
 
-                  <div class="mt-3 flex items-center gap-2 text-xs text-emerald-400">
-                    <span>📍</span>
-                    <span>${walk.location}</span>
-                  </div>
-
-                  <a href="/walks/${walk._id}" class="mt-4 pt-4 text-xs font-semibold tracking-wide text-emerald-300">
-                    YOU ARE HERE →
-                  </a>
                 </div>
               `,
             },

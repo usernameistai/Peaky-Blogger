@@ -28,7 +28,7 @@ export const validateWalk: RequestHandler = (req, res, next) => {
           (item: FoodItem) =>
             Boolean(item.description?.trim()) ||
             (item.price !== undefined && item.price !== null && String(item.price).trim() !== "")
-        );
+        ); // Filters out empty input boxes
 
         if (walk[section].foodItems.length === 0) {
           delete walk[section].foodItems;

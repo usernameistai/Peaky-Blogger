@@ -1,0 +1,60 @@
+import type { GalleryImage } from "../types/gallery";
+
+export const publicImages: GalleryImage[] = [
+  {
+    id: "public-studland-building",
+    src: "/images/studland_building.webp",
+    fullSrc: "/images/studland_building.webp",
+    alt: "Building at Studland",
+    caption: "Studland",
+    source: "public",
+  },
+  {
+    id: "public-combine-harvester",
+    src: "/images/english_combine_harvester.webp",
+    fullSrc: "/images/english_combine_harvester.webp",
+    alt: "Combine harvester in the English countryside",
+    caption: "English countryside",
+    source: "public",
+  },
+  {
+    id: "public-split-wood",
+    src: "/images/split_wood.webp",
+    fullSrc: "/images/split_wood.webp",
+    alt: "Split wood photograph",
+    caption: "Woodland details",
+    source: "public",
+  },
+  {
+    id: "public-silhouette",
+    src: "/images/english_sillhouette.webp",
+    fullSrc: "/images/english_sillhouette.webp",
+    alt: "English countryside silhouette",
+    caption: "Countryside views",
+    source: "public",
+  },
+  {
+    id: "public-landing",
+    src: "/images/landing.webp",
+    fullSrc: "/images/landing.webp",
+    alt: "Peaky Blogger landing photograph",
+    caption: "Peaky Blogger",
+    source: "public",
+  },
+  {
+    id: "public-square-wood",
+    src: "/images/square_wood.webp",
+    fullSrc: "/images/square_wood.webp",
+    alt: "Wood texture photograph",
+    caption: "Woodland details",
+    source: "public",
+  },
+  {
+    id: "public-background",
+    src: "/images/background.webp",
+    fullSrc: "/images/background.webp",
+    alt: "Countryside background photograph",
+    caption: "Countryside",
+    source: "public",
+  },
+];
