@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
@@ -6,7 +6,7 @@ import { PiPersonSimpleHikeBold } from "react-icons/pi";
 import { Link, useSearchParams } from "react-router-dom";
 import useWalks from "../../hooks/useWalks";
 import { LuTrees } from "react-icons/lu";
-const Map = lazy(() => import("../Map"));
+import Map from "../Map";
 
 const Walks = () => {
   const [searchParams] = useSearchParams();
@@ -21,8 +21,6 @@ const Walks = () => {
   );
 
   const displayedWalks = searchTerm ? filteredWalks : walks;
-
-  // console.log("Filtered Walks:", filteredWalks);
 
   return (
     <>
@@ -53,9 +51,7 @@ const Walks = () => {
         <section aria-label="Map" className="relative flex items-center justify-center text-center
           mx-auto h-full w-full max-w-6xl rounded-md overflow-hidden"
         >
-          <Suspense fallback={null}>
-            <Map className="h-100 sm:h-125" mapStyle="standard-satellite" zoom={5}/>
-          </Suspense>
+          <Map className="h-100 sm:h-125" mapStyle="standard-satellite" zoom={5}/>
           {/* standard standard-satellite streets-v12	outdoors-v12	light-v11
             	dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
         </section>

@@ -1,7 +1,6 @@
-import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import "mapbox-gl/dist/mapbox-gl.css";
-const Map = lazy(() => import("../Map"));
+import Map from "../Map";
 
 import { FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
@@ -38,11 +37,9 @@ const WalksMap = () => {
         <section aria-label="Map" className="relative flex items-center justify-center text-center
           mx-auto h-full w-full max-w-6xl rounded-md"
         >
-          <Suspense fallback={null}>
-            <Map className="h-125" zoom={5.5} mapStyle="standard-satellite" />
-          </Suspense>
-          	{/* standard standard-satellite streets-v12	outdoors-v12	light-v11
-            	dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
+          <Map className="h-125" zoom={5.5} mapStyle="standard-satellite" />
+          {/* standard standard-satellite streets-v12	outdoors-v12	light-v11
+            dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
         </section>
 
         <section>
