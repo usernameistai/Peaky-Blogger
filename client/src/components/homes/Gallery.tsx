@@ -12,13 +12,9 @@ const initialImageCount = 12;
 const imagesPerLoad = 12;
 
 const cardStyles = "group overflow-hidden rounded-xl border border-white/50 bg-[#f4f1e8]/90 shadow-md inset-shadow-[0_0_16px_rgba(65,83,59,0.22)] transition duration-300 hover:-translate-y-1 hover:shadow-xl";
-
-const imageStyles = "relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#41533b]/10";
-
-const cardText = "p-4 text-center font-bold text-[#41533b]";
-
-const walksmap = "group inline-flex items-center w-fit gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
-
+const imageStyles = "relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#41533b]/10 dark:bg-[#1D281E]/10";
+const cardText = "p-4 text-center font-bold text-[#41533b] dark:text-[#1D281E]";
+const walksmap = "group inline-flex items-center w-fit gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] dark:shadow-[3px_3px_3px_#1D281E] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b] dark:focus-visible:outline-[#1D281E]";
 const lightboxButtonStyles = "absolute top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-black/55 px-4 py-2 text-3xl leading-none text-white shadow-lg transition hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const makeThumbnailUrl = (image: WalkImageProps) =>
@@ -87,11 +83,12 @@ const Gallery = () => {
 
   return (
     <>
-      <section
-        className='flex w-full flex-col bg-[url("/images/background.webp")] bg-cover bg-no-repeat bg-left text-center sm:bg-center lg:bg-right space-y-25'
+      <section className='flex w-full flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
+        bg-cover bg-no-repeat bg-left text-center sm:bg-center lg:bg-right space-y-25'
       >
-        <section aria-label="Gallery heading"
-          className="mx-auto mb-0 flex w-full max-w-6xl flex-col items-center justify-center border border-white px-8 pt-8 pb-4 text-[#41533b] backdrop-blur-lg space-y-5"
+        <section aria-label="Gallery heading" className="mx-auto mb-0 flex w-full max-w-6xl 
+          flex-col items-center justify-center border border-white px-8 pt-8 pb-4 
+          text-[#41533b] dark:text-[#1D281E] backdrop-blur-lg space-y-5"
         >
           <h1 className="flex flex-col text-3xl font-bold sm:flex-row sm:text-5xl">
             <span className="flex flex-row items-center gap-2">
@@ -102,10 +99,10 @@ const Gallery = () => {
             </span>
           </h1>
 
-          <h2 className="mt-2 sm:mt-4 text-[#41533b]/80">
+          <h2 className="mt-2 sm:mt-4 text-[#41533b]/80 dark:text-[#1D281E]/80">
             Photos and images from{" "}
             <Link to="/homehub"
-              className="font-bold underline decoration-[#41533b]/50 underline-offset-4 hover:text-[#c6d8b3]"
+              className="font-bold underline decoration-[#41533b]/50 dark:decoration-[#1D281E]/50 underline-offset-4 hover:text-[#c6d8b3]"
             >
               The Peaky Blogger
             </Link>
@@ -134,19 +131,19 @@ const Gallery = () => {
           </section>
 
           {isPending && (
-            <p role="status" className="mt-6 text-center text-[#41533b]">
+            <p role="status" className="mt-6 text-center text-[#41533b] dark:text-[#1D281E]">
               Loading walk photographs...
             </p>
           )}
 
           {isError && (
-            <p role="status" className="mt-6 text-center text-[#41533b]">
+            <p role="status" className="mt-6 text-center text-[#41533b] dark:text-[#1D281E]">
               Walk photographs are temporarily unavailable. Public gallery images are still shown.
             </p>
           )}
 
           <div className="mt-8 flex flex-col items-center gap-4">
-            <p className="text-sm text-[#41533b]/80" aria-live="polite">
+            <p className="text-sm text-[#41533b]/80 dark:text-[#1D281E]/80" aria-live="polite">
               Showing {visibleImages.length} of {galleryImages.length} photographs
             </p>
 

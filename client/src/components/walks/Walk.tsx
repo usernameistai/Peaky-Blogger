@@ -127,21 +127,22 @@ const Walk = () => {
   if (deleteError) return <p>{deleteError}</p>;
   if (!walk) return <p>Walk not found.</p>;
 
-  const buttonStyles = "group w-full sm:w-fit text-center rounded-md border-1.5 border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
-
+  const buttonStyles = "group w-full sm:w-fit text-center rounded-md border-1.5 border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
   const buttonStylesTwo = "tracking-wide w-full text-[14px] sm:text-sm";
+  const summaryClass = "group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] dark:hover:text-[#1D281E] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden";
 
   return (
     <>
       <section className='flex flex-col bg-[url("/images/background.webp")]
-        min-h-screen bg-no-repeat bg-left sm:bg-center lg:bg-right
-        bg-cover text-center w-full no-select space-y-10'
+        dark:bg-[url("/images/background-bleached.webp")] min-h-screen 
+        bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
+        w-full no-select space-y-10'
       >
 
         {/* Walk heading */}
         <section aria-label="Walk details"
           className="flex flex-col items-center justify-center
-            text-[#41533b] space-y-5 backdrop-blur-lg border border-white
+            text-[#41533b] dark:text-[#1D281E] space-y-5 backdrop-blur-lg border border-white
             w-full max-w-6xl mx-auto mb-4 px-8 pt-8 pb-4"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -160,18 +161,17 @@ const Walk = () => {
         {/* Walk Card */}
         <section className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8 max-w-6xl mx-auto h-fit">
           <article className="self-start md:col-span-7 bg-[#f4f1e8]/90
-           text-[#41533b] shadow-lg relative rounded-lg border-2 border-[#41533b]/50
+           text-[#41533b] dark:text-[#1D281E] shadow-lg relative rounded-lg border-2 border-[#41533b]/50
              p-5 backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)] mx-3"
           >
-
             {/* Corner Decoration */}
             <span aria-hidden="true" className="pointer-events-none absolute 
               -top-3 -left-3 sm:-left-3 lg:-left-3 h-10 w-10 border-l-3 
-              border-t-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+              border-t-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
             />
             <span aria-hidden="true" className="pointer-events-none absolute 
               -bottom-3 -right-3 sm:-right-3 lg:-right-3 h-10 w-10 border-b-3 
-              border-r-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+              border-r-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
             />
 
             {/* SVG */}
@@ -207,7 +207,7 @@ const Walk = () => {
               </div>
             </div>
             <div className="relative flex justify-start -top-3 -left-2 text-xs 
-              font-mono font-bold tracking-[2px] text-[#41533b]"
+              font-mono font-bold tracking-[2px] text-[#41533b] dark:text-[#1D281E]"
             >
               <div className="ml-2">
                 <div className="inline-block sm:hidden">PB. OPS. \\</div>
@@ -262,19 +262,21 @@ const Walk = () => {
             </div>
             
             {/* Walk information */}
-            <ul className="divide-y divide-[#41533b]/15 border-t border-[#41533b]/15">
+            <ul className="divide-y divide-[#41533b]/15 dark:divide-[#1D281E]/15 border-t border-[#41533b]/15">
               {/* Walk Location */}
-              <li className="px-5 py-3 text-sm text-[#41533b]/70">
+              <li className="px-5 py-3 text-sm text-[#41533b]/70 dark:text-[#1D281E]/70">
                 {walk.location}
               </li>
 
               {/* Pub / Restaurant / Cafe / Picnic Spot */}
               {(walk.pubrest?.title || walk.cafe?.title || walk.picnicspot?.trim()) && (
                 <li className="space-y-4 my-2 bg-white/70 px-4 py-4 rounded-lg divide-y divide-[#41533b]/15
-                  border-x border-y-2 border-[#41533b]/20">
+                  dark:divide-[#1D281E]/15 border-x border-y-2 border-[#41533b]/20"
+                >
+                  {/* Pub / Restaurant */}
                   {walk.pubrest?.title && (
                     <details className="group/details text-left space-y-2 cursor-pointer">
-                      <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <summary className={`${summaryClass}`}>
                         <span className="font-semibold mr-1">{walk.pubrest.title}</span>
                         <span className="flex items-center text-lg font-bold leading-none">
                           <span className="group-open/details:hidden"><UtensilsIcon size={20}/> </span>
@@ -296,7 +298,7 @@ const Walk = () => {
                   {/* Cafe */}
                   {walk.cafe?.title && (
                     <details className="group/details text-left space-y-2 cursor-pointer">
-                      <summary className="group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <summary className={`${summaryClass}`}>
                         <span className="font-semibold mr-1">{walk.cafe.title}</span>
                         <span className="flex items-center text-lg font-bold leading-none">
                           <span className="group-open/details:hidden"><CoffeeIcon size={20}/> </span>
@@ -318,7 +320,7 @@ const Walk = () => {
                   {/* Picnic Spot */}
                   {walk.picnicspot?.trim() && (
                     <details className="group/details text-left cursor-pointer">
-                      <summary className="group relative flex mb-2 list-none items-center font-semibold tracking-wide hover:text-[#41533b] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden">
+                      <summary className={`${summaryClass}`}>
                         <span className="mr-1">Picnic Spot</span>
                         <span className="flex items-center text-lg font-bold leading-none">
                           <span className="group-open/details:hidden"><PiPicnicTableDuotone size={20} className="transition-transform duration-300 ease-in-out hover:-translate-y-0.5 hover:scale-110 hover:-rotate-6"/> </span>
@@ -345,9 +347,8 @@ const Walk = () => {
 
             {/* Author controls */}
             {isAuthor && (
-              <div className="flex flex-row justify-between gap-4 mt-5 
-                border-t-2 border-l border-r
-              border-[#41533b]/20 p-5 bg-white/70 rounded-lg mb-2"
+              <div className="flex flex-row justify-between gap-4 mt-5 border-t-2 
+              border-l border-r border-[#41533b]/20 p-5 bg-white/70 rounded-lg mb-2"
               >
                 <Link to={`/walks/${walk._id}/edit`} className={`${buttonStyles} w-fit hover:bg-yellow-400`}
                 >
@@ -395,9 +396,9 @@ const Walk = () => {
             {/* Review section */}
             {user && (
               <section className="rounded-xl border border-white/50 bg-[#f4f1e8]/90 p-3
-               text-[#41533b] shadow-md">
+               text-[#41533b] dark:text-[#1D281E] shadow-md">
                 {/* Review form will be connected to the reviews API */}
-                <details className="rounded-xl border border-white/50 bg-[#41533b]/20 p-5">
+                <details className="rounded-xl border border-white/50 bg-[#41533b]/20 dark:bg-[#1D281E]/20 p-5">
                   <summary className="leading-relaxed tracking-wide font-semibold text-base cursor-pointer">
                     Review & Talk about the Food & Walk
                   </summary>
@@ -422,7 +423,7 @@ const Walk = () => {
             <section className="space-y-4 shadow-md">
               {walk.reviews?.slice(0, 10).reverse().map((review) => (
                 <article key={review._id} className="rounded-xl border border-white/50
-                  bg-white/90 px-5 py-2.5 text-[#41533b] shadow-md
+                  bg-white/90 px-5 py-2.5 text-[#41533b] dark:text-[#1D281E] shadow-md
                   transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
                   {/* Rating */}
@@ -431,10 +432,10 @@ const Walk = () => {
                       {"★".repeat(review.rating)}
                       {"☆".repeat(5 - review.rating)}
                     </span>
-                    <span className="text-sm text-[#41533b]/70">Rated: {review.rating} stars</span>
+                    <span className="text-sm text-[#41533b]/70 dark:text-[#1D281E]/70">Rated: {review.rating} stars</span>
                   </div>
 
-                  <h3 className="mb-2 text-sm font-semibold text-[#41533b]/70">
+                  <h3 className="mb-2 text-sm font-semibold text-[#41533b]/70 dark:text-[#1D281E]/70">
                     <i>{walk.title}</i>
                   </h3>
 
@@ -458,7 +459,7 @@ const Walk = () => {
 
               {(!walk.reviews || walk.reviews.length === 0) && (
                 <p className="rounded-lg bg-white/80 p-5 text-center
-                  text-[#41533b]/70">
+                  text-[#41533b]/70 dark:text-[#1D281E]/70">
                   No reviews yet. Be the first to leave one!
                 </p>
               )}

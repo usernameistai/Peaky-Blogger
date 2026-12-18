@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
     <>
-      <footer className="font-space relative z-50 bg-[#41533b] border-t-2 border-teal-500 dark:border-teal-900">
+      <footer className="font-space relative z-50 bg-[#41533b] dark:bg-[#1D281E] border-t-2 border-teal-500 dark:border-teal-900">
         <div className="container mx-auto text-slate-100 text-center text-xs md:text-sm pt-3 pb-4">
         <strong> 
          <div className="flex flex-col items-center">

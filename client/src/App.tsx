@@ -1,4 +1,4 @@
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ScrollToTop from './ScrollToTop';
 import Landing from './components/Landing';
@@ -17,12 +17,31 @@ import useUser from './hooks/useUser';
 import Walk from './components/walks/Walk';
 import EditWalk from './components/walks/EditWalk';
 import Loader from './components/Loader';
+import { useThemeStore } from './store/themeStore';
 
 const App: FC = () => {
   const { data: user, isPending: authLoading, isLoading: isUserLoading, isError } = useUser();
+  const theme = useThemeStore(state => state.theme);
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
+    };
+
+    const themeColour = document.querySelector('meta[name="theme-color"]');
+
+    if (theme === 'light') {
+      themeColour?.setAttribute("content", "#41533b");
+    } else {
+      themeColour?.setAttribute("content", "#1D281E");
+    }
+  }, [theme]);
 
   if (isUserLoading) return <Loader />;
-
   if (isError) return <div>Unable to connect to the server: {isError}</div>;
 
   return (

@@ -4,12 +4,12 @@ import { GiForkKnifeSpoon } from "react-icons/gi";
 const About = () => {
   return (
   <>
-    <section className='flex flex-col bg-[url("/images/background.webp")] 
+    <section className='flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
       bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
       w-full no-select space-y-25'
     >
       <section aria-label="Homehub" className="flex flex-col items-center justify-center
-        text-[#41533b] space-y-10 backdrop-blur-lg border border-white
+        text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
         w-full max-w-6xl mx-auto -mb-5 px-8 pt-8 pb-4"
       >
         <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -27,7 +27,7 @@ const About = () => {
           className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12"
         >
           <article className="relative overflow-hidden rounded-xl border border-white/70
-            bg-[#f4f1e8]/90 p-7 sm:col-span-2 lg:col-span-7 text-[#41533b] shadow-lg
+            bg-[#f4f1e8]/90 p-7 sm:col-span-2 lg:col-span-7 text-[#41533b] dark:text-[#1D281E] shadow-lg
             inset-shadow-[0_0_25px_rgba(65,83,59,0.2)] 
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
@@ -53,7 +53,7 @@ const About = () => {
 
           {/* Photo feature */}
           <article className="relative overflow-hidden rounded-xl border border-white/50
-            bg-[#41533b] p-6 text-white sm:col-span-2 lg:col-span-5 shadow-lg
+            bg-[#41533b] dark:bg-[#1D281E]/90 p-6 text-white sm:col-span-2 lg:col-span-5 shadow-lg
             inset-shadow-[0_0_35px_rgba(255,255,255,0.25)]
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
@@ -77,7 +77,7 @@ const About = () => {
 
           {/* Different reasons */}
           <article className="rounded-xl border border-white/70 bg-white/75
-            p-7 text-[#41533b] backdrop-blur-sm sm:col-span-1 lg:col-span-5
+            p-7 text-[#41533b] dark:text-[#1D281E] backdrop-blur-sm sm:col-span-1 lg:col-span-5
             inset-shadow-[0_0_20px_rgba(65,83,59,0.15)] shadow-lg
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
@@ -97,7 +97,7 @@ const About = () => {
 
           {/* Food */}
           <article className="rounded-xl border border-white/50 bg-[#41533b]/85
-            p-7 text-white sm:col-span-1 lg:col-span-7
+            dark:bg-[#1D281E]/90 p-7 text-white sm:col-span-1 lg:col-span-7
             shadow-lg inset-shadow-[0_0_30px_rgba(255,255,255,0.2)]
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
@@ -117,7 +117,7 @@ const About = () => {
 
           {/* Walking */}
           <article className="rounded-xl border border-white/70 bg-[#f4f1e8]/90
-            p-7 text-[#41533b] sm:col-span-2 lg:col-span-7
+            p-7 text-[#41533b] dark:text-[#1D281E] sm:col-span-2 lg:col-span-7
             shadow-lg inset-shadow-[0_0_20px_rgba(65,83,59,0.15)]
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
@@ -139,7 +139,7 @@ const About = () => {
 
           {/* Biography */}
           <article className="rounded-xl border border-white/40 bg-[#41533b]
-            p-7 text-white sm:col-span-2 lg:col-span-5
+            dark:bg-[#1D281E]/90 p-7 text-white sm:col-span-2 lg:col-span-5
             shadow-lg inset-shadow-[0_0_30px_rgba(255,255,255,0.2)]
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >

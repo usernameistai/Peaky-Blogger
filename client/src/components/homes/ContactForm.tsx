@@ -51,17 +51,17 @@ const ContactForm = () => {
     }
   };
 
-  const inputStyles = "w-full rounded-md border border-[#41533b]/20 bg-white/90 px-4 py-3 text-[#41533b] outline-none transition focus:border-[#41533b]/50 focus:ring-2 focus:ring-[#41533b]/30 placeholder:text-[#41533b]/40 inset-shadow-[0_0_15px_rgba(65,83,59,0.25)]";
-  const labelStyles = "flex text-left ml-2 mb-2 block font-semibold tracking-wide text-[#41533b]";
+  const inputStyles = "w-full rounded-md border border-[#41533b]/20 bg-white/90 px-4 py-3 text-[#41533b] dark:text-[#1D281E] outline-none transition focus:border-[#41533b]/50 focus:ring-2 focus:ring-[#41533b]/30 placeholder:text-[#41533b]/40 dark:placeholder:text-[#1D281E]/50 inset-shadow-[0_0_15px_rgba(65,83,59,0.25)]";
+  const labelStyles = "flex text-left ml-2 mb-2 block font-semibold tracking-wide text-[#41533b] dark:text-[#1D281E]";
 
   return (
     <>
-      <section className='relative flex flex-col bg-[url("/images/background.webp")] 
+      <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
         w-full no-select space-y-25'
       >
-        <section aria-label="Homehub" className="flex flex-col items-center justify-center
-          text-[#41533b] space-y-10 backdrop-blur-lg border border-white
+        <article aria-label="Homehub" className="flex flex-col items-center justify-center
+          text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
           w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -73,17 +73,17 @@ const ContactForm = () => {
             </div> 
           </h1>
           <h2 className="max-w-6xl font-medium">If you have any questions and would like them answering directly, please email my assistant</h2>
-        </section>
+        </article>
 
-        <section className='flex justify-between items-center my-2 mx-2 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[1px] sm:tracking-[2px]'>
+        <article className='flex justify-between items-center my-2 mx-2 sm:mx-27 lg:mx-100 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[1px] sm:tracking-[2px]'>
           <div className='uppercase'>
             // <span className="hidden sm:inline-flex">SECTOR:</span> SEND TRANSMISSION
           </div>
           <div>
             <span className="hidden sm:inline-flex">STATUS:</span> ESTABLISH COMMS
           </div>
-        </section>
-        <section className="relative mx-auto mb-10 w-full max-w-3xl overflow-hidden rounded-2xl
+        </article>
+        <article className="relative mx-auto mb-10 w-full max-w-3xl overflow-hidden rounded-2xl
           border-2 border-[#41533b]/50 bg-[#f4f1e8]/70 p-6 backdrop-blur-md
           shadow-lg inset-shadow-[0_0_30px_rgba(65,83,59,0.85)] sm:p-10"
         >
@@ -119,7 +119,7 @@ const ContactForm = () => {
             </div>
           </div>
           <div className="relative flex justify-start -top-3 -left-2 text-xs 
-            font-mono font-bold tracking-[2px] text-[#41533b]"
+            font-mono font-bold tracking-[2px] text-[#41533b] dark:text-[#1D281E]"
           >
             <div className="relative bottom-7 left-6 sm:left-1 ml-2">
               <div className="inline-block sm:hidden">PB. OPS. \\</div>
@@ -130,7 +130,7 @@ const ContactForm = () => {
           {/* Heading */}
           <header className="mb-8 border-b border-[#41533b]/20 pb-5 text-center">
             <h1 className="flex flex-wrap items-center justify-center gap-3
-              text-2xl font-bold tracking-wide text-[#41533b] sm:text-3xl"
+              text-2xl font-bold tracking-wide text-[#41533b] dark:text-[#1D281E] sm:text-3xl"
             >
               <MailOpenIcon size={32}/>
               Email Me
@@ -183,7 +183,7 @@ const ContactForm = () => {
             {/* Submit */}
             <div className="flex justify-center pt-4">
               <button type="submit" className="group w-50 gap-5 inline-flex items-center justify-between rounded-md border
-              border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
+              border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold 
                 tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
                 inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
                 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
@@ -194,7 +194,7 @@ const ContactForm = () => {
               </button>
             </div>
           </form>
-        </section>
+        </article>
 
       </section>
     </>

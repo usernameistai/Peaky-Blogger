@@ -144,14 +144,17 @@ const New = () => {
     });
   };
 
+  const inputClass = "peer rounded-md border border-white/50 bg-white dark:bg-white/80 px-4 py-2 text-[#41533b] dark:text-[#1D281E] outline-none focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30";
+  const buttonClass = "group text-center rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b] dark:focus-visible:outline-[#1D281E]"
+
   return (
     <>
       <section className='flex flex-col bg-[url("/images/background.webp")] 
-        bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select'
+        dark:bg-[url("/images/background-bleached.webp")] bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover 
+        text-center w-full no-select'
       >
-        <section aria-label="Homehub" className="flex flex-col items-center justify-center
-          text-[#41533b] space-y-10 backdrop-blur-lg border border-white
+        <article aria-label="Homehub" className="flex flex-col items-center justify-center
+          text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
           w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -164,24 +167,24 @@ const New = () => {
           <h2 className="max-w-6xl font-medium">
             Here is a list of the walks I have documented and the places I have gone to eat along the way
           </h2>
-        </section>
+        </article>
 
-        <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-30 lg:mx-150 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+        <article className='flex justify-between items-center my-2 mx-12.5 sm:mx-30 lg:mx-150 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
           <div className='uppercase'>
             // <span className="hidden sm:inline-flex">SECTOR:</span> ADD WALK
           </div>
           <div>
             <span className="hidden sm:inline-flex">STATUS:</span> IMMEDIATELY
           </div>
-        </section>
-        <section className="relative mb-10">
+        </article>
+        <article className="relative mb-10">
           <span aria-hidden="true" className="pointer-events-none absolute 
             -top-5 -left-1 sm:left-17.5 lg:left-135 h-10 w-10 border-l-3 
-            border-t-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            border-t-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
           />
           <span aria-hidden="true" className="pointer-events-none absolute 
             -bottom-5 -right-1 sm:right-17.5 lg:right-135 h-10 w-10 border-b-3 
-            border-r-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            border-r-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
           />
           {error && (
             <p className="mx-auto mb-4 w-full max-w-3xl rounded-md bg-red-100 p-3 text-center font-semibold text-red-800">
@@ -191,7 +194,7 @@ const New = () => {
           {isSubmitting && <Loader />}
           <form noValidate onSubmit={handleCreateWalk}
             className="mx-auto flex w-full max-w-3xl flex-col space-y-5 rounded-lg border
-             border-white/50 bg-[#41533b]/70 p-6 sm:p-8 text-white backdrop-blur-md
+             border-white/50 bg-[#41533b]/70 dark:bg-[#1D281E]/70 p-6 sm:p-8 text-white backdrop-blur-md
               inset-shadow-[0_0_25px_rgba(255,255,255,0.25)]"
           >
             {/* Title */}
@@ -200,9 +203,7 @@ const New = () => {
                 Title
               </label>
               <input type="text" name="walk[title]" id="title" required
-                className="peer w-full rounded-md border border-white/50
-                  bg-white px-4 py-2 text-[#41533b] outline-none
-                  focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+                className={`w-full ${inputClass}`}
               />
               <p className="hidden text-sm text-green-100 peer-valid:block">
                 Looking good! Nice name...
@@ -215,9 +216,7 @@ const New = () => {
                 Walk Location (inc. location, county)
               </label>
               <input type="text" name="walk[location]" id="location" required 
-                className="peer w-full rounded-md border border-white/50 bg-white 
-                  px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b] focus:ring-2
-                  focus:ring-[#41533b]/30"
+                className={`w-full ${inputClass}`}
                 
               />
               <p className="hidden text-sm text-green-100 peer-valid:block">
@@ -229,20 +228,18 @@ const New = () => {
             <div className="space-y-2">
               <details className="cursor-pointer space-y-2">
                 <summary className="group relative flex justify-between font-semibold tracking-wide
-                 hover:text-[#41533b] transition-all duration-200 ease-in-out"
+                 hover:text-[#41533b] dark:hover:text-[#1D281E] transition-all duration-200 ease-in-out"
                 >
                   <span>Public House / Restaurant</span>
                   <span className="absolute top-3 left-20 h-0.5 w-7/8 overflow-hidden">
-                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b]
+                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b] dark:bg-[#1D281E]
                       shadow-[0_0_10px_#22d3ee] opacity-0 group-hover:opacity-100
                       group-hover:animate-knight-rider transition-all duration-200 ease-in-out"
                     />
                   </span>
                 </summary>
                 <input type="text" name="walk[pubrest][title]" id="title"
-                  className="peer w-full rounded-md border border-white/50 bg-white 
-                    px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b]
-                    focus:ring-2 focus:ring-[#41533b]/30"
+                  className={`w-full ${inputClass}`}
                 />
                 <div className="flex flex-col">
                   <label className="flex text-left font-semibold tracking-wide">
@@ -250,24 +247,16 @@ const New = () => {
                   </label>
                   <div className="flex justify-between gap-2">
                     <input type="text" name="walk[pubrest][foodItems][0][description]"
-                      className="peer w-full rounded-md border border-white/50 bg-white 
-                        px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b] 
-                        focus:ring-2 focus:ring-[#41533b]/30"
+                      className={`w-full ${inputClass}`}
                     />
                     <input type="number" name="walk[pubrest][foodItems][0][price]" 
                       id="" placeholder="0.0" min="0" step="0.01" 
-                      className="peer w-1/4 sm:w-fit rounded-md border border-white/50 bg-white
-                        px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b]
-                        focus:ring-2 focus:ring-[#41533b]/30"
+                      className={`w-1/4 sm:w-fit ${inputClass}`}
                     />
                   </div>
                 </div>
-                <button type="button" onClick={addMenuItemPubRest} className="group flex justify-end items-right text-right rounded-md border
-                  border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-                  tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                  inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                  hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                <button type="button" onClick={addMenuItemPubRest} 
+                  className={`flex ${buttonClass} justify-start items-left text-right`}
                 >
                   + Add more items
                 </button>
@@ -280,20 +269,18 @@ const New = () => {
             <div className="space-y-2">
               <details className="cursor-pointer space-y-2">
                 <summary className="group relative flex justify-between font-semibold tracking-wide
-                 hover:text-[#41533b] transition-all duration-200 ease-in-out"
+                 hover:text-[#41533b] dark:hover:text-[#1D281E] transition-all duration-200 ease-in-out"
                 >
                   <span>Cafe</span>
                   <span className="absolute top-3 left-20 h-0.5 w-7/8 overflow-hidden">
-                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b]
+                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b] dark:bg-[#1D281E]
                       shadow-[0_0_10px_#22d3ee] opacity-0 group-hover:opacity-100
                       group-hover:animate-knight-rider transition-all duration-200 ease-in-out"
                     />
                   </span>
                 </summary>
                 <input type="text" name="walk[cafe][title]" id="title"
-                  className="peer w-full rounded-md border border-white/50
-                    bg-white px-4 py-2 text-[#41533b] outline-none
-                    focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+                  className={`w-full ${inputClass}`}
                 />
                 <div className="flex flex-col">
                   <label className="flex text-left font-semibold tracking-wide">
@@ -301,24 +288,21 @@ const New = () => {
                   </label>
                   <div className="flex justify-between gap-2">
                     <input type="text" name="walk[cafe][foodItems][0][description]"
-                      className="peer w-full rounded-md border border-white/50
-                    bg-white px-4 py-2 text-[#41533b] outline-none
-                    focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+                      className={`w-full ${inputClass}`}
                     />
                     <input type="number" name="walk[cafe][foodItems][0][price]" 
                       id="" placeholder="0.0" min="0" step="0.01" 
-                      className="peer w-1/4 sm:w-fit rounded-md border border-white/50
-                    bg-white px-4 py-2 text-[#41533b] outline-none
-                    focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+                      className={`w-1/4 sm:w-fit ${inputClass}`}
                     />
                   </div>
                 </div>
                 <button type="button" onClick={addMenuItemCafe} className="group flex justify-end items-right text-right rounded-md border
-                  border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
+                  border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold 
                   tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
                   inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
                   hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]
+                  dark:focus-visible:outline-[#1D281E]"
                 >
                   + Add more items
                 </button>
@@ -331,9 +315,8 @@ const New = () => {
               <label htmlFor="picnicspot" className="flex text-left font-semibold tracking-wide">
                 Picnic Spot
               </label>
-              <textarea name="walk[picnicspot]" id="picnicspot" className="peer min-h-32 w-full resize-y rounded-md border border-white/50
-                bg-white px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b] focus:ring-2
-                focus:ring-[#41533b]/30"
+              <textarea name="walk[picnicspot]" id="picnicspot" 
+                className={`min-h-32 w-full resize-y ${inputClass}`}
               />
             </div>
 
@@ -343,23 +326,21 @@ const New = () => {
                 Walk Description
               </label>
               <textarea id="description" name="walk[description]" required
-                className="peer min-h-32 w-full resize-y rounded-md border border-white/50
-                bg-white px-4 py-2 text-[#41533b] outline-none focus:border-[#41533b] focus:ring-2
-                focus:ring-[#41533b]/30"
+                className={`min-h-32 w-full resize-y ${inputClass}`}
               />
               <p className="hidden text-sm text-green-100 peer-valid:block">
                 Looking good! Nice description of your time...
               </p>
             </div>
 
-            {/* Price */}
+            {/* Parking Price */}
             <div className="space-y-2">
               <details className="cursor-pointer space-y-2">
                 <summary id="price" className="group relative flex justify-between font-semibold tracking-wide
-                  hover:text-[#41533b] transition-all duration-200 ease-in-out">
+                  hover:text-[#41533b] dark:hover:text-[#1D281E] transition-all duration-200 ease-in-out">
                   <span>Parking</span>
                   <span className="absolute top-3 left-20 h-0.5 w-7/8 overflow-hidden">
-                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b]
+                    <span className="absolute left-42 top-0 h-full w-full bg-[#41533b] dark:bg-[#1D281E]
                       shadow-[0_0_10px_#22d3ee] opacity-0 group-hover:opacity-100
                       group-hover:animate-knight-rider transition-all duration-200 ease-in-out"
                     />
@@ -367,13 +348,11 @@ const New = () => {
                 </summary>
                 <div className="relative">
                   <span className="absolute left-0 top-0 flex h-full items-center
-                    rounded-l-md bg-[#41533b] px-4 font-semibold text-white">
+                    rounded-l-md bg-[#41533b] dark:bg-[#1D281E] px-4 font-semibold text-white border border-white">
                     £
                   </span>
                   <input type="number" id="price" placeholder="0.00" name="walk[price]"
-                    min="0" step="0.01" required className="peer w-full rounded-md border border-white/50
-                      bg-white py-2 pl-14 pr-4 text-[#41533b] outline-none
-                      focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30"
+                    min="0" step="0.01" required className={`w-full ${inputClass} pl-14 overflow-hidden`}
                     
                   />
                 </div>
@@ -392,8 +371,8 @@ const New = () => {
               </label>
               <input type="file" name="image" id="image" multiple
                 className="block w-full cursor-pointer rounded-md border border-white/50
-                bg-white/90 text-[#41533b] file:mr-4 file:cursor-pointer file:border-0
-                file:bg-[#41533b] file:px-4 file:py-2 file:font-semibold file:text-white
+                bg-white/90 text-[#41533b] dark:text-[#1D281E] file:mr-4 file:cursor-pointer file:border-0
+                file:bg-[#41533b] dark:file:bg-[#1D281E] file:px-4 file:py-2 file:font-semibold file:text-white
                 hover:file:bg-[#34432f]"
               />
             </div>
@@ -401,12 +380,7 @@ const New = () => {
             {/* Submit */}
             <div className="pt-2">
               <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}
-                className="group w-full text-center rounded-md border
-                  border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-                  tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                  inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                  hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                className={`w-full ${buttonClass}`}
               >
                 {isSubmitting ? 'Adding walk...' : 'Add walk'}
               </button>
@@ -414,18 +388,12 @@ const New = () => {
 
             {/* All Walks */}
             <div>
-              <Link to="/walks" className="group w-fit text-center rounded-md border
-                border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-                tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
-              >
+              <Link to="/walks" className={`${buttonClass}`}>
                 All Walks
               </Link>
             </div>
           </form>
-        </section>
+        </article>
       </section>
     </>
   );

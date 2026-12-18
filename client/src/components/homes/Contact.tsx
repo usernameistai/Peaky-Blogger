@@ -5,19 +5,19 @@ import { Link } from "react-router-dom";
 
 const Contact = () => {
   const cardBase = "flex flex-col justify-center rounded-xl border border-white/50 p-7 shadow-lg backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl";
-  const cardLight = "bg-[#f4f1e8]/90 text-[#41533b] inset-shadow-[0_0_25px_rgba(65,83,59,0.2)]";
-  const cardDark = "bg-[#41533b]/85 text-white inset-shadow-[0_0_30px_rgba(255,255,255,0.2)]";
+  const cardLight = "bg-[#f4f1e8]/90 text-[#41533b] dark:text-[#1D281E] inset-shadow-[0_0_25px_rgba(65,83,59,0.2)]";
+  const cardDark = "bg-[#41533b]/85 dark:bg-[#1D281E]/90 text-white inset-shadow-[0_0_30px_rgba(255,255,255,0.2)]";
   const iconRow = "flex flex-wrap items-center justify-center gap-5 text-2xl";
   const iconLink = "transition duration-200 hover:-translate-y-1 hover:text-[#a6bd8b]";
   
   return (
     <>
-      <section className='flex flex-col bg-[url("/images/background.webp")] 
+      <section className='flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
         w-full no-select space-y-25'
       >
-        <section aria-label="Homehub" className="flex flex-col items-center justify-center
-          text-[#41533b] space-y-10 backdrop-blur-lg border border-white
+        <article aria-label="Homehub" className="flex flex-col items-center justify-center
+          text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
           w-full max-w-6xl mx-auto -mb-10 px-8 pt-8 pb-4"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -29,10 +29,10 @@ const Contact = () => {
             </div> 
           </h1>
           <h2 className="max-w-6xl font-medium">Any contact details you might like to have</h2>
-        </section>
+        </article>
         
-        <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-          <section aria-label="Contact information"
+        <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+          <article aria-label="Contact information"
             className="mt-2 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12"
           >
             <article className={`${cardBase} ${cardLight} sm:col-span-2 lg:col-span-7`}>
@@ -176,8 +176,8 @@ const Contact = () => {
                 </a>
               </div>
             </article>
-          </section>
-        </section>
+          </article>
+        </article>
       </section>
     </>
   );

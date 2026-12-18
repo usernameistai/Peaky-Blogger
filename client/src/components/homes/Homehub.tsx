@@ -10,24 +10,26 @@ import { BookOpenText, CalendarsIcon, DropletIcon, Fish, LayoutDashboard, MailsI
 import { PiPersonSimpleHikeBold } from "react-icons/pi";
 import { LuCookingPot, LuSandwich, LuSoup, LuTrees } from "react-icons/lu";
 import { IoImagesOutline } from "react-icons/io5";
+import { useThemeStore } from "../../store/themeStore";
 
 
 const Homehub = () => {
+  const theme = useThemeStore(state => state.theme);
   const linkStuff = "bg-white/70 p-8 space-y-2 w-fit rounded-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)] after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
   const sectorHidden = "hidden sm:inline-flex";
   const favouriteCard = "flex flex-col bg-cover bg-no-repeat h-50 rounded-md w-full sm:w-[40%] lg:w-[50%] items-center justify-center relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-black/30 after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
-  const favouriteLink = "group inline-flex items-center gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
+  const favouriteLink = "group inline-flex items-center gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
   const iconClass = "hover:text-cyan-400 hover:-translate-y-1";
-  const sectionClass = "relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]";
+  const sectionClass = "relative flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]";
 
   return (
   <>
-    <section className='flex flex-col bg-[url("/images/background.webp")] 
+    <section className='flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
       bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
       w-full no-select space-y-25'
     >
       <section aria-label="Homehub" className="flex flex-col items-center justify-center
-       text-[#41533b] space-y-5 backdrop-blur-lg border border-white
+       text-[#41533b] dark:text-[#1D281E] space-y-5 backdrop-blur-lg border border-white
        w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
       >
         <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -44,7 +46,7 @@ const Homehub = () => {
         </h2>
       </section>
 
-      <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
           // <span className={sectorHidden}>SECTOR:</span> WALKS && PUBS
         </div>
@@ -60,13 +62,13 @@ const Homehub = () => {
       >
         <span aria-hidden="true" className="pointer-events-none absolute 
           -top-5 -left-1 sm:-left-7 lg:-left-5 h-10 w-10 border-l-3 
-          border-t-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+          border-t-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
         />
         <span aria-hidden="true" className="pointer-events-none absolute 
           -bottom-10 -right-1 sm:-right-5 lg:-right-5 h-10 w-10 border-b-3 
-          border-r-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+          border-r-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
         />
-        <h2 className="text-[#41533b] text-2xl sm:text-4xl font-semibold tracking-wide"
+        <h2 className="text-[#41533b] dark:text-[#1D281E] text-2xl sm:text-4xl font-semibold tracking-wide"
         >
           Walks, Pubs and Restaurants in the Peak District I have visited
         </h2>
@@ -78,7 +80,7 @@ const Homehub = () => {
         </Link>
       </section>
 
-      <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-27 lg:mx-100 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
           // <span className={sectorHidden}>SECTOR:</span> FAVOURITES && GALLERY
         </div>
@@ -92,14 +94,13 @@ const Homehub = () => {
       >
         <span aria-hidden="true" className="pointer-events-none absolute 
           -top-5 left-0 sm:left-15 lg:-left-5 h-10 w-10 border-l-3 
-          border-t-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+          border-t-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
         />
         <span aria-hidden="true" className="pointer-events-none absolute 
           -bottom-5 right-0 sm:right-15 lg:-right-5 h-10 w-10 border-b-3 
-          border-r-3 border-[#41533b] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+          border-r-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
         />
-        <div className={`bg-[url('/images/split_wood.webp')] ${favouriteCard}`}
-        >
+        <div className={`bg-[url('/images/split_wood.webp')] ${favouriteCard}`}>
           <div className="relative z-10">
             <h2 className="text-3xl font-bold tracking-wide p-4">Favourite Areas of the Peak District</h2>
             <Link to="/walks-map" className={favouriteLink}>
@@ -108,8 +109,7 @@ const Homehub = () => {
             </Link>
           </div>
         </div>
-        <div className={`bg-[url('/images/square_wood.webp')] ${favouriteCard}`}
-        >
+        <div className={`bg-[url('/images/square_wood.webp')] ${favouriteCard}`}>
           <div className="relative z-10">
             <h2 className="text-3xl font-bold tracking-wide p-4">Photo Gallery</h2>
             <Link to="/gallery" className={favouriteLink}>
@@ -120,7 +120,7 @@ const Homehub = () => {
         </div>
       </section>
 
-      <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
           // <span className={sectorHidden}>SECTOR:</span> MAP OF WALKS
         </div>
@@ -132,13 +132,13 @@ const Homehub = () => {
        mx-auto h-full w-full max-w-6xl rounded-md"
       >
         <Suspense fallback={null}>
-          <Map className="h-125" mapStyle="standard-satellite" zoom={4.5}/>
+          <Map className="h-125" mapStyle={theme === "light" ? "standard-satellite" : "navigation-night-v1"} zoom={4.5}/>
         </Suspense>
        {/* standard standard-satellite streets-v12	outdoors-v12	light-v11
             	dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
       </section>
 
-      <section className='relative top-0 sm:-top-17.5 flex justify-between items-center my-2 mx-2 lg:mx-125 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+      <section className='relative top-0 sm:-top-17.5 flex justify-between items-center my-2 mx-2 lg:mx-125 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
         <div className='uppercase'>
           // <span className={sectorHidden}>SECTOR:</span> INTERESTING LINKS
         </div>
@@ -147,7 +147,7 @@ const Homehub = () => {
         </div>
       </section>
       <section aria-label="Links" className="flex flex-col mx-auto sm:w-[87%] md:w-[80%]
-        items-center justify-center text-[#41533b] space-y-10 sm:scale-115 md:scale-125"
+        items-center justify-center text-[#41533b] dark:text-[#1D281E] space-y-10 sm:scale-115 md:scale-125"
       >
         <div className="flex flex-col sm:flex-row gap-10 w-auto sm:w-full items-center justify-center mx-auto">
           <div className={linkStuff}>
@@ -345,7 +345,7 @@ const Homehub = () => {
           <span className={sectorHidden}>STATUS:</span> TRIP ADVISOR
         </div>
       </section>
-      <section aria-label="Trips" className="flex flex-col mx-auto rounded-lg bg-[#41533b]/50 backdrop-blur-sm
+      <section aria-label="Trips" className="flex flex-col mx-auto rounded-lg bg-[#41533b]/50 dark:bg-[#1D281E]/80 backdrop-blur-sm
         w-full max-w-6xl border border-[#41533b]/50 inset-shadow-[0_0_25px_rgba(65,83,59,0.85)] after:rounded-md
         shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
       >
@@ -371,13 +371,13 @@ const Homehub = () => {
               <span className="text-white text-xl sm:text-2xl lg:text-3xl font-semibold tracking-wide">Some of these places I've visited.</span>
               <span className="text-white text-xl sm:text-2xl lg:text-3xl font-semibold tracking-wide">
                 Others I haven't, see here
-                <MapPlusIcon size={28} className="inline-block align-middle pl-2 text-[#41533b] hover:text-cyan-400"/>
+                <MapPlusIcon size={28} className="inline-block align-middle pl-2 text-[#41533b] dark:text-[#1D281E] hover:text-cyan-400"/>
               </span>
             </div>
             
           </div>
-          <div className="flex flex-col sm:w-[50%]">
-            <div className="flex flex-row text-center mx-auto mb-4 text-[#41533b] gap-1 md:gap-2">
+          <div aria-label="collection of icons" className="flex flex-col sm:w-[50%]">
+            <div className="flex flex-row text-center mx-auto mb-4 text-[#41533b] dark:text-[#1D281E] gap-1 md:gap-2">
               <SunIcon size={32} className={iconClass}/>
               <MountainIcon size={32}className={iconClass}/>
               <PiPersonSimpleHikeBold className={`w-8 h-8 ${iconClass}`}/>
@@ -412,7 +412,7 @@ const Homehub = () => {
         </div>
       </section>
       <section id="Bottom" className="flex flex-col sm:flex-row gap-5 max-w-6xl mx-auto">
-        <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 backdrop-blur-sm
+        <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 dark:bg-[#1D281E]/80 backdrop-blur-sm
           w-full max-w-6xl border border-white/50 inset-shadow-[0_0_35px_rgba(255,255,255,0.85)]
             shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
@@ -431,7 +431,7 @@ const Homehub = () => {
             </Link>
           </div>
         </div>
-        <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 backdrop-blur-sm
+        <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 dark:bg-[#1D281E]/80 backdrop-blur-sm
           w-full max-w-6xl border border-white/50 inset-shadow-[0_0_35px_rgba(255,255,255,0.85)]
           shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
         >

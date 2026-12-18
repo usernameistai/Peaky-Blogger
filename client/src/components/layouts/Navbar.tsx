@@ -6,6 +6,7 @@ import { GiForkKnifeSpoon } from "react-icons/gi";
 import useUser from "../../hooks/useUser";
 import { useQueryClient } from "@tanstack/react-query";
 import Search from "./Search";
+import { useThemeStore } from "../../store/themeStore";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -13,6 +14,8 @@ const Navbar = () => {
   const queryClient = useQueryClient();
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const theme = useThemeStore(state => state.theme);
+  const setTheme = useThemeStore(state => state.setTheme);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -52,7 +55,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className='sticky top-0 bg-[#41533b] text-white h-12.5 z-999'>
+      <nav className='sticky top-0 bg-[#41533b] dark:bg-[#1D281E] text-white h-12.5 z-999'>
         <div className="flex flex-row justify-between items-center font-semibold h-full mx-5">
           <div className="flex items-center text-xl my-auto gap-1">
             <Link to="/" className="flex flex-row"><FaTree className="my-auto"/><GiForkKnifeSpoon className="text-2xl" /></Link> 
@@ -61,6 +64,14 @@ const Navbar = () => {
           {isPending || error && <p>Billions and Trillions</p>}
           <Search />
           <div ref={menuRef} className="flex flex-row gap-x-2">
+            <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+              {theme === 'light' ? (
+                <div className="flex items-center gap-x-2"><span>🌙</span> <span className="hidden lg:flex font-bold">| Dark</span></div>
+              ) : (
+                <div className="flex items-center gap-x-2"><span>☀️</span><span className="hidden lg:flex font-bold">| Light</span></div>
+              )}
+            </button>
+
             <ul className="hidden sm:flex flex-row gap-x-2">
               {user ? (
                 <>
@@ -86,7 +97,7 @@ const Navbar = () => {
               <PiHamburgerBold size={27}/>
             </button>
             {menuOpen && (
-              <ul className="flex flex-col gap-y-2 absolute top-10 right-0 bg-[#41533b] p-4 backdrop-blur-md rounded-sm">
+              <ul className="flex flex-col gap-y-2 absolute top-10 right-0 bg-[#41533b] dark:bg-[#1D281E] p-4 backdrop-blur-md rounded-sm">
                 <li>
                   <Link to="/homehub" onClick={() => setMenuOpen(false)} className={navHover}> 
                     Homehub 

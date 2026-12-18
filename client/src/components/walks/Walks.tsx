@@ -7,11 +7,13 @@ import { Link, useSearchParams } from "react-router-dom";
 import useWalks from "../../hooks/useWalks";
 import { LuTrees } from "react-icons/lu";
 import Map from "../Map";
+import { useThemeStore } from "../../store/themeStore";
 
 const Walks = () => {
   const [searchParams] = useSearchParams();
   const { data: walks = [], isPending, error } = useWalks();
   const [activeImages, setActiveImages] = useState<Record<string, number>>({});
+  const theme = useThemeStore(state => state.theme);
 
   const searchTerm = searchParams.get("search") ?? "";
   
@@ -22,14 +24,16 @@ const Walks = () => {
 
   const displayedWalks = searchTerm ? filteredWalks : walks;
 
+  const linkClass = "group flex w-full items-center justify-between rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+
   return (
     <>
       <section className='flex flex-col bg-[url("/images/background.webp")] 
-        bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select'
+        dark:bg-[url("/images/background-bleached.webp")] bg-no-repeat 
+        bg-left sm:bg-center lg:bg-right bg-cover text-center w-full no-select'
       >
         <section aria-label="Walks" className="flex flex-col items-center justify-center
-          text-[#41533b] space-y-10 backdrop-blur-lg border border-white
+          text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
           w-full max-w-6xl mx-auto p-4 mb-10"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -44,20 +48,20 @@ const Walks = () => {
           </h2>
         </section>
 
-        <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+        <section className='flex justify-between items-center my-2 mx-2 lg:mx-100 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
           <div className='uppercase'>// SECTOR: MAP OF WALKS</div>
           <div>STATUS: CLICK</div>
         </section>
         <section aria-label="Map" className="relative flex items-center justify-center text-center
           mx-auto h-full w-full max-w-6xl rounded-md overflow-hidden"
         >
-          <Map className="h-100 sm:h-125" mapStyle="standard-satellite" zoom={5}/>
+          <Map className="h-100 sm:h-125" mapStyle={theme === "light" ? "standard-satellite" : "dark-v11"} zoom={5}/>
           {/* standard standard-satellite streets-v12	outdoors-v12	light-v11
             	dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
         </section>
 
         <section className="relative top-0 flex flex-col w-full max-w-6xl mx-auto mb-4">
-          <div className="flex flex-row text-[#41533b]">
+          <div className="flex flex-row text-[#41533b] dark:text-[#1D281E]">
             <h2 className="text-3xl font-bold mx-2">Walks</h2>
             <LuTrees className="w-8 h-8 hover:text-cyan-400 hover:-translate-y-1"/>
             <PiPersonSimpleHikeBold className="w-8 h-8 hover:text-cyan-400 hover:-translate-y-1"/>
@@ -91,7 +95,7 @@ const Walks = () => {
                   </div>
                   {/* Military file header */}
                   <article className="relative rounded-lg border-2 border-[#41533b]/50
-                    bg-[#f4f1e8]/90 p-5 text-[#41533b] shadow-lg
+                    bg-[#f4f1e8]/90 p-5 text-[#41533b] dark:text-[#1D281E] shadow-lg
                     backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)]"
                   >
                     <span aria-hidden="true" className="pointer-events-none absolute 
@@ -196,17 +200,12 @@ const Walks = () => {
                         : "No description provided."}
                     </p>
 
-                    <p className="mb-5 text-sm text-[#41533b]/70 text-left">
+                    <p className="mb-5 text-sm text-[#41533b]/70 dark:text-[#1D281E]/70 text-left">
                       {walk?.location || "Location unavailable"}
                     </p>
                     <div className="mt-5 border-t border-[#41533b]/25 pt-4">
                       <Link to={`/walks/${walk._id}`} aria-label={`Open field report for ${walk.title}`}
-                        className="group flex w-full items-center justify-between rounded-md border
-                        border-[#41533b]/70 bg-[#41533b]/90 px-4 py-3 text-sm font-bold 
-                          tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
-                          inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
-                          hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
-                          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"
+                        className={`${linkClass}`}
                       >
                         <span>OPEN FIELD REPORT</span>
 
