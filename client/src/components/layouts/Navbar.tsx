@@ -7,6 +7,7 @@ import useUser from "../../hooks/useUser";
 import { useQueryClient } from "@tanstack/react-query";
 import Search from "./Search";
 import { useThemeStore } from "../../store/themeStore";
+import { MoonStarIcon, SunIcon } from "@animateicons/react/lucide";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -66,9 +67,13 @@ const Navbar = () => {
           <div ref={menuRef} className="flex flex-row gap-x-2">
             <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
               {theme === 'light' ? (
-                <div className="flex items-center gap-x-2"><span>🌙</span> <span className="hidden lg:flex font-bold">| Dark</span></div>
+                <div className="flex items-center gap-x-2 transition-all duration-300">
+                  <span className="flex my-auto"><MoonStarIcon size={25} className="text-neutral-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.7)]"/></span>
+                </div>
               ) : (
-                <div className="flex items-center gap-x-2"><span>☀️</span><span className="hidden lg:flex font-bold">| Light</span></div>
+                <div className="flex items-center gap-x-2 transition-all duration-300">
+                  <span className="flex my-auto"><SunIcon size={25} className="text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.7)]"/></span>
+                </div>
               )}
             </button>
 
