@@ -6,6 +6,7 @@ import useWalk from "../../hooks/useWalk";
 import "mapbox-gl/dist/mapbox-gl.css";
 const MapOfWalk = lazy(() => import("../MapOfWalk"));
 import Rating from "./Rating";
+import { useThemeStore } from "../../store/themeStore";
 
 import { FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
@@ -21,6 +22,7 @@ const Walk = () => {
   const [activeImage, setActiveImage] = useState(0);
   const [deleteError, setDeleteError] = useState("");
   const [reviewError, setReviewError] = useState("");
+  const theme = useThemeStore(state => state.theme);
 
   const isAuthor = 
     user?._id && 
@@ -391,7 +393,9 @@ const Walk = () => {
             {/* Map */}
             <div className="relative h-75 sm:h-87.5 lg:h-100 w-full rounded-xl shadow-lg ">
               <Suspense fallback={null}>
-                <MapOfWalk className="h-full" mapStyle="standard" />
+                <MapOfWalk className="h-full" mapStyle={theme === "light" ? "standard" : "satellite-streets-v12"} />
+                {/* standard standard-satellite streets-v12	outdoors-v12	light-v11
+                    dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
               </Suspense>
             </div>
 

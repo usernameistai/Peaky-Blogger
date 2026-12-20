@@ -58,7 +58,7 @@ const Walks = () => {
         <article aria-label="Map" className="z-10 relative flex items-center justify-center text-center
           mx-auto h-full w-full max-w-6xl rounded-md overflow-hidden"
         >
-          <Map className="h-100 sm:h-125" mapStyle={theme === "light" ? "standard-satellite" : "dark-v11"} zoom={5}/>
+          <Map className="h-100 sm:h-125" mapStyle={theme === "light" ? "standard-satellite" : "navigation-night-v1"} zoom={5}/>
           {/* standard standard-satellite streets-v12	outdoors-v12	light-v11
             	dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
         </article>
@@ -74,19 +74,19 @@ const Walks = () => {
           <Link to="/walks/new"
             className="flex m-2 px-4 py-2 justify-center text-cyan-400 hover:text-cyan-300
              bg-cyan-600/10 dark:bg-cyan-400/20 hover:bg-cyan-500/20 border rounded-lg shadow-xl hover:shadow-md hover:translate-y-0.5 text-2xl font-semibold 
-             w-[calc(25%)] cursor-pointer"
+             w-fit cursor-pointer"
           >
             Add a new walk
           </Link>
         </article>
 
-        <article className="z-10 mx-auto w-full max-w-6xl px-5 pb-12">
+        <article className="z-10 mx-auto w-full max-w-6xl pb-10">
           {isPending && <p>Loading walks...</p>}
           {error && (
             <p className="text-red-700">{error.message}</p>
           )}
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-3">
             {displayedWalks.map((walk, index) => {
               const activeImage = activeImages[walk._id] ?? 0;
 
@@ -102,7 +102,7 @@ const Walks = () => {
                   </div>
                   {/* Military file header */}
                   <article className="relative rounded-lg border-2 dark:border border-[#41533b]/50 dark:border-neutral-300/50
-                    bg-[#f4f1e8]/90 dark:bg-[#41533b] p-5 text-[#41533b] dark:text-neutral-300 shadow-lg
+                    bg-[#f4f1e8]/90 dark:bg-[#41533b] p-5 text-[#41533b] dark:text-neutral-300 shadow-md
                     backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)]
                     dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)]"
                   >
@@ -203,19 +203,17 @@ const Walks = () => {
                     )}
 
                     <p className="mt-2 mb-4 leading-relaxed text-left">
-                      {walk.description
-                        ? walk.description.substring(0, 110) + "..."
-                        : "No description provided."}
+                      {walk.description ? walk.description.substring(0, 110) + "..." : "No description provided."}
                     </p>
 
-                    <p className="mb-5 text-sm text-[#41533b]/70 dark:text-[#1D281E]/70 text-left">
+                    <p className="mb-5 pt-2 text-sm text-[#41533b]/70 border-t border-[#41533b]/20 dark:border-neutral-300/20 dark:text-neutral-300 text-left pl-2">
                       {walk?.location || "Location unavailable"}
                     </p>
                     <div className="mt-5 border-t border-[#41533b]/25 pt-4">
                       <Link to={`/walks/${walk._id}`} aria-label={`Open field report for ${walk.title}`}
                         className={`${linkClass}`}
                       >
-                        <span>OPEN FIELD REPORT</span>
+                        <span>OPEN FIELD RECON</span>
                         <span className="text-xl transition-transform duration-200 group-hover:translate-x-1" >
                           →
                         </span>
@@ -235,7 +233,6 @@ const Walks = () => {
               No walks have been added yet.
             </p>
           )}
-
         </article>     
       </section>
     </>

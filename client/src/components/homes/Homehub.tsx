@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import "mapbox-gl/dist/mapbox-gl.css";
 const Map = lazy(() => import("../Map"))
+import { useThemeStore } from "../../store/themeStore";
 
 import { FaMailBulk, FaMapMarkedAlt, FaSkyatlas, FaTripadvisor } from "react-icons/fa";
 import { FaMountain, FaSquareYoutube, FaTree, FaTreeCity } from "react-icons/fa6";
@@ -10,7 +11,6 @@ import { BookOpenText, CalendarsIcon, DropletIcon, Fish, LayoutDashboard, MailsI
 import { PiPersonSimpleHikeBold } from "react-icons/pi";
 import { LuCookingPot, LuSandwich, LuSoup, LuTrees } from "react-icons/lu";
 import { IoImagesOutline } from "react-icons/io5";
-import { useThemeStore } from "../../store/themeStore";
 
 const linkStuff = "bg-white/70 dark:bg-[#41533b] p-8 space-y-2 w-full sm:flex-1 rounded-md border-px dark:border border-white/50 inset-shadow-[0_0_20px_rgba(65,83,59,0.85)] dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)] after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
 const sectorHidden = "hidden sm:inline-flex";
