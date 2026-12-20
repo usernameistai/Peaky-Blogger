@@ -97,7 +97,7 @@ const Navbar = () => {
               )}
             </ul>
 
-            <button className="hover:scale-105" onClick={() => setMenuOpen(open => !open) }>
+            <button className="hover:scale-105 ml-1" onClick={() => setMenuOpen(open => !open) }>
               <span className="sr-only">Open navigation</span>
               <PiHamburgerBold size={27}/>
             </button>
