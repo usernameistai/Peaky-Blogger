@@ -102,7 +102,7 @@ const Navbar = () => {
               <PiHamburgerBold size={27}/>
             </button>
             {menuOpen && (
-              <ul className="flex flex-col gap-y-2 absolute top-10 right-0 bg-[#41533b] dark:bg-[#1D281E] p-4 backdrop-blur-md rounded-sm">
+              <ul className="flex flex-col gap-y-2 absolute top-10 right-0 bg-[#41533b] dark:bg-[#1D281E] p-4 backdrop-blur-md rounded-sm dark:text-neutral-300">
                 <li>
                   <Link to="/homehub" onClick={() => setMenuOpen(false)} className={navHover}> 
                     Homehub 

@@ -6,19 +6,20 @@ import { Link } from "react-router-dom";
 const Contact = () => {
   const cardBase = "flex flex-col justify-center rounded-xl border border-white/50 p-7 shadow-lg backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl";
   const cardLight = "bg-[#f4f1e8]/90 text-[#41533b] dark:text-[#1D281E] inset-shadow-[0_0_25px_rgba(65,83,59,0.2)]";
-  const cardDark = "bg-[#41533b]/85 dark:bg-[#1D281E]/90 text-white inset-shadow-[0_0_30px_rgba(255,255,255,0.2)]";
+  const cardDark = "bg-[#41533b]/85 dark:bg-[#1D281E]/90 text-white dark:text-neutral-300 inset-shadow-[0_0_30px_rgba(255,255,255,0.2)]";
   const iconRow = "flex flex-wrap items-center justify-center gap-5 text-2xl";
   const iconLink = "transition duration-200 hover:-translate-y-1 hover:text-[#a6bd8b]";
   
   return (
     <>
-      <section className='flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
+      <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select space-y-25'
+        w-full no-select space-y-25 z-0'
       >
+        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="Homehub" className="flex flex-col items-center justify-center
-          text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
-          w-full max-w-6xl mx-auto -mb-10 px-8 pt-8 pb-4"
+          text-[#41533b] dark:text-neutral-300 space-y-10 backdrop-blur-lg border border-white dark:border-neutral-300/20
+          w-full max-w-6xl mx-auto -mb-10 px-8 pt-8 pb-4 z-10"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
             <div className="flex flex-row gap-2 items-center">
@@ -31,10 +32,11 @@ const Contact = () => {
           <h2 className="max-w-6xl font-medium">Any contact details you might like to have</h2>
         </article>
         
-        <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 z-10">
           <article aria-label="Contact information"
             className="mt-2 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12"
           >
+            {/* Adeventuring Locations */}
             <article className={`${cardBase} ${cardLight} sm:col-span-2 lg:col-span-7`}>
               <div className={`${iconRow} pb-6`}>
                 <CloudSunIcon size={32}/>
@@ -58,6 +60,7 @@ const Contact = () => {
               </div>
             </article>
 
+            {/* Email Me */}
             <article className={`${cardBase} ${cardDark} sm:col-span-2 lg:col-span-5
               inset-shadow-[0_0_25px_rgba(65,83,59,0.2)]`
             }>

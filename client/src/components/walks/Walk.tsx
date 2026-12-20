@@ -127,22 +127,23 @@ const Walk = () => {
   if (deleteError) return <p>{deleteError}</p>;
   if (!walk) return <p>Walk not found.</p>;
 
-  const buttonStyles = "group w-full sm:w-fit text-center rounded-md border-1.5 border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
+  const buttonStyles = "group w-full sm:w-fit text-center rounded-md border-1.5 border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white dark:text-neutral-300 shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
   const buttonStylesTwo = "tracking-wide w-full text-[14px] sm:text-sm";
-  const summaryClass = "group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] dark:hover:text-[#1D281E] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden";
+  const summaryClass = "group relative pb-1 flex list-none items-center font-semibold tracking-wide hover:text-[#41533b] dark:text-[#1D281E] dark:hover:text-[#1D281E] transition-all duration-200 ease-in-out [&::-webkit-details-marker]:hidden";
 
   return (
     <>
-      <section className='flex flex-col bg-[url("/images/background.webp")]
+      <section className='relative flex flex-col bg-[url("/images/background.webp")]
         dark:bg-[url("/images/background-bleached.webp")] min-h-screen 
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select space-y-10'
+        w-full no-select space-y-10 z-0'
       >
 
+        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         {/* Walk heading */}
         <section aria-label="Walk details"
-          className="flex flex-col items-center justify-center
-            text-[#41533b] dark:text-[#1D281E] space-y-5 backdrop-blur-lg border border-white
+          className="z-10 flex flex-col items-center justify-center
+            text-[#41533b] dark:text-neutral-300 space-y-5 backdrop-blur-lg border border-white dark:border-neutral-300/20
             w-full max-w-6xl mx-auto mb-4 px-8 pt-8 pb-4"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -159,19 +160,20 @@ const Walk = () => {
         </section>
 
         {/* Walk Card */}
-        <section className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8 max-w-6xl mx-auto h-fit">
-          <article className="self-start md:col-span-7 bg-[#f4f1e8]/90
-           text-[#41533b] dark:text-[#1D281E] shadow-lg relative rounded-lg border-2 border-[#41533b]/50
-             p-5 backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)] mx-3"
+        <section className="z-10 grid grid-cols-1 md:grid-cols-12 gap-6 mb-8 max-w-6xl mx-auto h-fit">
+          <article className="self-start md:col-span-7 bg-[#f4f1e8]/90 dark:bg-[#41533b]
+           text-[#41533b] dark:text-neutral-300 shadow-lg relative rounded-lg border-2 border-[#41533b]/50 dark:border dark:border-neutral-300/50
+             p-5 backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)] 
+             dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)]"
           >
             {/* Corner Decoration */}
             <span aria-hidden="true" className="pointer-events-none absolute 
               -top-3 -left-3 sm:-left-3 lg:-left-3 h-10 w-10 border-l-3 
-              border-t-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+              border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
             />
             <span aria-hidden="true" className="pointer-events-none absolute 
               -bottom-3 -right-3 sm:-right-3 lg:-right-3 h-10 w-10 border-b-3 
-              border-r-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+              border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
             />
 
             {/* SVG */}
@@ -207,7 +209,7 @@ const Walk = () => {
               </div>
             </div>
             <div className="relative flex justify-start -top-3 -left-2 text-xs 
-              font-mono font-bold tracking-[2px] text-[#41533b] dark:text-[#1D281E]"
+              font-mono font-bold tracking-[2px] text-[#41533b] dark:text-neutral-300"
             >
               <div className="ml-2">
                 <div className="inline-block sm:hidden">PB. OPS. \\</div>
@@ -264,14 +266,14 @@ const Walk = () => {
             {/* Walk information */}
             <ul className="divide-y divide-[#41533b]/15 dark:divide-[#1D281E]/15 border-t border-[#41533b]/15">
               {/* Walk Location */}
-              <li className="px-5 py-3 text-sm text-[#41533b]/70 dark:text-[#1D281E]/70">
+              <li className="px-5 py-3 text-sm text-[#41533b]/70 dark:text-neutral-300 font-semibold tracking-[1.27px]">
                 {walk.location}
               </li>
 
               {/* Pub / Restaurant / Cafe / Picnic Spot */}
               {(walk.pubrest?.title || walk.cafe?.title || walk.picnicspot?.trim()) && (
-                <li className="space-y-4 my-2 bg-white/70 px-4 py-4 rounded-lg divide-y divide-[#41533b]/15
-                  dark:divide-[#1D281E]/15 border-x border-y-2 border-[#41533b]/20"
+                <li className="space-y-4 my-2 bg-white/70 px-4 py-4 rounded-lg dark:text-[#1D281E] divide-y divide-[#41533b]/15
+                  dark:divide-[#1D281E]/15 border-x border-y-2 border-[#41533b]/20 "
                 >
                   {/* Pub / Restaurant */}
                   {walk.pubrest?.title && (

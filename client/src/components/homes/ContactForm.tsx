@@ -4,6 +4,9 @@ import { InboxIcon, MailOpenIcon, MailsIcon } from "@animateicons/react/lucide";
 import type { SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
+const inputStyles = "w-full rounded-md border border-[#41533b]/20 bg-white/90 px-4 py-3 text-[#41533b] dark:text-[#1D281E] outline-none transition focus:border-[#41533b]/50 focus:ring-2 focus:ring-[#41533b]/30 placeholder:text-[#41533b]/40 dark:placeholder:text-[#1D281E]/50 inset-shadow-[0_0_15px_rgba(65,83,59,0.25)]";
+const labelStyles = "flex text-left ml-2 mb-2 block font-semibold tracking-wide text-[#41533b] dark:text-neutral-300";
+
 const ContactForm = () => {
   const navigate = useNavigate();
 
@@ -51,31 +54,29 @@ const ContactForm = () => {
     }
   };
 
-  const inputStyles = "w-full rounded-md border border-[#41533b]/20 bg-white/90 px-4 py-3 text-[#41533b] dark:text-[#1D281E] outline-none transition focus:border-[#41533b]/50 focus:ring-2 focus:ring-[#41533b]/30 placeholder:text-[#41533b]/40 dark:placeholder:text-[#1D281E]/50 inset-shadow-[0_0_15px_rgba(65,83,59,0.25)]";
-  const labelStyles = "flex text-left ml-2 mb-2 block font-semibold tracking-wide text-[#41533b] dark:text-[#1D281E]";
-
   return (
     <>
       <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select space-y-25'
+        w-full no-select space-y-25 z-0'
       >
-        <article aria-label="Homehub" className="flex flex-col items-center justify-center
-          text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
-          w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
+        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+        <article aria-label="Email / Contact" className="flex flex-col items-center justify-center
+          text-[#41533b] dark:text-neutral-300 space-y-10 backdrop-blur-lg border border-white dark:border-neutral-300/20
+          w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4 z-10"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
             <div className="flex flex-row gap-2 items-center">
               <FaTree className=""/>
               <GiForkKnifeSpoon className="-translate-x-2.5 " /> 
-              <span className="hidden sm:inline-flex">Email Peaky Blogger</span>
-              <span className="inline-flex sm:hidden">Email P.B.</span>
+              <span className="hidden sm:inline-flex">Peaky Blogger Comms</span>
+              <span className="inline-flex sm:hidden">P.B. Comms</span>
             </div> 
           </h1>
           <h2 className="max-w-6xl font-medium">If you have any questions and would like them answering directly, please email my assistant</h2>
         </article>
 
-        <article className='flex justify-between items-center my-2 mx-2 sm:mx-27 lg:mx-100 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[1px] sm:tracking-[2px]'>
+        <article className='flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-12.5 sm:px-42 lg:px-56 lg:portrait:px-40 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px] z-10'>
           <div className='uppercase'>
             // <span className="hidden sm:inline-flex">SECTOR:</span> SEND TRANSMISSION
           </div>
@@ -84,8 +85,9 @@ const ContactForm = () => {
           </div>
         </article>
         <article className="relative mx-auto mb-10 w-full max-w-3xl overflow-hidden rounded-2xl
-          border-2 border-[#41533b]/50 bg-[#f4f1e8]/70 p-6 backdrop-blur-md
-          shadow-lg inset-shadow-[0_0_30px_rgba(65,83,59,0.85)] sm:p-10"
+          border dark:border border-[#41533b]/50 dark:border-white/30 bg-[#f4f1e8]/70 dark:bg-[#41533b] p-6 backdrop-blur-md
+          shadow-lg inset-shadow-[0_0_30px_rgba(65,83,59,0.85)] dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)]
+          sm:p-10 z-10"
         >
           <div className="relative -top-3 sm:-top-5 h-9 w-full">
             <svg
@@ -119,9 +121,9 @@ const ContactForm = () => {
             </div>
           </div>
           <div className="relative flex justify-start -top-3 -left-2 text-xs 
-            font-mono font-bold tracking-[2px] text-[#41533b] dark:text-[#1D281E]"
+            font-mono font-bold tracking-[2px] text-[#41533b] dark:text-neutral-300"
           >
-            <div className="relative bottom-7 left-6 sm:left-1 ml-2">
+            <div className="relative bottom-8 left-6 sm:left-2 ml-2">
               <div className="inline-block sm:hidden">PB. OPS. \\</div>
               <div className="hidden lg:inline-block">PB. OPS.</div>
               <div className="hidden sm:inline-block lg:hidden">PEAKYBLOGGER OPS \\</div>
@@ -130,7 +132,7 @@ const ContactForm = () => {
           {/* Heading */}
           <header className="mb-8 border-b border-[#41533b]/20 pb-5 text-center">
             <h1 className="flex flex-wrap items-center justify-center gap-3
-              text-2xl font-bold tracking-wide text-[#41533b] dark:text-[#1D281E] sm:text-3xl"
+              text-2xl font-bold tracking-wide text-[#41533b] dark:text-neutral-300 sm:text-3xl"
             >
               <MailOpenIcon size={32}/>
               Email Me
@@ -184,7 +186,7 @@ const ContactForm = () => {
             <div className="flex justify-center pt-4">
               <button type="submit" className="group w-50 gap-5 inline-flex items-center justify-between rounded-md border
               border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold 
-                tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] 
+                tracking-[0.15em] text-white dark:text-neutral-300 shadow-[3px_3px_3px_#41533b] 
                 inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200
                 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f]
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]"

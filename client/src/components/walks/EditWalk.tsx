@@ -5,6 +5,10 @@ import { GiForkKnifeSpoon } from "react-icons/gi";
 import { Link } from "react-router-dom";
 import useWalk from "../../hooks/useWalk";
 
+const inputClass = "peer rounded-md border border-white/50 bg-white dark:bg-white/80 px-4 py-2 text-[#41533b] dark:text-[#1D281E] outline-none focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30";
+const buttonClass = "group text-center rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white dark:text-neutral-300 shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b] dark:focus-visible:outline-[#1D281E]"
+const textAreaClass = "peer min-h-32 w-full resize-y rounded-md border border-white/50 bg-white px-4 py-2 text-[#41533b] dark:text-[#1D281E] outline-none focus:border-[#41533b] dark:focus:border-[#1D281E] focus:ring-2 focus:ring-[#41533b]/30 dark:focus:ring-[#1D281E]/30"
+
 const EditWalk = () => {
   const navigate = useNavigate();
   const [editError, setEditError] = useState("");
@@ -127,23 +131,21 @@ const EditWalk = () => {
     });
   };
 
-  const inputClass = "peer rounded-md border border-white/50 bg-white dark:bg-white/80 px-4 py-2 text-[#41533b] dark:text-[#1D281E] outline-none focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30";
-  const buttonClass = "group text-center rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b] dark:focus-visible:outline-[#1D281E]"
-  const textAreaClass = "peer min-h-32 w-full resize-y rounded-md border border-white/50 bg-white px-4 py-2 text-[#41533b] dark:text-[#1D281E] outline-none focus:border-[#41533b] dark:focus:border-[#1D281E] focus:ring-2 focus:ring-[#41533b]/30 dark:focus:ring-[#1D281E]/30"
-
   if (isPending) return <p>Loading walk...</p>;
   if (error) return <p>{error.message}</p>;
   if (!walk) return <p>Walk not found.</p>;
 
   return (
     <>
-      <section className='flex flex-col bg-[url("/images/background.webp")] 
+      <section className='relative flex flex-col bg-[url("/images/background.webp")] 
         dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select'
+        w-full no-select z-0'
       >
-        <section aria-label="Homehub" className="flex flex-col items-center justify-center
-          text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
+
+        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+        <article aria-label="Homehub" className="z-10 flex flex-col items-center justify-center
+          text-[#41533b] dark:text-neutral-300 space-y-10 backdrop-blur-lg border border-white dark:border-neutral-300/20
           w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -156,20 +158,21 @@ const EditWalk = () => {
           <h2 className="max-w-6xl font-medium">
             Here is the walk so it can be edited etc.
           </h2>
-        </section>
+        </article>
 
-        <section className='flex justify-between items-center my-2 mx-12.5 sm:mx-30 lg:mx-150 text-[#41533b] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-          <div className='uppercase'>// SECTOR: EDIT {walk.title}</div>
+        <article className='z-10 flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-12.5 sm:px-42 lg:px-56 lg:portrait:px-40 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+          <div className='uppercase'>// SECTOR: EDIT - <span className="underline underline-offset-3">{walk.title}</span></div>
           <div>STATUS: IMMEDIATELY</div>
-        </section>
-        <section className="relative mb-10">
+        </article>
+
+        <article className="z-10 relative mb-10">
           <span aria-hidden="true" className="pointer-events-none absolute 
-            -top-5 -left-1 sm:left-17.5 lg:left-135 h-10 w-10 border-l-3 
-            border-t-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            -top-5 -left-1 sm:left-17.5 md:left-5 landscape:left-70 lg:landscape:left-72 lg:portrait:left-28 lg:left-135
+            h-10 w-10 border-l-3 border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
           />
           <span aria-hidden="true" className="pointer-events-none absolute 
-            -bottom-5 -right-1 sm:right-17.5 lg:right-135 h-10 w-10 border-b-3 
-            border-r-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            -bottom-5 -right-1 sm:right-17.5 md:right-4 landscape:right-70 lg:landscape:right-72 lg:portrait:right-28 lg:right-135 
+            h-10 w-10 border-b-3 border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
           />
           {error && (
             <p className="mx-auto mb-4 w-full max-w-3xl rounded-md bg-red-100 p-3 text-center font-semibold text-red-800">
@@ -178,7 +181,8 @@ const EditWalk = () => {
           )}
           <form noValidate onSubmit={handleEditWalk}
             className="mx-auto flex w-full max-w-3xl flex-col space-y-5 rounded-lg border
-             border-white/50 bg-[#41533b]/70 dark:bg-[#1D281E]/70 p-6 sm:p-8 text-white backdrop-blur-md
+             border-white/50 bg-[#41533b]/70 dark:bg-[#41533b]/90 p-6 sm:p-8 
+             text-white dark:text-neutral-300 backdrop-blur-md
               inset-shadow-[0_0_25px_rgba(255,255,255,0.25)]"
           >
             {editError && (
@@ -374,7 +378,7 @@ const EditWalk = () => {
               </Link>
             </div>
           </form>
-        </section>
+        </article>
       </section>
     </>
   );

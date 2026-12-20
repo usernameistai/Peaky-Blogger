@@ -5,6 +5,9 @@ import { GiForkKnifeSpoon } from "react-icons/gi";
 import { Link } from "react-router-dom";
 import Loader from "../Loader";
 
+const inputClass = "peer rounded-md border border-white/50 bg-white dark:bg-white/80 px-4 py-2 text-[#41533b] dark:text-[#1D281E] outline-none focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30";
+const buttonClass = "group text-center rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white dark:text-neutral-300 shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b] dark:focus-visible:outline-[#1D281E]";
+
 const New = () => {
   const navigate = useNavigate();
   const [error, setError] = useState("");
@@ -144,17 +147,15 @@ const New = () => {
     });
   };
 
-  const inputClass = "peer rounded-md border border-white/50 bg-white dark:bg-white/80 px-4 py-2 text-[#41533b] dark:text-[#1D281E] outline-none focus:border-[#41533b] focus:ring-2 focus:ring-[#41533b]/30";
-  const buttonClass = "group text-center rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b] dark:focus-visible:outline-[#1D281E]"
-
   return (
     <>
-      <section className='flex flex-col bg-[url("/images/background.webp")] 
+      <section className='relative flex flex-col bg-[url("/images/background.webp")] 
         dark:bg-[url("/images/background-bleached.webp")] bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover 
-        text-center w-full no-select'
+        text-center w-full no-select z-0'
       >
-        <article aria-label="Homehub" className="flex flex-col items-center justify-center
-          text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
+        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+        <article aria-label="Add new walk" className="z-10 flex flex-col items-center justify-center
+          text-[#41533b] dark:text-neutral-300 space-y-10 backdrop-blur-lg border border-white dark:border-neutral-300/20
           w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
@@ -169,7 +170,7 @@ const New = () => {
           </h2>
         </article>
 
-        <article className='flex justify-between items-center my-2 mx-12.5 sm:mx-30 lg:mx-150 text-[#41533b] dark:text-[#1D281E] text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+        <article aria-label="High level sector" className='z-10 flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-12.5 sm:px-42 lg:px-56 lg:portrait:px-40 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
           <div className='uppercase'>
             // <span className="hidden sm:inline-flex">SECTOR:</span> ADD WALK
           </div>
@@ -177,14 +178,15 @@ const New = () => {
             <span className="hidden sm:inline-flex">STATUS:</span> IMMEDIATELY
           </div>
         </article>
-        <article className="relative mb-10">
+        <article className="z-10 relative mb-10 ">
           <span aria-hidden="true" className="pointer-events-none absolute 
-            -top-5 -left-1 sm:left-17.5 lg:left-135 h-10 w-10 border-l-3 
-            border-t-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            -top-5 -left-1 sm:left-17.5 md:left-5 landscape:left-70 lg:landscape:left-72 lg:portrait:left-28 lg:left-135
+            h-10 w-10 border-l-3 border-t-3 border-[#41533b] dark:border-neutral-300 
+            drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
           />
           <span aria-hidden="true" className="pointer-events-none absolute 
-            -bottom-5 -right-1 sm:right-17.5 lg:right-135 h-10 w-10 border-b-3 
-            border-r-3 border-[#41533b] dark:border-[#1D281E] drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            -bottom-5 -right-1 sm:right-17.5 md:right-4 landscape:right-70 lg:landscape:right-72 lg:portrait:right-28 lg:right-135
+            h-10 w-10 border-b-3 border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
           />
           {error && (
             <p className="mx-auto mb-4 w-full max-w-3xl rounded-md bg-red-100 p-3 text-center font-semibold text-red-800">
@@ -194,8 +196,10 @@ const New = () => {
           {isSubmitting && <Loader />}
           <form noValidate onSubmit={handleCreateWalk}
             className="mx-auto flex w-full max-w-3xl flex-col space-y-5 rounded-lg border
-             border-white/50 bg-[#41533b]/70 dark:bg-[#1D281E]/70 p-6 sm:p-8 text-white backdrop-blur-md
-              inset-shadow-[0_0_25px_rgba(255,255,255,0.25)]"
+             border-white/50 bg-[#41533b]/70 dark:bg-[#41533b]/90 p-6 sm:p-8
+             text-white dark:text-neutral-200 backdrop-blur-md
+              inset-shadow-[0_0_25px_rgba(255,255,255,0.25)]
+              dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)]"
           >
             {/* Title */}
             <div className="space-y-2">
@@ -348,7 +352,9 @@ const New = () => {
                 </summary>
                 <div className="relative">
                   <span className="absolute left-0 top-0 flex h-full items-center
-                    rounded-l-md bg-[#41533b] dark:bg-[#1D281E] px-4 font-semibold text-white border border-white">
+                    rounded-l-md bg-[#41533b] dark:bg-[#1D281E] px-4 font-semibold
+                     text-white dark:text-neutral-300 border border-white dark:border-neutral-300"
+                  >
                     £
                   </span>
                   <input type="number" id="price" placeholder="0.00" name="walk[price]"
@@ -370,8 +376,8 @@ const New = () => {
                 <FaCloudArrowUp size={20} />
               </label>
               <input type="file" name="image" id="image" multiple
-                className="block w-full cursor-pointer rounded-md border border-white/50
-                bg-white/90 text-[#41533b] dark:text-[#1D281E] file:mr-4 file:cursor-pointer file:border-0
+                className="block w-full cursor-pointer rounded-md border border-white/50 dark:border-neutral-300
+                 bg-white/90 text-[#41533b] dark:text-[#1D281E] file:mr-4 file:cursor-pointer file:border-0
                 file:bg-[#41533b] dark:file:bg-[#1D281E] file:px-4 file:py-2 file:font-semibold file:text-white
                 hover:file:bg-[#34432f]"
               />

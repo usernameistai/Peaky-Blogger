@@ -1,16 +1,21 @@
 import { FaTree } from "react-icons/fa6";
 import { GiForkKnifeSpoon } from "react-icons/gi";
 
+const bioContainer = "flex flex-col sm:flex-row sm:justify-between";
+const dtContainer = "font-semibold text-white/65 dark:text-neutral-300/65";
+
 const About = () => {
   return (
   <>
-    <section className='flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
+    <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
       bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-      w-full no-select space-y-25'
+      w-full no-select space-y-25 z-0'
     >
+
+      <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
       <section aria-label="Homehub" className="flex flex-col items-center justify-center
-        text-[#41533b] dark:text-[#1D281E] space-y-10 backdrop-blur-lg border border-white
-        w-full max-w-6xl mx-auto -mb-5 px-8 pt-8 pb-4"
+        text-[#41533b] dark:text-neutral-300 space-y-10 backdrop-blur-lg border border-white dark:border-neutral-300/20
+        w-full max-w-6xl mx-auto -mb-5 px-8 pt-8 pb-4 z-5"
       >
         <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
           <div className="flex flex-row gap-2 items-center">
@@ -22,7 +27,7 @@ const About = () => {
         <h2 className="max-w-6xl font-medium">About my site, myself and my forthcoming adventures</h2>
       </section>
       
-      <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 z-5">
         <section aria-label="About Peaky Blogger"
           className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12"
         >
@@ -53,7 +58,8 @@ const About = () => {
 
           {/* Photo feature */}
           <article className="relative overflow-hidden rounded-xl border border-white/50
-            bg-[#41533b] dark:bg-[#1D281E]/90 p-6 text-white sm:col-span-2 lg:col-span-5 shadow-lg
+            bg-[#41533b] dark:bg-[#1D281E]/90 p-6 text-white dark:text-neutral-300 
+            sm:col-span-2 lg:col-span-5 shadow-lg
             inset-shadow-[0_0_35px_rgba(255,255,255,0.25)]
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
@@ -95,13 +101,14 @@ const About = () => {
             </p>
           </article>
 
-          {/* Food */}
+          {/* Food & Drink */}
           <article className="rounded-xl border border-white/50 bg-[#41533b]/85
-            dark:bg-[#1D281E]/90 p-7 text-white sm:col-span-1 lg:col-span-7
+            dark:bg-[#1D281E]/90 p-7 text-white dark:text-neutral-300
+            sm:col-span-1 lg:col-span-7
             shadow-lg inset-shadow-[0_0_30px_rgba(255,255,255,0.2)]
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/65">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/65 dark:text-neutral-300/65">
               04 / Food & drink
             </span>
 
@@ -109,7 +116,7 @@ const About = () => {
               Good food and good views
             </h2>
 
-            <p className="max-w-2xl leading-relaxed text-white/90">
+            <p className="max-w-2xl leading-relaxed text-white/90 dark:text-neutral-300/90">
               This web site is aimed at giving you some idea of where the best
               places to eat are in the Peak District.
             </p>
@@ -139,11 +146,12 @@ const About = () => {
 
           {/* Biography */}
           <article className="rounded-xl border border-white/40 bg-[#41533b]
-            dark:bg-[#1D281E]/90 p-7 text-white sm:col-span-2 lg:col-span-5
+            dark:bg-[#1D281E]/90 p-7 text-white dark:text-neutral-300
+            sm:col-span-2 lg:col-span-5
             shadow-lg inset-shadow-[0_0_30px_rgba(255,255,255,0.2)]
             transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/65">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/65 dark:text-neutral-300/65">
               06 / A few details
             </span>
 
@@ -152,23 +160,23 @@ const About = () => {
             </h2>
 
             <dl className="space-y-4">
-              <div className="flex flex-col border-b border-white/20 pb-3 sm:flex-row sm:justify-between">
-                <dt className="font-semibold text-white/65">Born</dt>
+              <div className={`border-b border-white/20 pb-3 ${bioContainer}`}>
+                <dt className={dtContainer}>Born</dt>
                 <dd>20th Century</dd>
               </div>
 
-              <div className="flex flex-col border-b border-white/20 pb-3 sm:flex-row sm:justify-between">
-                <dt className="font-semibold text-white/65">Raised</dt>
+              <div className={`border-b border-white/20 pb-3 ${bioContainer}`}>
+                <dt className={dtContainer}>Raised</dt>
                 <dd>Yorkshire</dd>
               </div>
 
-              <div className="flex flex-col border-b border-white/20 pb-3 sm:flex-row sm:justify-between">
-                <dt className="font-semibold text-white/65">Educated</dt>
-                <dd>Holme Valley Grammar, then UCL & OU</dd>
+              <div className={`border-b border-white/20 pb-3 ${bioContainer}`}>
+                <dt className={dtContainer}>Educated</dt>
+                <dd>Holme Valley Grammar, UCL & OU</dd>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:justify-between">
-                <dt className="font-semibold text-white/65">Currently resides</dt>
+              <div className={bioContainer}>
+                <dt className={dtContainer}>Currently resides</dt>
                 <dd>O'er the hills and far away</dd>
               </div>
             </dl>
