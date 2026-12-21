@@ -156,7 +156,7 @@ const Walk = () => {
             </div>
           </h1>
 
-          <h2 className="max-w-6xl font-medium">
+          <h2 className="max-w-6xl text-lg font-semibold tracking-widest">
             {walk.location}
           </h2>
         </section>
@@ -171,11 +171,13 @@ const Walk = () => {
             {/* Corner Decoration */}
             <span aria-hidden="true" className="pointer-events-none absolute 
               -top-3 -left-3 sm:-left-3 lg:-left-3 h-10 w-10 border-l-3 
-              border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+              border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+              hidden sm:inline-flex"
             />
             <span aria-hidden="true" className="pointer-events-none absolute 
               -bottom-3 -right-3 sm:-right-3 lg:-right-3 h-10 w-10 border-b-3 
-              border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+              border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+              hidden sm:inline-flex"
             />
 
             {/* SVG */}

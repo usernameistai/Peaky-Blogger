@@ -15,7 +15,7 @@ const WalksMap = () => {
     <>
       <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select z-0'
+        w-full no-select z-0 lg:portrait:min-h-[calc(100dvh-5rem)]'
       >
         <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="WalksMap" className="flex flex-col items-center justify-center
@@ -29,17 +29,17 @@ const WalksMap = () => {
               <span>Map of my Walks</span>
             </div> 
           </h1>
-          <h2 className="max-w-6xl font-medium">
+          <h2 className="max-w-6xl font-medium tracking-wider">
             Here you can see all the walks I have ventured forth with, although only my documented travels..
           </h2>
         </article>
 
-        <article className='flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-12.5 sm:px-42 lg:px-56 lg:landscape:px-2 lg:portrait:px-2 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px] z-10'>
+        <article className='flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-2 sm:px-2 lg:px-56 lg:landscape:px-2 lg:portrait:px-2 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px] z-10'>
           <div className='uppercase'>// SECTOR: MAP OF WALKS</div>
           <div>STATUS: CLICK</div>
         </article>
         <article aria-label="Map" className="relative flex items-center justify-center text-center
-          mx-auto h-full w-full max-w-6xl rounded-md z-10"
+          mx-auto w-full max-w-6xl rounded-md z-10"
         >
           <Map className="h-125" zoom={5.5} mapStyle={theme === "light" ? "standard-satellite" : "dark-v11"} />
           {/* standard standard-satellite streets-v12	outdoors-v12	light-v11

@@ -151,7 +151,7 @@ const New = () => {
     <>
       <section className='relative flex flex-col bg-[url("/images/background.webp")] 
         dark:bg-[url("/images/background-bleached.webp")] bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover 
-        text-center w-full no-select z-0'
+        text-center w-full no-select z-0 overflow-x-clip'
       >
         <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="Add new walk" className="z-10 flex flex-col items-center justify-center
@@ -165,12 +165,12 @@ const New = () => {
               <span>Add a Walk</span>
             </div> 
           </h1>
-          <h2 className="max-w-6xl font-medium">
+          <h2 className="max-w-6xl font-medium tracking-wider">
             Here is a list of the walks I have documented and the places I have gone to eat along the way
           </h2>
         </article>
 
-        <article aria-label="High level sector" className='z-10 flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-12.5 sm:px-42 lg:px-56 lg:portrait:px-40 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+        <article aria-label="High level sector" className='z-10 flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-4 sm:px-42 lg:px-56 lg:portrait:px-40 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
           <div className='uppercase'>
             // <span className="hidden sm:inline-flex">SECTOR:</span> ADD WALK
           </div>
@@ -182,11 +182,13 @@ const New = () => {
           <span aria-hidden="true" className="pointer-events-none absolute 
             -top-5 -left-1 sm:left-17.5 md:left-5 landscape:left-70 lg:landscape:left-72 lg:portrait:left-28 lg:left-135
             h-10 w-10 border-l-3 border-t-3 border-[#41533b] dark:border-neutral-300 
-            drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+            hidden sm:inline-flex"
           />
           <span aria-hidden="true" className="pointer-events-none absolute 
             -bottom-5 -right-1 sm:right-17.5 md:right-4 landscape:right-70 lg:landscape:right-72 lg:portrait:right-28 lg:right-135
-            h-10 w-10 border-b-3 border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            h-10 w-10 border-b-3 border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+            hidden sm:inline-flex"
           />
           {error && (
             <p className="mx-auto mb-4 w-full max-w-3xl rounded-md bg-red-100 p-3 text-center font-semibold text-red-800">

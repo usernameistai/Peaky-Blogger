@@ -42,7 +42,7 @@ const Walks = () => {
               <span>Walks</span>
             </div> 
           </h1>
-          <h2 className="max-w-6xl font-medium">
+          <h2 className="max-w-6xl font-medium tracking-wider">
             Here is a list of the walks I have documented and the places I have gone to eat along the way
           </h2>
         </article>

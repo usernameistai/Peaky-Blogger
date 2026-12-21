@@ -9,10 +9,10 @@ const About = () => {
   <>
     <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
       bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-      w-full no-select space-y-25 z-0'
+      w-full no-select space-y-25 z-0 lg:landscape:min-h-screen lg:portrait:min-h-[calc(100dvh-5rem)]'
     >
 
-      <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+      <div className="pointer-events-none min-h-[103%] absolute inset-0 dark:bg-[#41533b]/70 z-5" />
       <section aria-label="Homehub" className="flex flex-col items-center justify-center
         text-[#41533b] dark:text-neutral-300 space-y-10 backdrop-blur-lg border border-white dark:border-neutral-300/20
         w-full max-w-6xl mx-auto -mb-5 px-8 pt-8 pb-4 z-5"
@@ -24,7 +24,7 @@ const About = () => {
             <span>About</span>
           </div> 
         </h1>
-        <h2 className="max-w-6xl font-medium">About my site, myself and my forthcoming adventures</h2>
+        <h2 className="max-w-6xl font-medium tracking-wider">About my site, myself and my forthcoming adventures</h2>
       </section>
       
       <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 z-5">

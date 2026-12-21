@@ -58,9 +58,9 @@ const ContactForm = () => {
     <>
       <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select space-y-25 z-0'
+        w-full no-select space-y-25 z-0 lg:landscape:min-h-screen lg:portrait:min-h-[calc(100dvh-5rem)]'
       >
-        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+        <div className="pointer-events-none min-h-[103%] absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="Email / Contact" className="flex flex-col items-center justify-center
           text-[#41533b] dark:text-neutral-300 space-y-10 backdrop-blur-lg border border-white dark:border-neutral-300/20
           w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4 z-10"
@@ -73,10 +73,10 @@ const ContactForm = () => {
               <span className="inline-flex sm:hidden">P.B. Comms</span>
             </div> 
           </h1>
-          <h2 className="max-w-6xl font-medium">If you have any questions and would like them answering directly, please email my assistant</h2>
+          <h2 className="max-w-6xl font-medium tracking-wider">If you have any questions and would like them answering directly, please email my assistant</h2>
         </article>
 
-        <article className='flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-12.5 sm:px-42 lg:px-56 lg:portrait:px-40 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px] z-10'>
+        <article className='flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-2 sm:px-10 lg:px-36 lg:portrait:px-20 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px] z-10'>
           <div className='uppercase'>
             // <span className="hidden sm:inline-flex">SECTOR:</span> SEND TRANSMISSION
           </div>
@@ -84,7 +84,7 @@ const ContactForm = () => {
             <span className="hidden sm:inline-flex">STATUS:</span> ESTABLISH COMMS
           </div>
         </article>
-        <article className="relative mx-auto mb-10 w-full max-w-3xl overflow-hidden rounded-2xl
+        <article className="relative mx-auto mb-10 w-full max-w-4xl overflow-hidden rounded-2xl
           border dark:border border-[#41533b]/50 dark:border-white/30 bg-[#f4f1e8]/70 dark:bg-[#41533b] p-6 backdrop-blur-md
           shadow-lg inset-shadow-[0_0_30px_rgba(65,83,59,0.85)] dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)]
           sm:p-10 z-10"

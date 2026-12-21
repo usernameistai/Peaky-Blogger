@@ -17,7 +17,9 @@ const sectorHidden = "hidden sm:inline-flex";
 const favouriteCard = "flex flex-col bg-cover bg-no-repeat h-50 rounded-md w-full sm:w-[40%] lg:w-[50%] items-center justify-center relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-black/30 after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
 const favouriteLink = "group inline-flex items-center gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white dark:text-neutral-300 shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
 const iconClass = "hover:text-cyan-400 hover:-translate-y-1";
-const sectionClass = "flex justify-between items-center my-2 w-full max-w-6xl mx-auto px-10 sm:px-30 md:px-2 lg:px-8 lg:landscape:px-2 lg:portrait:px-2 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px] z-10";
+const sectionClass = "flex justify-between items-center my-2 w-full max-w-6xl mx-auto px-2 sm:px-30 md:px-2 lg:px-8 lg:landscape:px-2 lg:portrait:px-2 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px] z-10";
+const favouriteCardTitle = "flex justify-center text-center mx-auto text-3xl font-semibold";
+const favouriteCardText = "flex text-center justify-center mx-auto text-lg";
 
 const Homehub = () => {
   const theme = useThemeStore(state => state.theme);
@@ -31,8 +33,8 @@ const Homehub = () => {
 
         <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="Homehub" className="flex flex-col items-center justify-center
-        text-[#41533b] dark:text-neutral-300 space-y-5 backdrop-blur-lg border border-white dark:border-neutral-300/20
-        w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4 z-10"
+          text-[#41533b] dark:text-neutral-300 space-y-5 backdrop-blur-lg border border-white dark:border-neutral-300/20
+          w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4 z-10"
         >
           <h1 className="flex flex-col sm:flex-row text-3xl sm:text-5xl font-bold">
             <div className="flex flex-row gap-2 items-center">
@@ -41,14 +43,14 @@ const Homehub = () => {
               <span>Homehub</span>
             </div> 
           </h1>
-          <h2 className="max-w-6xl font-medium">
+          <h2 className="max-w-6xl font-medium tracking-wider">
             Peaky Blogger's guide to Food and Adventure (in the Peak District).
             Look no further than the <strong className="font-bold">Homehub</strong>, for all your walking and eating needs.
             (In the Peak District)
           </h2>
         </article>
 
-        <article className={sectionClass}>
+        <article className={`${sectionClass} lg:landscape:px-8 lg:portrait:px-8`}>
           <div className='uppercase'>
             // <span className={sectorHidden}>SECTOR:</span> WALKS && PUBS
           </div>
@@ -63,12 +65,14 @@ const Homehub = () => {
           bg-[#f4f1e8]/90 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
           <span aria-hidden="true" className="pointer-events-none absolute 
-            -top-5 -left-1 sm:-left-7 md:-left-5 lg:-left-5 h-10 w-10 border-l-3 
-            border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            -top-5 -left-2 sm:-left-7 md:-left-5 lg:-left-5 h-10 w-10 border-l-3 
+            border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+            hidden sm:inline-flex"
           />
           <span aria-hidden="true" className="pointer-events-none absolute 
-            -bottom-10 -right-1 sm:-right-5 lg:-right-5 h-10 w-10 border-b-3 
-            border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            -bottom-10 -right-2 sm:-right-5 lg:-right-5 h-10 w-10 border-b-3 
+            border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+            hidden sm:inline-flex"
           />
           <h2 className="text-[#41533b] dark:text-[#1D281E] text-2xl sm:text-4xl font-semibold tracking-wide"
           >
@@ -82,7 +86,7 @@ const Homehub = () => {
           </Link>
         </article>
 
-        <article className={sectionClass}>
+        <article className={`${sectionClass} lg:landscape:px-8 lg:portrait:px-8`}>
           <div className='uppercase'>
             // <span className={sectorHidden}>SECTOR:</span> FAVOURITES && GALLERY
           </div>
@@ -95,12 +99,14 @@ const Homehub = () => {
             mx-auto gap-5 text-white dark:text-neutral-300 w-full max-w-6xl "
         >
           <span aria-hidden="true" className="pointer-events-none absolute 
-            -top-5 left-0 sm:left-15 md:left-14 lg:-left-5 h-10 w-10 border-l-3 
-            border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            -top-5 -left-2 sm:left-15 md:left-16 lg:-left-5 h-10 w-10 border-l-3 
+            border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+            hidden sm:inline-flex"
           />
           <span aria-hidden="true" className="pointer-events-none absolute 
-            -bottom-5 right-0 sm:right-15 md:right-14 lg:-right-5 h-10 w-10 border-b-3 
-            border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            -bottom-5 -right-2 sm:right-15 md:right-16 lg:-right-5 h-10 w-10 border-b-3 
+            border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+            hidden sm:inline-flex"
           />
           <div className={`bg-[url('/images/split_wood.webp')] ${favouriteCard}`}>
             <div className="relative z-10">
@@ -140,7 +146,7 @@ const Homehub = () => {
                 dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
         </article>
 
-        <article className={`relative top-0 sm:-top-17.5 ${sectionClass}`}>
+        <article className={`${sectionClass}`}>
           <div className='uppercase'>
             // <span className={sectorHidden}>SECTOR:</span> INTERESTING LINKS
           </div>
@@ -149,8 +155,8 @@ const Homehub = () => {
           </div>
         </article>
         <article aria-label="Links" 
-          className="z-10 flex flex-col mx-auto sm:w-[87%] md:w-[80%] lg:w-[48%] lg:portrait:min-w-[80%] lg:landscape:min-w-[67%] max-w-6xl items-stretch justify-center
-            text-[#41533b] dark:text-neutral-300 space-y-10 sm:scale-115 md:scale-125"
+          className="z-10 flex flex-col mx-auto w-full lg:portrait:min-w-[80%] lg:landscape:min-w-[67%] max-w-6xl items-stretch justify-center
+            text-[#41533b] dark:text-neutral-300 space-y-10"
         >
           <div className="flex flex-col sm:flex-row gap-10 w-auto sm:w-full items-stretch justify-center mx-auto">
             <div className={linkStuff}>
@@ -184,18 +190,18 @@ const Homehub = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex flex-row justify-center items-center text-center mx-auto py-2">
+              <div className="flex flex-row justify-center items-center text-center mx-auto py-2 gap-2">
                 <DropletIcon size={28} className="mt-2"/>
                 <FaTree className="w-8 h-8 mt-2"/>
                 <PiPersonSimpleHikeBold className="w-8 h-8 mt-2"/>
                 <UtensilsIcon size={28} className="mt-2"/>
                 <SunIcon size={28} className="mt-2"/>
               </div>
-              <div className="flex justify-center text-center mx-auto text-2xl font-semibold">
+              <div className={favouriteCardTitle}>
                 About
               </div>
-              <div className="flex text-center justify-center mx-auto">Brief self-synopsis and aims of this site</div>
-              <Link to="/about" className="hover:text-teal-400">
+              <div className={favouriteCardText}>Brief self-synopsis and aims of this site</div>
+              <Link to="/about" className="flex justify-center gap-2 hover:text-teal-400">
                 <LayoutDashboard size={36}/>
                 <BookOpenText size={36}/>
               </Link>
@@ -232,15 +238,15 @@ const Homehub = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex flex-row justify-center items-center text-center mx-auto py-2">
+              <div className="flex flex-row justify-center items-center text-center mx-auto py-2 gap-2">
                 <FaTree className="w-8 h-8 mt-2"/>
                 <FaSkyatlas className="w-8 h-8 mt-2"/>
                 <FaTreeCity className="w-8 h-8 mt-2"/>
               </div>
-              <div className="flex justify-center text-center mx-auto text-2xl font-semibold">
+              <div className={favouriteCardTitle}>
                 Peak District
               </div>
-              <div className="flex text-center justify-center mx-auto">Some events in the Peak District calendar</div>
+              <div className={favouriteCardText}>Some events in the Peak District calendar</div>
               <Link to="https://visitpeakdistrict.com/events" className="hover:text-teal-400" 
                 target="_blank" rel="noopener noreferrer"
               >
@@ -283,10 +289,10 @@ const Homehub = () => {
               <div className="flex flex-row justify-center items-center text-center mx-auto py-2">
                 <FaSquareYoutube className="w-8 h-8 mt-2"/>
               </div>
-              <div className="flex justify-center text-center mx-auto text-2xl font-semibold">
+              <div className={favouriteCardTitle}>
                 VLog
               </div>
-              <div className="flex text-center mx-auto justify-center">
+              <div className={favouriteCardText}>
                 Some of my v-logs from my walks
               </div>
               <Link to="https://www.youtube.com/user/DavidBattye" className="hover:text-teal-400"
@@ -329,10 +335,10 @@ const Homehub = () => {
               <div className="flex flex-row justify-center items-center text-center mx-auto py-2">
                 <FaMailBulk className="w-8 h-8 mt-2"/>
               </div>
-              <div className="flex justify-center text-center mx-auto text-2xl font-semibold">
+              <div className={favouriteCardTitle}>
                 Contact Me
               </div>
-              <div className="flex text-center justify-center mx-auto">Click here to send me a message / email</div>
+              <div className={favouriteCardText}>Click here to send me a message / email</div>
               <Link to="/contact" className="hover:text-teal-400">
                 <MailsIcon size={36}/>
               </Link>

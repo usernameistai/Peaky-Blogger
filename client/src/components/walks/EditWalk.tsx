@@ -140,7 +140,7 @@ const EditWalk = () => {
       <section className='relative flex flex-col bg-[url("/images/background.webp")] 
         dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select z-0'
+        w-full no-select z-0 overflow-x-clip'
       >
 
         <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
@@ -152,27 +152,29 @@ const EditWalk = () => {
             <div className="flex flex-row gap-2 items-center">
               <FaTree className=""/>
               <GiForkKnifeSpoon className="-translate-x-2.5 " /> 
-              <span>Edit {walk.title}</span>
+              <span>Edit {walk.title.slice(0, 11)} ...</span>
             </div> 
           </h1>
-          <h2 className="max-w-6xl font-medium">
+          <h2 className="max-w-6xl font-medium tracking-wider">
             Here is the walk so it can be edited etc.
           </h2>
         </article>
 
-        <article className='z-10 flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-12.5 sm:px-42 lg:px-56 lg:portrait:px-40 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
-          <div className='uppercase'>// SECTOR: EDIT - <span className="underline underline-offset-3">{walk.title}</span></div>
-          <div>STATUS: IMMEDIATELY</div>
+        <article className='z-10 flex justify-between items-center w-full max-w-6xl mx-auto my-2 px-2 sm:px-42 lg:px-56 lg:portrait:px-40 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px]'>
+          <div className='uppercase'>//<span className="hidden sm:inline-flex"> SECTOR:</span> EDIT - <span className="underline underline-offset-3">{walk.title}</span></div>
+          <div><span className="hidden sm:inline-flex">STATUS:</span> IMMEDIATELY</div>
         </article>
 
         <article className="z-10 relative mb-10">
           <span aria-hidden="true" className="pointer-events-none absolute 
             -top-5 -left-1 sm:left-17.5 md:left-5 landscape:left-70 lg:landscape:left-72 lg:portrait:left-28 lg:left-135
-            h-10 w-10 border-l-3 border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            h-10 w-10 border-l-3 border-t-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+            hidden sm:inline-flex"
           />
           <span aria-hidden="true" className="pointer-events-none absolute 
             -bottom-5 -right-1 sm:right-17.5 md:right-4 landscape:right-70 lg:landscape:right-72 lg:portrait:right-28 lg:right-135 
-            h-10 w-10 border-b-3 border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]"
+            h-10 w-10 border-b-3 border-r-3 border-[#41533b] dark:border-neutral-300 drop-shadow-[0_0_6px_rgba(65,83,59,0.85)]
+            hidden sm:inline-flex"
           />
           {error && (
             <p className="mx-auto mb-4 w-full max-w-3xl rounded-md bg-red-100 p-3 text-center font-semibold text-red-800">

@@ -14,9 +14,9 @@ const Contact = () => {
     <>
       <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
-        w-full no-select space-y-25 z-0'
+        w-full no-select space-y-25 z-0 lg:landscape:min-h-screen lg:portrait:min-h-[calc(100dvh-5rem)]'
       >
-        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+        <div className="pointer-events-none min-h-[103%] absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="Homehub" className="flex flex-col items-center justify-center
           text-[#41533b] dark:text-neutral-300 space-y-10 backdrop-blur-lg border border-white dark:border-neutral-300/20
           w-full max-w-6xl mx-auto -mb-10 px-8 pt-8 pb-4 z-10"
@@ -29,7 +29,7 @@ const Contact = () => {
               <span className="inline-flex sm:hidden">Contact The P.B.</span>
             </div> 
           </h1>
-          <h2 className="max-w-6xl font-medium">Any contact details you might like to have</h2>
+          <h2 className="max-w-6xl font-medium tracking-wider">Any contact details you might like to have</h2>
         </article>
         
         <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 z-10">

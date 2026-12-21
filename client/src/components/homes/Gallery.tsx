@@ -105,7 +105,7 @@ const Gallery = () => {
             </span>
           </h1>
 
-          <h2 className="mt-2 sm:mt-4 text-[#41533b]/80 dark:text-neutral-300">
+          <h2 className="mt-2 sm:mt-4 text-lg text-[#41533b]/80 dark:text-neutral-300 tracking-wider">
             Photos and images from{" "}
             <Link to="/homehub"
               className="font-bold underline decoration-[#41533b]/50 dark:decoration-[#E1E7D9]/50 underline-offset-4 hover:text-[#c6d8b3]"
