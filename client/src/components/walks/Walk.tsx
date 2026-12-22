@@ -394,7 +394,7 @@ const Walk = () => {
             {/* Map */}
             <div className="relative h-75 sm:h-87.5 lg:h-100 w-full rounded-xl shadow-lg ">
               <Suspense fallback={null}>
-                <MapOfWalk className="h-full" mapStyle={theme === "light" ? "standard" : "satellite-streets-v12"} />
+                <MapOfWalk className="h-full" mapStyle={theme === "light" ? "standard" : "standard"} />
                 {/* standard standard-satellite streets-v12	outdoors-v12	light-v11
                     dark-v11	satellite-v9 satellite-streets-v12 navigation-day-v1 navigation-night-v1 */}
               </Suspense>
