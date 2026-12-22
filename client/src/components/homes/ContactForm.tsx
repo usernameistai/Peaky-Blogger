@@ -113,20 +113,20 @@ const ContactForm = () => {
             </svg>
 
             <div className="relative flex h-full items-center justify-end px-4 pb-1">
-              <span className="relative right-5 sm:right-10 font-mono text-[10px] sm:text-base font-bold
+              <span className="relative right-1 sm:right-1 font-mono text-xs sm:text-base font-bold
                 tracking-[2px] text-[#41533b]"
               >
                 Email Peaky Blogger
               </span>
             </div>
           </div>
-          <div className="relative flex justify-start -top-3 -left-2 text-xs 
+          <div className="relative flex justify-start -top-3 -left-5 text-xs sm:text-sm
             font-mono font-bold tracking-[2px] text-[#41533b] dark:text-neutral-300"
           >
-            <div className="relative bottom-8 left-6 sm:left-2 ml-2">
+            <div className="relative bottom-7 sm:bottom-8 left-6 sm:left-5 ml-2">
               <div className="inline-block sm:hidden">PB. OPS. \\</div>
-              <div className="hidden lg:inline-block">PB. OPS.</div>
-              <div className="hidden sm:inline-block lg:hidden">PEAKYBLOGGER OPS \\</div>
+              <div className="hidden sm:inline-block md:hidden">PB. OPS.</div>
+              <div className="hidden md:inline-block">PEAKYBLOGGER OPS \\</div>
             </div>
           </div>
           {/* Heading */}
