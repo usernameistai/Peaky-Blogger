@@ -137,8 +137,7 @@ const EditWalk = () => {
 
   return (
     <>
-      <section className='relative flex flex-col bg-[url("/images/background.webp")] 
-        dark:bg-[url("/images/background-bleached.webp")]
+      <section className='relative flex flex-col bg-[url("/images/background.webp")]
         bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
         w-full no-select z-0 overflow-x-clip'
       >

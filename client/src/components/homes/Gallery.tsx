@@ -87,10 +87,10 @@ const Gallery = () => {
 
   return (
     <>
-      <section className='relative isolate flex w-full flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
+      <section className='relative isolate flex w-full flex-col bg-[url("/images/background.webp")]
         bg-cover bg-no-repeat bg-left text-center sm:bg-center lg:bg-right space-y-25 z-0'
       >
-        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+        <div className="pointer-events-none h-[101%] absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="Gallery heading" className="mx-auto mb-0 flex w-full max-w-6xl 
           flex-col items-center justify-center border border-white dark:border-neutral-300/20 px-8 pt-8 pb-4 
           text-[#41533b] dark:text-neutral-300 backdrop-blur-lg space-y-5 z-10"

@@ -136,12 +136,11 @@ const Walk = () => {
   return (
     <>
       <section className='relative flex flex-col bg-[url("/images/background.webp")]
-        dark:bg-[url("/images/background-bleached.webp")] min-h-screen 
-        bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
+        min-h-screen bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
         w-full no-select space-y-10 z-0'
       >
 
-        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+        <div className="pointer-events-none h-[101%] absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         {/* Walk heading */}
         <section aria-label="Walk details"
           className="z-10 flex flex-col items-center justify-center

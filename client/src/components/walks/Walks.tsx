@@ -27,8 +27,7 @@ const Walks = () => {
   return (
     <>
       <section className='relative flex flex-col bg-[url("/images/background.webp")] 
-        dark:bg-[url("/images/background-bleached.webp")] bg-no-repeat 
-        bg-left sm:bg-center lg:bg-right bg-cover text-center w-full no-select z-0'
+        bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center w-full no-select z-0'
       >
         <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="Walks" className="z-10 flex flex-col items-center justify-center

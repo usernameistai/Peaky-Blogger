@@ -7,7 +7,7 @@ const dtContainer = "font-semibold text-white/65 dark:text-neutral-300/65";
 const About = () => {
   return (
   <>
-    <section className='relative flex flex-col bg-[url("/images/background.webp")] dark:bg-[url("/images/background-bleached.webp")]
+    <section className='relative flex flex-col bg-[url("/images/background.webp")]
       bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
       w-full no-select space-y-25 z-0 lg:landscape:min-h-screen lg:portrait:min-h-[calc(100dvh-5rem)]'
     >

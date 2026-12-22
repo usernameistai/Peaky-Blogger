@@ -169,8 +169,7 @@ const startServer = async () => {
       console.error("Session Store Error:", err);
     });
 
-    const sameSite =
-      isProd && process.env.SESSION_SAME_SITE === "none" ? "none" : "lax";
+    const sameSite = isProd && process.env.SESSION_SAME_SITE === "none" ? "none" : "lax";
 
     app.use(
       session({
@@ -194,7 +193,6 @@ const startServer = async () => {
     // ------------------------------------------------
     // 8. Routes
     // ------------------------------------------------
-
     app.get("/healthcheck", healthCheck);
     app.use("/api", userRoutes);
     app.use("/api", homehubRoutes);
@@ -205,21 +203,18 @@ const startServer = async () => {
     // ------------------------------------------------
     // 9. 404 & Global error handler
     // ------------------------------------------------
-
     // API 404
     app.use("/api", (_req, res) => {
       res.status(404).json({
         message: "Endpoint not found"
       });
     });
-
     // React SPA fallback
     if (isProd) {
       app.get("/{*splat}", (_req, res) => {
         res.sendFile(path.join(clientBuildPath, "index.html"));
       });
     }
-
     // General 404
     app.use((_req, res) => {
       res.status(404).json({
@@ -261,7 +256,6 @@ const startServer = async () => {
     // ------------------------------------------------
     // 10. Start listening & Graceful shutdown
     // ------------------------------------------------
-
     const server = app.listen(port, () => {
       console.log(`Serving on port ${port}`);
     });

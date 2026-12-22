@@ -150,7 +150,7 @@ const New = () => {
   return (
     <>
       <section className='relative flex flex-col bg-[url("/images/background.webp")] 
-        dark:bg-[url("/images/background-bleached.webp")] bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover 
+        bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover 
         text-center w-full no-select z-0 overflow-x-clip'
       >
         <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />

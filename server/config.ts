@@ -1,14 +1,7 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import { setServers } from "node:dns";
-// setServers(['8.8.8.8']);
 // Load environment variables from .env
 dotenv.config();
-
-// Windows development DNS workaround
-if (process.platform === "win32" && process.env.NODE_ENV !== "production") {
-  setServers(["8.8.8.8"]);
-}
 
 // MongoDB connection
 // export const dbUrl = process.env.DB_URL || 'mongodb://localhost:27017/peakyblogger';
