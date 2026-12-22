@@ -182,9 +182,10 @@ const EditWalk = () => {
           )}
           <form noValidate onSubmit={handleEditWalk}
             className="mx-auto flex w-full max-w-3xl flex-col space-y-5 rounded-lg border
-             border-white/50 bg-[#41533b]/70 dark:bg-[#41533b]/90 p-6 sm:p-8 
+             border-white/50 dark:border-neutral-300 bg-[#41533b]/70 dark:bg-[#41533b]/90 p-6 sm:p-8 
              text-white dark:text-neutral-300 backdrop-blur-md
-              inset-shadow-[0_0_25px_rgba(255,255,255,0.25)]"
+              inset-shadow-[0_0_25px_rgba(255,255,255,0.25)]
+              dark:inset-shadow-[0_0_25px_rgba(205,215,190,0.65)]"
           >
             {editError && (
               <p className="rounded-md bg-red-100 p-3 text-center font-semibold text-red-800">

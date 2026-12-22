@@ -58,7 +58,7 @@ const Login = () => {
         min-h-screen bg-no-repeat bg-left sm:bg-center lg:bg-right bg-cover text-center 
         w-full mx-auto no-select space-y-25 z-0'
       >
-        <div className="pointer-events-none absolute inset-0 dark:bg-[#41533b]/70 z-5" />
+        <div className="pointer-events-none h-[101%] absolute inset-0 dark:bg-[#41533b]/70 z-5" />
         <article aria-label="Login" className="z-10 flex flex-col items-center justify-center
           text-[#41533b] dark:text-neutral-300 space-y-5 backdrop-blur-lg border border-white dark:border-neutral-300
           w-full max-w-6xl mx-auto mb-10 px-8 pt-8 pb-4"
@@ -85,7 +85,7 @@ const Login = () => {
 
         <article className="z-10 w-full mx-auto max-w-6xl dark:bg-[#1D281E]/20">
           <form action="/login" method="POST" noValidate onSubmit={handleLogin}
-            className="w-full space-y-6 p-5 sm:p-7 backdrop-blur-md border border-white/50
+            className="w-full space-y-6 p-5 sm:p-7 backdrop-blur-md border border-white/50 dark:border-neutral-300
               rounded-md dark:bg-[#41533b]/90 inset-shadow-[0_0_30px_rgba(65,83,59,0.3)] shadow-lg shadow-[#41533b]
               dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)]"
           >

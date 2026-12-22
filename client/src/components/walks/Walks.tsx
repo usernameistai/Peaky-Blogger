@@ -100,7 +100,7 @@ const Walks = () => {
                     </span>
                   </div>
                   {/* Military file header */}
-                  <article className="relative rounded-lg border-2 dark:border border-[#41533b]/50 dark:border-neutral-300/50
+                  <article className="relative rounded-lg border-2 dark:border border-[#41533b]/50 dark:border-neutral-300
                     bg-[#f4f1e8]/90 dark:bg-[#41533b] p-5 text-[#41533b] dark:text-neutral-300 shadow-md
                     backdrop-blur-md inset-shadow-[0_0_20px_rgba(65,83,59,0.85)]
                     dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)]"
@@ -120,13 +120,11 @@ const Walks = () => {
                         preserveAspectRatio="none"
                         className="absolute inset-0 h-full w-full"
                       >
-                        {/* Contrasting file section */}
                         <path
                           d="M1 1 H400 L440 32 H999 V11 Q999 1 975 2 H1 Z"
                           fill="#ded7c1"
                         />
 
-                        {/* File outline */}
                         <path
                           d="M1 1 H400 L440 32 H999"
                           fill="none"
@@ -139,18 +137,19 @@ const Walks = () => {
                       <div className="relative flex h-full items-center justify-end px-4 pb-1">
                         <span className="font-mono text-[10px] sm:text-xs font-bold
                           tracking-[2px] text-[#41533b]">
-                          FIELD <span className="lg:hidden">FILE</span> // {String(index + 1).padStart(3, "0")}
+                          <span className="hidden sm:inline-block lg:landscape:hidden lg:portrait:hidden">FIELD</span> CACHE // {String(index + 1).padStart(3, "0")}
                         </span>
                       </div>
 
                     </div>
-                    <div className="relative flex h-full justify-start -top-3 -left-2 text-xs 
+                    <div className="relative flex h-full justify-start -top-2.5 -left-1 text-xs 
                       font-mono font-bold tracking-[2px] text-[#41533b]"
                     >
                       <div className="ml-2">
-                        <div className="inline-block sm:hidden">FIELD OPS. \\</div>
-                        <div className="hidden lg:inline-block">FIELD OPS.</div>
-                        <div className="hidden sm:inline-block lg:hidden">FIELD OPERATIONS</div>
+                        <div className="inline-block sm:hidden">SPEC. OPS. \\</div>
+                        <div className="hidden sm:inline-flex md:hidden lg:landscape:inline-flex lg:portrait:inline-flex">SPECIAL OPS.</div>
+                        <div className="hidden md:inline-flex lg:landscape:hidden lg:portrait:hidden">SPECIAL OPERATIONS</div>
+                        <div className="hidden lg:inline-flex">\\</div>
                       </div>
                     </div>
                     <h3 className="mb-3 flex text-2xl font-bold">

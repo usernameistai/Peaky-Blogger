@@ -11,10 +11,7 @@ import { Link } from "react-router-dom";
 const initialImageCount = 12;
 const imagesPerLoad = 12;
 
-// const cardStyles = "group overflow-hidden rounded-xl border border-white/50 dark:border-white/60 bg-[#f4f1e8]/90 dark:bg-[#18251B]/95 shadow-md dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] inset-shadow-[0_0_16px_rgba(65,83,59,0.22)] dark:inset-shadow-[0_0_16px_rgba(220,224,205,0.65)] transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.55)]";
-// const imageStyles = "relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#41533b]/10 dark:bg-[#172219]/10";
-// const cardText = "p-4 text-center font-bold text-[#41533b] dark:text-[#E1E7D9]";
-const cardStyles = "group overflow-hidden rounded-xl border border-white/50 dark:border-white/60 bg-[#f4f1e8]/90 dark:bg-[#41533b]/90 shadow-md dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] inset-shadow-[0_0_16px_rgba(65,83,59,0.22)] dark:inset-shadow-[0_0_16px_rgba(220,224,205,0.65)] transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.55)]";
+const cardStyles = "group overflow-hidden rounded-xl border border-white/50 dark:border-neutral-300 bg-[#f4f1e8]/90 dark:bg-[#41533b]/90 shadow-md dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] inset-shadow-[0_0_16px_rgba(65,83,59,0.22)] dark:inset-shadow-[0_0_16px_rgba(220,224,205,0.65)] transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.55)]";
 const imageStyles = "relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#41533b]/10 dark:bg-[#172219]/40";
 const cardText = "p-4 text-center font-bold text-[#41533b] dark:text-neutral-200";
 

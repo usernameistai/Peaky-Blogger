@@ -12,9 +12,9 @@ import { PiPersonSimpleHikeBold } from "react-icons/pi";
 import { LuCookingPot, LuSandwich, LuSoup, LuTrees } from "react-icons/lu";
 import { IoImagesOutline } from "react-icons/io5";
 
-const linkStuff = "bg-white/70 dark:bg-[#41533b] p-8 space-y-2 w-full sm:flex-1 rounded-md border-px dark:border border-white/50 inset-shadow-[0_0_20px_rgba(65,83,59,0.85)] dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)] after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
+const linkStuff = "bg-white/70 dark:bg-[#41533b] p-8 space-y-2 w-full sm:flex-1 rounded-md border-px dark:border border-white/50 dark:border-neutral-300 inset-shadow-[0_0_16px_rgba(65,83,59,0.85)] dark:inset-shadow-[0_0_25px_rgba(205,215,190,0.65)] after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
 const sectorHidden = "hidden sm:inline-flex";
-const favouriteCard = "flex flex-col bg-cover bg-no-repeat h-50 rounded-md w-full sm:w-[40%] lg:w-[50%] items-center justify-center relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-black/30 after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
+const favouriteCard = "flex flex-col bg-cover bg-no-repeat h-50 rounded-md w-full sm:w-[40%] lg:w-[50%] items-center justify-center relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-black/30 dark:after:bg-black/50 after:rounded-md shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl";
 const favouriteLink = "group inline-flex items-center gap-5 rounded-md border border-[#41533b]/70 bg-[#41533b]/90 dark:bg-[#1D281E]/90 px-4 py-3 text-sm font-bold tracking-[0.15em] text-white dark:text-neutral-300 shadow-[3px_3px_3px_#41533b] inset-shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-[#34432f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#41533b]";
 const iconClass = "hover:text-cyan-400 hover:-translate-y-1";
 const sectionClass = "flex justify-between items-center my-2 w-full max-w-6xl mx-auto px-2 sm:px-30 md:px-2 lg:px-8 lg:landscape:px-2 lg:portrait:px-2 text-[#41533b] dark:text-neutral-300 text-[10px] sm:text-[12px] font-mono font-bold tracking-[2px] z-10";
@@ -96,7 +96,7 @@ const Homehub = () => {
         </article>
         <article aria-label="Favourite & Gallery" 
           className="z-10 relative flex flex-col sm:flex-row items-center text-center justify-center
-            mx-auto gap-5 text-white dark:text-neutral-300 w-full max-w-6xl "
+            mx-auto gap-5 text-white dark:text-neutral-100 w-full max-w-6xl "
         >
           <span aria-hidden="true" className="pointer-events-none absolute 
             -top-5 -left-2 sm:left-15 md:left-16 lg:-left-5 h-10 w-10 border-l-3 
@@ -355,14 +355,15 @@ const Homehub = () => {
           </div>
         </article>
         <article aria-label="Trips" className="z-10 flex flex-col mx-auto rounded-lg bg-[#41533b]/50 dark:bg-[#1D281E]/80 backdrop-blur-sm
-          w-full max-w-6xl border border-[#41533b]/50 inset-shadow-[0_0_25px_rgba(65,83,59,0.85)] after:rounded-md
+          w-full max-w-6xl border border-[#41533b]/50 dark:border-neutral-300 inset-shadow-[0_0_25px_rgba(65,83,59,0.85)] dark:inset-shadow-[0_0_25px_rgba(205,215,190,0.65)]
+          after:rounded-md
           shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
           <div className="flex flex-col sm:flex-row p-8">
-            <div className="relative w-full sm:w-[50%] ">
+            <div className="relative w-full sm:w-[50%] lg:landscape:w-[47%]">
               <img src="./images/studland_building.webp" 
                 alt="Studland Building"
-                className="rounded-lg "
+                className="rounded-lg bg-cover"
               />
               <div className="pointer-events-none absolute inset-0 rounded-md
                 inset-shadow-[0_0_50px_rgba(20,28,17,0.9)]"
@@ -422,8 +423,9 @@ const Homehub = () => {
         </article>
         <article id="Bottom" className="z-10 flex flex-col sm:flex-row gap-5 max-w-6xl mx-auto">
           <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 dark:bg-[#1D281E]/80 backdrop-blur-sm
-            w-full max-w-6xl border border-white/50 inset-shadow-[0_0_35px_rgba(255,255,255,0.85)]
-              shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            w-full max-w-6xl border border-white/50 dark:border-neutral-300
+            inset-shadow-[0_0_35px_rgba(255,255,255,0.85)] dark:inset-shadow-[0_0_25px_rgba(205,215,190,0.65)]
+            shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             <div className="relative mt-8 ml-8 mr-8 mb-8 sm:mb-16 overflow-hidden rounded-md">
               <img src="./images/pdnpa-map.webp" alt="" className="rounded-md flex m-auto" />
@@ -441,7 +443,8 @@ const Homehub = () => {
             </div>
           </div>
           <div className="flex flex-col mx-auto mb-10 rounded-lg bg-[#41533b]/70 dark:bg-[#1D281E]/80 backdrop-blur-sm
-            w-full max-w-6xl border border-white/50 inset-shadow-[0_0_35px_rgba(255,255,255,0.85)]
+            w-full max-w-6xl border border-white/50 dark:border-neutral-300
+            inset-shadow-[0_0_35px_rgba(255,255,255,0.85)] dark:inset-shadow-[0_0_25px_rgba(205,215,190,0.65)]
             shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             <div className="relative mt-8 ml-8 mr-8 mb-0 sm:mb-4 overflow-hidden rounded-md">

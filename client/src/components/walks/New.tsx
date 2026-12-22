@@ -198,7 +198,7 @@ const New = () => {
           {isSubmitting && <Loader />}
           <form noValidate onSubmit={handleCreateWalk}
             className="mx-auto flex w-full max-w-3xl flex-col space-y-5 rounded-lg border
-             border-white/50 bg-[#41533b]/70 dark:bg-[#41533b]/90 p-6 sm:p-8
+             border-white/50 dark:border-neutral-300 bg-[#41533b]/70 dark:bg-[#41533b]/90 p-6 sm:p-8
              text-white dark:text-neutral-200 backdrop-blur-md
               inset-shadow-[0_0_25px_rgba(255,255,255,0.25)]
               dark:inset-shadow-[0_0_26px_rgba(205,215,190,0.65)]"
